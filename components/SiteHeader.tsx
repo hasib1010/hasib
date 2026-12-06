@@ -14,6 +14,7 @@ const navItems = [
   { label: "Services", href: "/#services" },
   { label: "About", href: "/#about" },
   { label: "Case studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
 ];
 
 // `tone="dark"` lets the header sit transparently over the homepage's dark

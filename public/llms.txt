@@ -23,6 +23,11 @@ Hasib (Md Hasibul Hasan) is an independent developer and the founder of Elevate 
 - [Fliday](https://hasibventure.com/case-studies/fliday-esim): A travel eSIM store, live at https://fliday.com
 - [Amazonia Roofing](https://hasibventure.com/case-studies/amazonia-roofing): A WordPress site for a roofing contractor, live at https://amazoniaroofing.com
 
+## Blog
+
+- [Notes](https://hasibventure.com/blog): How a project runs, the stack Hasib uses, and notes on shipped work.
+- [RSS](https://hasibventure.com/rss.xml): The same posts as a feed.
+
 ## Contact
 
 - Email: mdhasibulhasan360@gmail.com

@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/data/case-studies";
 import { services } from "@/data/services";
+import { listPublishedPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
+  const posts = await listPublishedPosts();
 
   const pages: MetadataRoute.Sitemap = [
     {
@@ -19,7 +21,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/blog"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
+
+  for (const post of posts) {
+    pages.push({
+      url: absoluteUrl(`/blog/${post.slug}`),
+      lastModified: new Date(post.updated_at),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
 
   for (const study of caseStudies) {
     pages.push({

@@ -24,6 +24,7 @@ export default function SiteFooter() {
             <Link href="/#services">Services</Link>
             <Link href="/#about">About</Link>
             <Link href="/case-studies">Case studies</Link>
+            <Link href="/blog">Blog</Link>
           </nav>
 
           <div className="footer__col">

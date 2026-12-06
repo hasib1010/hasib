@@ -1,4 +1,5 @@
 import { agency, platforms, profile } from "@/data/profile";
+import type { Post } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
 
 const personId = `${absoluteUrl("/")}#person`;
@@ -46,6 +47,31 @@ export function homeJsonLd() {
         priceRange: "$$",
       },
     ],
+  };
+}
+
+function mediaUrl(url: string) {
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return absoluteUrl(url);
+}
+
+export function blogPostingJsonLd(post: Post) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.meta_title || post.title,
+    description: post.meta_description || post.excerpt,
+    datePublished: post.published_at ?? post.updated_at,
+    dateModified: post.updated_at,
+    author: {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      url: absoluteUrl("/"),
+    },
+    image: [mediaUrl(post.cover_image_url || "/og.png")],
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    url: absoluteUrl(`/blog/${post.slug}`),
   };
 }
 
