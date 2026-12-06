@@ -11,6 +11,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 import { fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.id }));
@@ -24,11 +25,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = caseStudies.find((item) => item.id === slug);
   if (!study) return { title: "Case study not found" };
-  return {
+  return pageMetadata(`/case-studies/${study.id}`, {
     title: study.title,
     description: study.description,
     openGraph: { images: [study.image] },
-  };
+  });
 }
 
 export default async function CaseStudyPage({
@@ -66,6 +67,7 @@ export default async function CaseStudyPage({
               <GameStage
                 poster={study.image}
                 icon="/work/gulpy/icon.webp"
+                iconAlt={`${nameFor(study)} app icon`}
                 phones={(study.gallery ?? []).map((src, index) => ({
                   src,
                   alt:

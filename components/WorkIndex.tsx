@@ -98,7 +98,7 @@ export default function WorkIndex({ items }: { items: WorkItem[] }) {
               >
                 <BrowserFrame
                   src={item.image}
-                  alt=""
+                  alt={`${item.client}, ${item.category}`}
                   fullPage={item.fullPage}
                   priority={index < 3}
                   sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px"

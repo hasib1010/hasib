@@ -1,0 +1,34 @@
+# Md Hasibul Hasan
+
+> Hasib designs and builds full-stack websites, Flutter and React Native apps, and mobile games in Godot and Unity. He also designs interfaces in Figma. Based in Bangladesh. Site: https://hasibventure.com
+
+Hasib (Md Hasibul Hasan) is an independent developer and the founder of Elevate IT (https://www.elevateit.agency/). He takes a project from the first screen through the backend, payments, and launch. The person you talk to is the person doing the work.
+
+## Services
+
+- [Web application development](https://hasibventure.com/services/web-development): Next.js and React products with accounts, payments, and an admin side.
+- [Mobile app development](https://hasibventure.com/services/mobile-apps): Flutter and React Native apps for iOS and Android.
+- [Mobile game development](https://hasibventure.com/services/game-development): Godot with GDScript, or Unity with C#. Includes the Android game Gulpy.
+- [UI/UX design](https://hasibventure.com/services/ui-ux-design): Figma interfaces for sites, apps, and marketing pages.
+- [E-commerce and marketplaces](https://hasibventure.com/services/ecommerce): Stores, auctions, and checkout with orders that land in the right place.
+- [Backend and API development](https://hasibventure.com/services/backend-development): Node.js, Django, PostgreSQL, and third-party integrations.
+- [Frontend development](https://hasibventure.com/services/frontend-development): React and Next.js frontends from an existing design or API.
+- [Fixes, speed and maintenance](https://hasibventure.com/services/website-maintenance): Bug fixes, performance work, and care for products that are already live.
+
+## Work
+
+- [Case studies](https://hasibventure.com/case-studies): Short accounts of shipped websites, platforms, and Gulpy.
+- [Gulpy](https://hasibventure.com/case-studies/gulpy): An Android hole-and-swallow arcade game.
+- [Elevate IT](https://hasibventure.com/case-studies/elevate-it): The agency site Hasib owns.
+- [Fliday](https://hasibventure.com/case-studies/fliday-esim): A travel eSIM store, live at https://fliday.com
+- [Amazonia Roofing](https://hasibventure.com/case-studies/amazonia-roofing): A WordPress site for a roofing contractor, live at https://amazoniaroofing.com
+
+## Contact
+
+- Email: mdhasibulhasan360@gmail.com
+- WhatsApp: https://wa.me/8801608471414
+- Fiverr: https://www.fiverr.com/adnanhasib565
+- Upwork: https://www.upwork.com/freelancers/~016c22697bb208b08b
+- Toptal: https://www.toptal.com/developers/resume/md-hasibul-hasan
+- LinkedIn: https://www.linkedin.com/in/coder-hasib
+- Resume: https://hasibventure.com/resume.pdf

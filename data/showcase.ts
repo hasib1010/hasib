@@ -30,7 +30,7 @@ const presentation: Record<
   },
   "myperfecthire-recruiting-platform": {
     stage: "#4b0a6b",
-    live: "https://myperfecthire.com",
+    live: "https://www.myperfecthire.com",
     fullPage: "/work/full/perfect.webp",
     pitch:
       "Marketing site and lead funnel for a flat-fee executive search firm, including an ROI calculator and content hub.",
@@ -45,14 +45,14 @@ const presentation: Record<
     pitch:
       "Custom baseball glove store with a product builder, stock catalogue and team ordering for a brand serving 500,000+ players.",
   },
+  // i24pay.com and onewzx.com currently answer 503, so they are not linked.
+  // The full-page captures stay so the case studies can still show the work.
   "i24pay-payment-automation": {
     stage: "#3d2fc9",
-    live: "https://i24pay.com",
     fullPage: "/work/full/i24pay.webp",
   },
   "one-newz-express": {
     stage: "#0f4c6e",
-    live: "https://onewzx.com",
     fullPage: "/work/full/onewzx.webp",
   },
   "marblestone-property-management": { stage: "#7d97bd" },
@@ -130,6 +130,40 @@ const moreOrder = [
   "airnexus-b2b-landing-page",
 ];
 
+const relatedIds: Record<string, string[]> = {
+  "web-development": ["elevate-it", "amazonia-roofing", "lso-bar-exam-platform"],
+  "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
+  "mobile-apps": [
+    "fitness-tracker-mobile-concept",
+    "delivery-driver-app-concept",
+    "chat-messenger-app-concept",
+  ],
+  "game-development": ["gulpy"],
+  "frontend-development": [
+    "airnexus-b2b-landing-page",
+    "corporate-agency-website",
+    "dynamic-restaurant-website",
+  ],
+  "backend-development": [
+    "inter-cafe-social-platform",
+    "python-fastapi-backend-concept",
+    "java-spring-boot-api-concept",
+  ],
+  "ecommerce": ["fliday-esim", "super-media-bros-auction", "44pro-custom-ecommerce"],
+  "website-maintenance": [
+    "marblestone-property-management",
+    "clemson-printing-lab-scheduler",
+    "eco-agriculture-platform",
+  ],
+};
+
+export function relatedWorkFor(serviceId: string) {
+  const ids = relatedIds[serviceId] ?? [];
+  return ids
+    .map((id) => caseStudies.find((study) => study.id === id))
+    .filter((study): study is CaseStudy => Boolean(study));
+}
+
 export const moreWork = [
   ...moreOrder
     .map((id) => caseStudies.find((study) => study.id === id))
@@ -144,7 +178,7 @@ export const moreWork = [
 export function nameFor(study: CaseStudy) {
   const [prefix, rest] = study.title.split(/:\s|\s-\s/);
   if (rest) return prefix.trim();
-  const genericClient = /client|business|project|platform|agency/i.test(study.client);
+  const genericClient = /client|business|project|platform|agency|concept/i.test(study.client);
   return genericClient ? study.title : study.client;
 }
 

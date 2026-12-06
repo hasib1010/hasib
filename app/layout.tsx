@@ -24,16 +24,12 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     authors: [{ name: "Md Hasibul Hasan" }],
     creator: "Md Hasibul Hasan",
-    alternates: {
-      canonical: origin,
-    },
     openGraph: {
       title: "Md Hasibul Hasan | Web, Mobile & Game Developer",
       description:
         "Full-stack web, mobile apps and games, plus UI/UX design. Hasib builds from Bangladesh and runs Elevate IT.",
       type: "website",
       locale: "en_US",
-      url: origin,
       siteName: "Hasib Venture",
       images: [
         {

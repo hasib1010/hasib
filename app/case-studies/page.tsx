@@ -5,12 +5,13 @@ import SiteHeader from "@/components/SiteHeader";
 import WorkIndex from "@/components/WorkIndex";
 import { caseStudies } from "@/data/case-studies";
 import { groupFor, fullPageFor, nameFor, stageFor } from "@/data/showcase";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/case-studies", {
   title: "Case studies",
   description:
     "Websites, the Elevate IT agency site, and the Android game Gulpy. Each case study says what it is and what Hasib built.",
-};
+});
 
 export default function CaseStudiesPage() {
   const items = caseStudies.map((study) => ({

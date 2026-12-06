@@ -1,7 +1,6 @@
 "use client";
-/* Pre-sized concept boards. Natural ratio matters more than the image optimizer. */
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { DesignConcept } from "@/data/designs";
@@ -27,7 +26,14 @@ export default function DesignGallery({ items }: { items: readonly DesignConcept
         {items.map((item) => (
           <li key={item.id}>
             <button type="button" className="design-card" onClick={() => setActiveId(item.id)}>
-              <img src={item.image} alt="" />
+              <Image
+                src={item.image}
+                alt={`${item.title}, ${item.kind} website concept`}
+                width={832}
+                height={500}
+                sizes="(max-width: 700px) 92vw, 380px"
+                unoptimized
+              />
               <span className="design-card__meta">
                 <span>{item.kind}</span>
                 <strong>{item.title}</strong>
@@ -58,7 +64,14 @@ export default function DesignGallery({ items }: { items: readonly DesignConcept
             >
               <X aria-hidden="true" />
             </button>
-            <img src={active.image} alt={`${active.title} UI concept board`} />
+            <Image
+              src={active.image}
+              alt={`${active.title} UI concept board`}
+              width={1200}
+              height={720}
+              sizes="92vw"
+              unoptimized
+            />
             <figcaption>
               <span>{active.kind}</span>
               <strong id="design-dialog-title">{active.title}</strong>

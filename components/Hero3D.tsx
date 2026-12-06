@@ -17,7 +17,7 @@ function AnimatedSphere() {
 
   return (
     <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
-      <Sphere ref={meshRef} args={[1, 64, 64]}>
+      <Sphere ref={meshRef} args={[1, 32, 32]}>
         <MeshDistortMaterial
           color="#6366f1"
           attach="material"

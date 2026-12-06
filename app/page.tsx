@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,29 +17,21 @@ import {
 import BrowserFrame from "@/components/BrowserFrame";
 import ContactBlock from "@/components/ContactBlock";
 import CountUp from "@/components/CountUp";
-import DesignGallery from "@/components/DesignGallery";
+import DeferredVisuals from "@/components/DeferredVisuals";
 import FiverrReviews from "@/components/FiverrReviews";
 import GameStage from "@/components/GameStage";
 import HeroWall from "@/components/HeroWall";
 import OrderInsights from "@/components/OrderInsights";
 import PlatformIcon from "@/components/PlatformIcon";
+import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
-import TechMarquee from "@/components/TechMarquee";
 import { caseStudies } from "@/data/case-studies";
 import { designConcepts } from "@/data/designs";
 import { agency, highlights, platforms, profile, resume, stack, type PlatformKey } from "@/data/profile";
-
-const Hero3D = dynamic(() => import("@/components/Hero3D"), { 
-  ssr: false,
-  loading: () => null 
-});
-
-const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { 
-  ssr: false,
-  loading: () => null 
-});
+import { homeJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import {
   featuredWork,
   fullPageFor,
@@ -48,6 +41,11 @@ import {
   pitchFor,
   stageFor,
 } from "@/data/showcase";
+
+const DesignGallery = dynamic(() => import("@/components/DesignGallery"));
+const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
+
+export const metadata: Metadata = pageMetadata("/");
 
 const services = [
   {
@@ -154,7 +152,8 @@ const gulpyPhones = [
 export default function Home() {
   return (
     <>
-      <CustomCursor />
+      <JsonLd data={homeJsonLd()} />
+      <DeferredVisuals />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -163,14 +162,13 @@ export default function Home() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" data-glow>
           <HeroWall />
-          <Hero3D />
           <span className="glow" aria-hidden="true" />
           <div className="container hero__inner">
             <div className="hero__copy">
               <div className="hero__who">
                 <Image
                   src={profile.portrait}
-                  alt=""
+                  alt={`${profile.name}, web, mobile and game developer`}
                   width={52}
                   height={52}
                   priority
@@ -200,6 +198,7 @@ export default function Home() {
                       style={{ animationDelay: `${120 + index * 110}ms` }}
                     >
                       {line.text}
+                      {index < heroLines.length - 1 ? " " : ""}
                     </span>
                   </span>
                 ))}
@@ -303,6 +302,7 @@ export default function Home() {
                       <GameStage
                         poster={study.image}
                         icon="/work/gulpy/icon.webp"
+                        iconAlt="Gulpy app icon"
                         phones={gulpyPhones}
                       />
                     </Link>
@@ -403,7 +403,7 @@ export default function Home() {
                       >
                         <BrowserFrame
                           src={study.image}
-                          alt=""
+                          alt={`${nameFor(study)}, ${study.category}`}
                           fullPage={fullPageFor(study.id)}
                           sizes="(max-width: 700px) 92vw, 400px"
                         />
@@ -486,7 +486,7 @@ export default function Home() {
             <div className="about__photo">
               <Image
                 src={profile.avatar}
-                alt={profile.name}
+                alt={`${profile.name} in Bangladesh`}
                 fill
                 unoptimized
                 sizes="(max-width: 900px) 60vw, 320px"

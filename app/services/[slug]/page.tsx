@@ -9,7 +9,10 @@ import SiteHeader from "@/components/SiteHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
-import { featuredWork, groupFor, fullPageFor, nameFor, stageFor } from "@/data/showcase";
+import { groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
+import JsonLd from "@/components/JsonLd";
+import { serviceJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return services.map((service) => ({ slug: service.id }));
@@ -23,7 +26,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = services.find((item) => item.id === slug);
   if (!service) return { title: "Service not found" };
-  return { title: service.title, description: service.description };
+  return pageMetadata(`/services/${service.id}`, {
+    title: service.title,
+    description: service.description,
+  });
 }
 
 export default async function ServicePage({
@@ -35,7 +41,7 @@ export default async function ServicePage({
   const service = services.find((item) => item.id === slug);
   if (!service) notFound();
 
-  const related = featuredWork.slice(0, 3).map((study) => ({
+  const related = relatedWorkFor(service.id).map((study) => ({
     id: study.id,
     client: nameFor(study),
     category: study.category,
@@ -47,6 +53,7 @@ export default async function ServicePage({
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(service)} />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -151,11 +158,12 @@ export default async function ServicePage({
           </aside>
         </div>
 
+        {related.length ? (
         <section className="related" aria-labelledby="related-title">
           <div className="container">
             <header className="section-head">
-              <h2 id="related-title">Recent work</h2>
-              <p>A few live projects. Each one has a full case study.</p>
+              <h2 id="related-title">Work in this area</h2>
+              <p>Projects from this line of work. Each one has a short case study.</p>
             </header>
             <ul className="tiles">
               {related.map((item) => (
@@ -167,7 +175,7 @@ export default async function ServicePage({
                     >
                       <BrowserFrame
                         src={item.image}
-                        alt=""
+                        alt={`${item.client}, ${item.category}`}
                         sizes="(max-width: 600px) 92vw, 400px"
                       />
                     </div>
@@ -179,6 +187,7 @@ export default async function ServicePage({
             </ul>
           </div>
         </section>
+        ) : null}
 
         <ContactBlock />
       </main>
