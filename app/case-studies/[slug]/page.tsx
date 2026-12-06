@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -81,6 +82,22 @@ export default async function CaseStudyPage({
                       : `${nameFor(study)}, island level`,
                 }))}
               />
+            ) : study.layout === "phone" ? (
+              <div
+                className="stage stage--hero stage--phone"
+                style={{ "--stage": stageFor(study.id) } as React.CSSProperties}
+              >
+                <div className="phone">
+                  <Image
+                    src={study.image}
+                    alt={`${nameFor(study)} on a phone`}
+                    width={390}
+                    height={844}
+                    priority
+                    unoptimized
+                  />
+                </div>
+              </div>
             ) : (
               <div
                 className="stage stage--hero"

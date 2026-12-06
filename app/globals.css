@@ -550,6 +550,32 @@ svg {
   padding: 18px 18px 0;
 }
 
+/* Phone tiles share the browser card's height so a filtered row stays even. */
+.stage--phone {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3.15;
+  padding: 18px 12px 0;
+}
+
+.stage--phone .phone {
+  width: min(46%, 168px);
+  margin-bottom: -12%;
+}
+
+.stage--hero.stage--phone {
+  aspect-ratio: auto;
+  min-height: 520px;
+  align-items: flex-end;
+  padding: 48px 24px 0;
+}
+
+.stage--hero.stage--phone .phone {
+  width: min(280px, 70%);
+  margin-bottom: -6%;
+}
+
 /* ==========================================================================
    Hero — dark stage with the tilted wall of shipped work
    ========================================================================== */
@@ -2547,7 +2573,6 @@ svg {
     .section-head,
     .feature__body,
     .more-work__head,
-    .tiles > li,
     .reviews__head,
     .reviews__spot > *,
     .service-list > li,
@@ -2566,14 +2591,12 @@ svg {
     }
 
     /* Stagger items that sit side by side. */
-    .tiles > li:nth-child(3n + 2),
     .reviews__spot > :nth-child(2),
     .service-list > li:nth-child(2n),
     .steps > li:nth-child(2) {
       animation-range: entry 10% entry 100%;
     }
 
-    .tiles > li:nth-child(3n),
     .reviews__spot > :nth-child(3),
     .steps > li:nth-child(3) {
       animation-range: entry 20% cover 30%;
@@ -2964,7 +2987,6 @@ svg {
     .feature__body,
     .feature .stage,
     .more-work__head,
-    .tiles > li,
     .reviews__head,
     .reviews__spot > *,
     .service-list > li,
