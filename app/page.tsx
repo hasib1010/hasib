@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,9 +25,20 @@ import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
+import TechMarquee from "@/components/TechMarquee";
 import { caseStudies } from "@/data/case-studies";
 import { designConcepts } from "@/data/designs";
 import { agency, highlights, platforms, profile, resume, stack, type PlatformKey } from "@/data/profile";
+
+const Hero3D = dynamic(() => import("@/components/Hero3D"), { 
+  ssr: false,
+  loading: () => null 
+});
+
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { 
+  ssr: false,
+  loading: () => null 
+});
 import {
   featuredWork,
   fullPageFor,
@@ -142,6 +154,7 @@ const gulpyPhones = [
 export default function Home() {
   return (
     <>
+      <CustomCursor />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -150,6 +163,7 @@ export default function Home() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" data-glow>
           <HeroWall />
+          <Hero3D />
           <span className="glow" aria-hidden="true" />
           <div className="container hero__inner">
             <div className="hero__copy">
@@ -444,11 +458,7 @@ export default function Home() {
             </p>
             <div className="stack">
               <p>Tools I use</p>
-              <ul className="chips chips--plain">
-                {stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <TechMarquee />
             </div>
           </div>
         </section>

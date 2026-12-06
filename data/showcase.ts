@@ -79,6 +79,23 @@ const presentation: Record<
   "deephash-cloud-mining": { stage: "#1d2b4a" },
   "airnexus-b2b-landing-page": { stage: "#d4672b" },
   "clemson-printing-lab-scheduler": { stage: "#f56600" },
+  "amazonia-roofing": { 
+    stage: "#c8102e",
+    live: "https://amazoniaroofing.com",
+    pitch: "A WordPress website for a roofing contractor, built with Elementor to showcase services and drive customer inquiries."
+  },
+  "wp-custom-theme-concept": { stage: "#21759b" },
+  "wp-booking-plugin-concept": { stage: "#0073aa" },
+  "wp-divi-business-concept": { stage: "#2c3e50" },
+  "wp-woocommerce-store-concept": { stage: "#7f54b3" },
+  "fitness-tracker-mobile-concept": { stage: "#00bcd4" },
+  "delivery-driver-app-concept": { stage: "#4caf50" },
+  "chat-messenger-app-concept": { stage: "#2196f3" },
+  "python-fastapi-backend-concept": { stage: "#009688" },
+  "django-ai-platform-concept": { stage: "#0c4b33" },
+  "python-automation-suite-concept": { stage: "#306998" },
+  "java-spring-boot-api-concept": { stage: "#6db33f" },
+  "java-ecommerce-backend-concept": { stage: "#f89820" },
 };
 
 const featuredOrder = [
@@ -134,6 +151,10 @@ export function nameFor(study: CaseStudy) {
 // Broad groups for filtering the full case-study index.
 export function groupFor(study: CaseStudy): string {
   const text = `${study.category} ${study.title}`.toLowerCase();
+  if (/wordpress|elementor|divi|woocommerce/.test(text)) return "WordPress";
+  if (/mobile app|flutter|react native/.test(text)) return "Mobile Apps";
+  if (/python|django|fastapi/.test(text)) return "Python";
+  if (/java|spring boot/.test(text)) return "Java";
   if (/game/.test(text)) return "Games";
   if (/commerce|store|shop|retail|pos|auction|marketplace|rental/.test(text))
     return "Commerce";

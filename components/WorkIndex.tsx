@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
 import BrowserFrame from "@/components/BrowserFrame";
 
 export interface WorkItem {
@@ -12,6 +13,49 @@ export interface WorkItem {
   group: string;
   stage: string;
   fullPage?: string;
+}
+
+function MagneticCard({ children, href }: { children: React.ReactNode; href: string }) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const card = cardRef.current;
+    if (!card) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      
+      card.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+    };
+
+    const handleMouseLeave = () => {
+      card.style.transform = "translate(0, 0)";
+    };
+
+    card.addEventListener("mousemove", handleMouseMove);
+    card.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      card.removeEventListener("mousemove", handleMouseMove);
+      card.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
+
+  return (
+    <Link 
+      ref={cardRef} 
+      href={href} 
+      className="tile"
+      style={{ transition: "transform 0.2s ease-out" }}
+    >
+      {children}
+    </Link>
+  );
 }
 
 export default function WorkIndex({ items }: { items: WorkItem[] }) {
@@ -41,8 +85,13 @@ export default function WorkIndex({ items }: { items: WorkItem[] }) {
 
       <ul className="tiles">
         {shown.map((item, index) => (
-          <li key={item.id}>
-            <Link href={`/case-studies/${item.id}`} className="tile">
+          <motion.li 
+            key={item.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+          >
+            <MagneticCard href={`/case-studies/${item.id}`}>
               <div
                 className="stage stage--sm"
                 style={{ "--stage": item.stage } as React.CSSProperties}
@@ -57,8 +106,8 @@ export default function WorkIndex({ items }: { items: WorkItem[] }) {
               </div>
               <span className="tile__kind">{item.category}</span>
               <strong>{item.client}</strong>
-            </Link>
-          </li>
+            </MagneticCard>
+          </motion.li>
         ))}
       </ul>
     </>
