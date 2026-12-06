@@ -777,5 +777,272 @@ export const caseStudies: CaseStudy[] = [
   image: '/work/onewzx.webp',
   link: 'onewzx.com',
   featured: false
+},
+{
+  id: 'amazonia-roofing',
+  title: 'Amazonia Roofing: WordPress Elementor Site',
+  client: 'Amazonia Roofing',
+  category: 'WordPress / Construction',
+  description: 'A professional WordPress website for a roofing contractor, built with Elementor to showcase services, completed projects, and drive customer inquiries.',
+  challenge: 'A roofing business needed a fast, mobile-friendly website that builds trust, clearly presents services, and converts visitors into quote requests.',
+  solution: 'Built a custom WordPress site using Elementor Pro with a service-focused homepage, gallery of completed projects, service area pages, testimonial sections, and an integrated contact and quote request form. Optimized for local SEO and mobile performance.',
+  results: [
+    'Live at amazoniaroofing.com',
+    'Mobile-optimized WordPress site',
+    'Custom Elementor layouts and sections',
+    'Integrated quote request forms',
+    'Local SEO optimization'
+  ],
+  technologies: ['WordPress', 'Elementor Pro', 'PHP', 'Custom CSS'],
+  image: '/work/wordpress/amazonia.webp',
+  featured: false
+},
+{
+  id: 'wp-custom-theme-concept',
+  title: 'Custom WordPress Theme',
+  client: 'Concept Build',
+  category: 'WordPress / Custom Theme',
+  role: 'Concept demonstration',
+  description: 'A fully custom WordPress theme built from scratch with modern design patterns, custom post types, advanced custom fields, and optimized performance.',
+  challenge: 'Demonstrate capability to build enterprise-grade custom WordPress themes without reliance on page builders, with full control over markup, performance, and scalability.',
+  solution: 'Developed a custom theme using modern WordPress development practices: custom post types and taxonomies, ACF Pro integration, custom Gutenberg blocks, WP REST API endpoints, and performance optimization. Includes admin customization and a component-based template structure.',
+  results: [
+    'Fully custom WordPress theme architecture',
+    'Custom Gutenberg blocks and ACF integration',
+    'WP REST API implementation',
+    'Optimized for performance and SEO',
+    'Component-based template system'
+  ],
+  technologies: ['WordPress', 'PHP', 'ACF Pro', 'Gutenberg', 'WP REST API', 'Sass'],
+  image: '/work/wordpress/custom-theme.webp',
+  featured: false
+},
+{
+  id: 'wp-booking-plugin-concept',
+  title: 'WordPress Booking Plugin',
+  client: 'Concept Build',
+  category: 'WordPress / Plugin Development',
+  role: 'Concept demonstration',
+  description: 'A custom WordPress plugin for appointment booking and scheduling with calendar integration, payment processing, email notifications, and a comprehensive admin dashboard.',
+  challenge: 'Showcase ability to develop complex WordPress plugins with database schema design, admin interfaces, frontend booking flows, and third-party API integrations.',
+  solution: 'Built a full-featured booking plugin with custom database tables, admin settings panel, booking calendar interface, Stripe payment integration, automated email confirmations, and iCal/Google Calendar sync. Includes shortcodes and Gutenberg blocks for easy frontend placement.',
+  results: [
+    'Custom WordPress plugin architecture',
+    'Admin dashboard with booking management',
+    'Frontend booking calendar and forms',
+    'Stripe payment processing',
+    'Email notifications and calendar sync'
+  ],
+  technologies: ['WordPress', 'PHP', 'JavaScript', 'MySQL', 'Stripe API', 'REST API'],
+  image: '/work/wordpress/booking-plugin.webp',
+  featured: false
+},
+{
+  id: 'wp-divi-business-concept',
+  title: 'Divi Business Site',
+  client: 'Concept Build',
+  category: 'WordPress / Divi',
+  role: 'Concept demonstration',
+  description: 'A professional business website built with Divi Theme, featuring custom modules, advanced layouts, and conversion-focused design for service-based businesses.',
+  challenge: 'Demonstrate expertise in Divi Theme customization, including custom CSS, child theme development, and advanced Divi Builder techniques.',
+  solution: 'Created a business website using Divi Theme with custom-designed modules, advanced layout structures, conversion-optimized landing pages, and custom CSS for unique branding. Includes contact forms, service showcases, team profiles, and testimonial sections.',
+  results: [
+    'Professional Divi Theme implementation',
+    'Custom module styling and layouts',
+    'Conversion-focused page designs',
+    'Mobile-responsive across all pages',
+    'Integration with contact and CRM tools'
+  ],
+  technologies: ['WordPress', 'Divi Theme', 'Divi Builder', 'Custom CSS', 'PHP'],
+  image: '/work/wordpress/divi-business.webp',
+  featured: false
+},
+{
+  id: 'wp-woocommerce-store-concept',
+  title: 'WooCommerce Store',
+  client: 'Concept Build',
+  category: 'WordPress / WooCommerce',
+  role: 'Concept demonstration',
+  description: 'A full-featured WooCommerce online store with custom product pages, advanced filtering, payment gateway integration, and shipping management.',
+  challenge: 'Showcase capability to build complete e-commerce solutions on WordPress using WooCommerce, including custom product configurations and checkout optimization.',
+  solution: 'Developed a WooCommerce store with custom product layouts, advanced search and filtering, multiple payment gateway integration (Stripe, PayPal), shipping calculator, inventory management, and customer account features. Includes email automation and analytics integration.',
+  results: [
+    'Complete WooCommerce store setup',
+    'Custom product pages and checkout flow',
+    'Multiple payment gateway integration',
+    'Inventory and shipping management',
+    'Email automation and order tracking'
+  ],
+  technologies: ['WordPress', 'WooCommerce', 'PHP', 'Stripe', 'PayPal', 'MySQL'],
+  image: '/work/wordpress/woocommerce.webp',
+  featured: false
+},
+{
+  id: 'fitness-tracker-mobile-concept',
+  title: 'Fitness Tracker Mobile App',
+  client: 'Concept Build',
+  category: 'Mobile App / Health & Fitness',
+  role: 'Concept demonstration',
+  layout: 'game',
+  description: 'A cross-platform fitness tracking mobile app built with Flutter, featuring workout logging, progress tracking, nutrition planning, and social challenges.',
+  challenge: 'Demonstrate capability to build feature-rich mobile applications with complex state management, data visualization, and real-time sync across devices.',
+  solution: 'Built a comprehensive fitness app using Flutter with workout tracking, exercise library with video demonstrations, nutrition tracking with barcode scanning, progress charts and analytics, social features for challenges and leaderboards, and cloud sync using Firebase.',
+  results: [
+    'Cross-platform mobile app (iOS & Android)',
+    'Workout and nutrition tracking',
+    'Real-time progress visualization',
+    'Social features and challenges',
+    'Cloud sync and offline support'
+  ],
+  technologies: ['Flutter', 'Dart', 'Firebase', 'SQLite', 'Provider', 'Charts'],
+  image: '/work/mobile/fitness-tracker.webp',
+  featured: false
+},
+{
+  id: 'delivery-driver-app-concept',
+  title: 'Delivery Driver App',
+  client: 'Concept Build',
+  category: 'Mobile App / Logistics',
+  role: 'Concept demonstration',
+  layout: 'game',
+  description: 'A React Native delivery driver application with real-time GPS tracking, route optimization, order management, and earnings dashboard.',
+  challenge: 'Showcase ability to build location-based mobile apps with real-time updates, offline functionality, and integration with backend systems.',
+  solution: 'Developed a driver-side delivery app using React Native with Google Maps integration, real-time order updates via WebSocket, optimized routing, proof of delivery capture (photo/signature), earnings tracking, and offline order queue management.',
+  results: [
+    'Real-time GPS tracking and navigation',
+    'Order queue and status management',
+    'Proof of delivery with photos',
+    'Earnings and performance dashboard',
+    'Offline functionality with sync'
+  ],
+  technologies: ['React Native', 'TypeScript', 'Google Maps API', 'Redux', 'WebSocket', 'AsyncStorage'],
+  image: '/work/mobile/delivery-app.webp',
+  featured: false
+},
+{
+  id: 'chat-messenger-app-concept',
+  title: 'Real-Time Chat App',
+  client: 'Concept Build',
+  category: 'Mobile App / Communication',
+  role: 'Concept demonstration',
+  layout: 'game',
+  description: 'A modern messaging application built with Flutter featuring real-time chat, group conversations, media sharing, and end-to-end encryption.',
+  challenge: 'Demonstrate expertise in building real-time communication apps with complex features like typing indicators, read receipts, and media handling.',
+  solution: 'Created a chat application using Flutter with Firebase for real-time messaging, image/video sharing with compression, group chat management, push notifications, online status indicators, message search, and media gallery.',
+  results: [
+    'Real-time one-on-one and group chat',
+    'Media sharing with compression',
+    'Push notifications and typing indicators',
+    'Message search and media gallery',
+    'User profiles and status updates'
+  ],
+  technologies: ['Flutter', 'Firebase', 'Cloud Firestore', 'FCM', 'Image Picker', 'Video Player'],
+  image: '/work/mobile/chat-app.webp',
+  featured: false
+},
+{
+  id: 'python-fastapi-backend-concept',
+  title: 'FastAPI Microservices Backend',
+  client: 'Concept Build',
+  category: 'Python / Backend API',
+  role: 'Concept demonstration',
+  description: 'A high-performance REST API built with FastAPI featuring authentication, database integration, background tasks, and comprehensive API documentation.',
+  challenge: 'Showcase expertise in modern Python backend development with async operations, database ORMs, and production-ready API design.',
+  solution: 'Built a scalable FastAPI backend with JWT authentication, SQLAlchemy ORM with PostgreSQL, Celery for background tasks, Redis caching, Pydantic validation, automatic OpenAPI documentation, Docker containerization, and comprehensive test coverage.',
+  results: [
+    'High-performance async REST API',
+    'JWT authentication and authorization',
+    'Background task processing with Celery',
+    'Redis caching layer',
+    'Automatic API documentation',
+    'Docker containerization'
+  ],
+  technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'Pytest'],
+  image: '/work/python/fastapi-backend.webp',
+  featured: false
+},
+{
+  id: 'django-ai-platform-concept',
+  title: 'Django AI Analytics Platform',
+  client: 'Concept Build',
+  category: 'Python / AI & Machine Learning',
+  role: 'Concept demonstration',
+  description: 'An AI-powered analytics platform built with Django featuring machine learning model integration, data visualization, automated reporting, and predictive analytics.',
+  challenge: 'Demonstrate capability to integrate machine learning models into production web applications with Django, including data processing pipelines and real-time predictions.',
+  solution: 'Developed a Django application integrating scikit-learn and TensorFlow models for predictive analytics, Pandas for data processing, Celery for async ML tasks, Chart.js and Plotly for visualizations, REST API for model serving, and admin dashboard for model management.',
+  results: [
+    'ML model integration with Django',
+    'Real-time prediction API endpoints',
+    'Automated data processing pipelines',
+    'Interactive data visualizations',
+    'Admin dashboard for model management',
+    'Scheduled automated reports'
+  ],
+  technologies: ['Python', 'Django', 'TensorFlow', 'scikit-learn', 'Pandas', 'Celery', 'PostgreSQL', 'Redis'],
+  image: '/work/python/django-ai.webp',
+  featured: false
+},
+{
+  id: 'python-automation-suite-concept',
+  title: 'Python Automation Suite',
+  client: 'Concept Build',
+  category: 'Python / Automation',
+  role: 'Concept demonstration',
+  description: 'A comprehensive automation toolkit built with Python for web scraping, data extraction, report generation, and task scheduling.',
+  challenge: 'Showcase Python automation capabilities including web scraping, API integration, data processing, and scheduled task execution.',
+  solution: 'Created an automation suite using Python with Beautiful Soup and Selenium for web scraping, Pandas for data processing, ReportLab for PDF generation, APScheduler for task scheduling, email automation, and a web dashboard for monitoring and configuration.',
+  results: [
+    'Automated web scraping and data extraction',
+    'Scheduled task execution',
+    'Automated report generation (PDF/Excel)',
+    'Email notifications and alerts',
+    'Web dashboard for monitoring',
+    'API integration with multiple services'
+  ],
+  technologies: ['Python', 'Selenium', 'Beautiful Soup', 'Pandas', 'APScheduler', 'Flask', 'ReportLab'],
+  image: '/work/python/automation.webp',
+  featured: false
+},
+{
+  id: 'java-spring-boot-api-concept',
+  title: 'Spring Boot Enterprise API',
+  client: 'Concept Build',
+  category: 'Java / Backend API',
+  role: 'Concept demonstration',
+  description: 'An enterprise-grade REST API built with Spring Boot featuring comprehensive security, microservices architecture, and cloud deployment.',
+  challenge: 'Demonstrate Java Spring Boot expertise with modern practices including Spring Security, JPA, microservices patterns, and cloud-native deployment.',
+  solution: 'Developed a Spring Boot application with Spring Security for authentication/authorization, Spring Data JPA with PostgreSQL, RESTful API design, service layer architecture, exception handling, logging with SLF4J, Swagger documentation, and Docker deployment.',
+  results: [
+    'Production-ready Spring Boot API',
+    'JWT authentication with Spring Security',
+    'JPA/Hibernate data layer',
+    'Comprehensive API documentation',
+    'Exception handling and validation',
+    'Docker containerization'
+  ],
+  technologies: ['Java', 'Spring Boot', 'Spring Security', 'JPA', 'PostgreSQL', 'Maven', 'Docker', 'Swagger'],
+  image: '/work/java/spring-api.webp',
+  featured: false
+},
+{
+  id: 'java-ecommerce-backend-concept',
+  title: 'Java E-Commerce Backend',
+  client: 'Concept Build',
+  category: 'Java / E-Commerce',
+  role: 'Concept demonstration',
+  description: 'A scalable e-commerce backend system built with Java Spring Boot featuring product management, order processing, payment integration, and inventory tracking.',
+  challenge: 'Showcase ability to build complex e-commerce systems with Java including transaction management, payment processing, and inventory synchronization.',
+  solution: 'Built a comprehensive e-commerce backend using Spring Boot with product catalog management, shopping cart system, order processing workflow, Stripe payment integration, inventory tracking with real-time updates, email notifications, and admin API for management.',
+  results: [
+    'Complete e-commerce backend system',
+    'Product catalog and inventory management',
+    'Order processing and payment integration',
+    'Real-time inventory synchronization',
+    'Admin dashboard API',
+    'Automated email notifications'
+  ],
+  technologies: ['Java', 'Spring Boot', 'JPA', 'MySQL', 'Stripe API', 'Redis', 'RabbitMQ', 'Docker'],
+  image: '/work/java/ecommerce-backend.webp',
+  featured: false
 }
 ];
