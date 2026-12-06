@@ -30,8 +30,9 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Vercel compiles this file as its own function. The Node.js runtime can load
-  // the session helper; the default Edge runtime rejects that import.
-  runtime: "nodejs",
+  // Stay on the Edge runtime. Vercel's Node middleware function looks for
+  // next/server in its own node_modules and exits before any page can render.
+  // The session helper uses Web Crypto only, and the import is relative so the
+  // Edge bundle can include it.
   matcher: ["/((?!_next/static|_next/image|assets/|work/|brand/).*)"],
 };
