@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -12,6 +13,7 @@ export interface WorkItem {
   image: string;
   group: string;
   stage: string;
+  frame?: "browser" | "phone";
   fullPage?: string;
 }
 
@@ -85,24 +87,33 @@ export default function WorkIndex({ items }: { items: WorkItem[] }) {
 
       <ul className="tiles">
         {shown.map((item, index) => (
-          <motion.li 
-            key={item.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-          >
+          <motion.li key={item.id}>
             <MagneticCard href={`/case-studies/${item.id}`}>
               <div
-                className="stage stage--sm"
+                className={`stage stage--sm${item.frame === "phone" ? " stage--phone" : ""}`}
                 style={{ "--stage": item.stage } as React.CSSProperties}
               >
-                <BrowserFrame
-                  src={item.image}
-                  alt=""
-                  fullPage={item.fullPage}
-                  priority={index < 3}
-                  sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px"
-                />
+                {item.frame === "phone" ? (
+                  <div className="phone">
+                    <Image
+                      src={item.image}
+                      alt={`${item.client}, ${item.category}`}
+                      width={390}
+                      height={844}
+                      sizes="168px"
+                      priority={index < 3}
+                      unoptimized
+                    />
+                  </div>
+                ) : (
+                  <BrowserFrame
+                    src={item.image}
+                    alt={`${item.client}, ${item.category}`}
+                    fullPage={item.fullPage}
+                    priority={index < 3}
+                    sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px"
+                  />
+                )}
               </div>
               <span className="tile__kind">{item.category}</span>
               <strong>{item.client}</strong>
