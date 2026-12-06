@@ -201,17 +201,31 @@ export function nameFor(study: CaseStudy) {
   return genericClient ? study.title : study.client;
 }
 
-// Broad groups for filtering the full case-study index.
-export function groupFor(study: CaseStudy): string {
+// One set of filters for the homepage and the case-study index.
+export const WORK_GROUPS = [
+  "Web Apps",
+  "WordPress",
+  "Mobile Apps",
+  "E-commerce",
+  "Backend/API",
+  "Game Dev",
+  "UI/UX",
+] as const;
+
+export function groupFor(study: CaseStudy): (typeof WORK_GROUPS)[number] {
   const text = `${study.category} ${study.title}`.toLowerCase();
   if (/wordpress|elementor|divi|woocommerce/.test(text)) return "WordPress";
-  if (/mobile app|mobile game|flutter|react native|godot/.test(text)) return "Mobile Apps";
-  if (/python|django|fastapi/.test(text)) return "Python";
-  if (/java|spring boot/.test(text)) return "Java";
-  if (/game/.test(text)) return "Games";
-  if (/commerce|store|shop|retail|pos|auction|marketplace|rental/.test(text))
-    return "Commerce";
-  if (/platform|saas|scheduler|management|social|cloud|exam|recruit|appointment/.test(text))
-    return "Platforms";
-  return "Websites";
+  if (/godot|unity|mobile game/.test(text)) return "Game Dev";
+  if (/mobile app|flutter|react native/.test(text)) return "Mobile Apps";
+  if (/e-?commerce|auction|marketplace|\bpos\b|retail/.test(text)) return "E-commerce";
+  if (/python|django|fastapi|java|spring|nestjs|backend/.test(text)) return "Backend/API";
+  if (/ui\/ux|ui-ux|figma/.test(text)) return "UI/UX";
+  return "Web Apps";
+}
+
+export function workFrame(study: CaseStudy): "browser" | "phone" {
+  if (study.layout === "phone" || study.layout === "game" || groupFor(study) === "Mobile Apps") {
+    return "phone";
+  }
+  return "browser";
 }

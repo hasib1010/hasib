@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WorkIndex from "@/components/WorkIndex";
 import { getProjects } from "@/lib/content";
-import { groupFor, fullPageFor, nameFor, stageFor } from "@/data/showcase";
+import { groupFor, fullPageFor, nameFor, stageFor, workFrame } from "@/data/showcase";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -15,7 +15,12 @@ export const metadata: Metadata = pageMetadata("/case-studies", {
     "Websites, the Elevate IT agency site, and the Android game Gulpy. Each case study says what it is and what Hasib built.",
 });
 
-export default async function CaseStudiesPage() {
+export default async function CaseStudiesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ group?: string }>;
+}) {
+  const { group } = await searchParams;
   const studies = await getProjects();
   const items = studies.map((study) => ({
     id: study.id,
@@ -23,7 +28,7 @@ export default async function CaseStudiesPage() {
     category: study.category,
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
-    frame: groupFor(study) === "Mobile Apps" ? ("phone" as const) : ("browser" as const),
+    frame: workFrame(study),
     stage: stageFor(study.id),
     fullPage: fullPageFor(study.id),
   }));
@@ -47,7 +52,7 @@ export default async function CaseStudiesPage() {
 
         <section className="case-index">
           <div className="container">
-            <WorkIndex items={items} />
+            <WorkIndex items={items} initial={group} />
           </div>
         </section>
 

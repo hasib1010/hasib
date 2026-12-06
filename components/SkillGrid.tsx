@@ -9,7 +9,6 @@ import {
   SiTypescript,
   SiUnity,
   SiPython,
-  SiJavascript,
   SiPostgresql,
   SiMongodb,
   SiMysql,
@@ -18,7 +17,6 @@ import {
   SiGraphql,
   SiDocker,
   SiWordpress,
-  SiSpring,
   SiSupabase,
 } from "react-icons/si";
 import { Code2 } from "lucide-react";
@@ -29,33 +27,21 @@ const groups: {
   items: { name: string; Icon: ElementType; color: string }[];
 }[] = [
   {
-    label: "Web",
-    note: "Full-stack product work",
+    label: "Web Apps",
+    note: "Product interfaces",
     items: [
       { name: "React", Icon: SiReact, color: "#149ECA" },
       { name: "Next.js", Icon: SiNextdotjs, color: "#111111" },
       { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
-      { name: "Node.js", Icon: SiNodedotjs, color: "#3C873A" },
-      { name: "Python", Icon: SiPython, color: "#3776AB" },
-      { name: "Java", Icon: Code2, color: "#007396" },
-      { name: "NestJS", Icon: SiNestjs, color: "#E0234E" },
-      { name: "GraphQL", Icon: SiGraphql, color: "#E10098" },
-      { name: "Docker", Icon: SiDocker, color: "#2496ED" },
     ],
   },
   {
-    label: "Database",
-    note: "SQL and NoSQL solutions",
-    items: [
-      { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
-      { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-      { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
-      { name: "Redis", Icon: SiRedis, color: "#DC382D" },
-      { name: "Supabase", Icon: SiSupabase, color: "#3ECF8E" },
-    ],
+    label: "WordPress",
+    note: "Themes, builders and shops",
+    items: [{ name: "WordPress", Icon: SiWordpress, color: "#21759B" }],
   },
   {
-    label: "Mobile apps",
+    label: "Mobile Apps",
     note: "iOS and Android",
     items: [
       { name: "Flutter", Icon: SiFlutter, color: "#02569B" },
@@ -63,14 +49,32 @@ const groups: {
     ],
   },
   {
-    label: "WordPress",
-    note: "Custom themes and sites",
+    label: "E-commerce",
+    note: "Checkout and catalogues",
     items: [
-      { name: "WordPress", Icon: SiWordpress, color: "#21759B" },
+      { name: "Next.js", Icon: SiNextdotjs, color: "#111111" },
+      { name: "Node.js", Icon: SiNodedotjs, color: "#3C873A" },
     ],
   },
   {
-    label: "Games",
+    label: "Backend/API",
+    note: "NestJS, Node, Python, Java, databases",
+    items: [
+      { name: "NestJS", Icon: SiNestjs, color: "#E0234E" },
+      { name: "Node.js", Icon: SiNodedotjs, color: "#3C873A" },
+      { name: "Python", Icon: SiPython, color: "#3776AB" },
+      { name: "Java", Icon: Code2, color: "#007396" },
+      { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
+      { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+      { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+      { name: "Redis", Icon: SiRedis, color: "#DC382D" },
+      { name: "Supabase", Icon: SiSupabase, color: "#3ECF8E" },
+      { name: "GraphQL", Icon: SiGraphql, color: "#E10098" },
+      { name: "Docker", Icon: SiDocker, color: "#2496ED" },
+    ],
+  },
+  {
+    label: "Game Dev",
     note: "Mobile arcade and casual",
     items: [
       { name: "Godot / GDScript", Icon: SiGodotengine, color: "#478CBF" },

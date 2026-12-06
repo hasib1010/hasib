@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import BrowserFrame from "@/components/BrowserFrame";
+import { WORK_GROUPS } from "@/data/showcase";
 
 export interface WorkItem {
   id: string;
@@ -60,14 +62,35 @@ function MagneticCard({ children, href }: { children: React.ReactNode; href: str
   );
 }
 
-export default function WorkIndex({ items }: { items: WorkItem[] }) {
+export default function WorkIndex({
+  items,
+  initial,
+  limit,
+  viewAllBase,
+}: {
+  items: WorkItem[];
+  initial?: string;
+  limit?: number;
+  viewAllBase?: string;
+}) {
   const groups = useMemo(() => {
     const counts = new Map<string, number>();
     items.forEach((item) => counts.set(item.group, (counts.get(item.group) ?? 0) + 1));
-    return [["All", items.length] as const, ...counts.entries()];
+    const known = WORK_GROUPS.filter((name) => counts.has(name)).map(
+      (name) => [name, counts.get(name) ?? 0] as const,
+    );
+    const extra = [...counts.entries()].filter(
+      ([name]) => !(WORK_GROUPS as readonly string[]).includes(name),
+    );
+    return [["All", items.length] as const, ...known, ...extra];
   }, [items]);
-  const [active, setActive] = useState("All");
-  const shown = active === "All" ? items : items.filter((item) => item.group === active);
+  const [active, setActive] = useState(
+    initial && (initial === "All" || (WORK_GROUPS as readonly string[]).includes(initial))
+      ? initial
+      : "All",
+  );
+  const matched = active === "All" ? items : items.filter((item) => item.group === active);
+  const shown = typeof limit === "number" ? matched.slice(0, limit) : matched;
 
   return (
     <>
@@ -121,6 +144,22 @@ export default function WorkIndex({ items }: { items: WorkItem[] }) {
           </motion.li>
         ))}
       </ul>
+
+      {viewAllBase ? (
+        <p className="work-all">
+          <Link
+            className="btn btn--primary"
+            href={
+              active === "All"
+                ? viewAllBase
+                : `${viewAllBase}?group=${encodeURIComponent(active)}`
+            }
+          >
+            View all projects
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </p>
+      ) : null}
     </>
   );
 }
