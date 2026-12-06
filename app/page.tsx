@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   Code2,
   Download,
   Gamepad2,
@@ -14,33 +13,26 @@ import {
   ShoppingBag,
   Smartphone,
 } from "lucide-react";
-import BrowserFrame from "@/components/BrowserFrame";
+import { SiWordpress } from "react-icons/si";
 import ContactBlock from "@/components/ContactBlock";
 import CountUp from "@/components/CountUp";
 import DeferredVisuals from "@/components/DeferredVisuals";
 import FiverrReviews from "@/components/FiverrReviews";
-import GameStage from "@/components/GameStage";
 import HeroWall from "@/components/HeroWall";
 import OrderInsights from "@/components/OrderInsights";
 import PlatformIcon from "@/components/PlatformIcon";
+import ReviewStrip from "@/components/ReviewStrip";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
+import WorkIndex from "@/components/WorkIndex";
 import { designConcepts } from "@/data/designs";
 import { agency, highlights, platforms, profile, resume, stack, type PlatformKey } from "@/data/profile";
 import { getProjects, getServices, getTestimonials } from "@/lib/content";
 import { homeJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import {
-  featuredFrom,
-  fullPageFor,
-  liveFor,
-  moreFrom,
-  nameFor,
-  pitchFor,
-  stageFor,
-} from "@/data/showcase";
+import { featuredFrom, groupFor, moreFrom, nameFor, stageFor, workFrame } from "@/data/showcase";
 
 const DesignGallery = dynamic(() => import("@/components/DesignGallery"));
 const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
@@ -50,32 +42,25 @@ export const revalidate = 60;
 
 const services = [
   {
-    title: "Web applications",
+    title: "Web Apps",
     copy: "Websites and web apps with accounts, payments and an admin side. Next.js and React on the front, a real backend behind them.",
     points: ["Next.js & React", "Auth, roles & payments", "Admin dashboards"],
     href: "/services/web-development",
     icon: Globe,
   },
   {
-    title: "Mobile apps",
+    title: "WordPress",
+    copy: "Custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
+    points: ["Themes & Elementor", "WooCommerce", "Headless WordPress"],
+    href: "/case-studies?group=WordPress",
+    icon: SiWordpress,
+  },
+  {
+    title: "Mobile Apps",
     copy: "Cross-platform apps in Flutter and React Native, designed for a phone and built through to an installable preview.",
     points: ["Flutter", "React Native", "iOS & Android"],
     href: "/services/mobile-apps",
     icon: Smartphone,
-  },
-  {
-    title: "Mobile games",
-    copy: "Arcade and casual mobile games. Godot with GDScript, or Unity with C#, including the Android game Gulpy.",
-    points: ["Godot & GDScript", "Unity & C#", "Android builds"],
-    href: "/services/game-development",
-    icon: Gamepad2,
-  },
-  {
-    title: "UI/UX design",
-    copy: "Figma interfaces for sites, apps and marketing pages. The concept gallery below is invented brands, drawn to be buildable.",
-    points: ["Figma", "Desktop & mobile", "Ready to develop"],
-    href: "/services/ui-ux-design",
-    icon: Palette,
   },
   {
     title: "E-commerce",
@@ -85,11 +70,25 @@ const services = [
     icon: ShoppingBag,
   },
   {
-    title: "Backend & APIs",
-    copy: "Data models, APIs and integrations, written so the next developer can read them and the database still makes sense later.",
-    points: ["Node.js & Django", "PostgreSQL & MongoDB", "Third-party APIs"],
+    title: "Backend/API",
+    copy: "NestJS, Node, Python and Java APIs, plus the databases behind them.",
+    points: ["NestJS, Node, Python, Java", "PostgreSQL & MongoDB", "Third-party APIs"],
     href: "/services/backend-development",
     icon: Code2,
+  },
+  {
+    title: "Game Dev",
+    copy: "Arcade and casual mobile games. Godot with GDScript, or Unity with C#, including the Android game Gulpy.",
+    points: ["Godot & GDScript", "Unity & C#", "Android builds"],
+    href: "/services/game-development",
+    icon: Gamepad2,
+  },
+  {
+    title: "UI/UX",
+    copy: "Figma interfaces for sites, apps and marketing pages. The concept gallery below is invented brands, drawn to be buildable.",
+    points: ["Figma", "Desktop & mobile", "Ready to develop"],
+    href: "/services/ui-ux-design",
+    icon: Palette,
   },
 ];
 
@@ -145,21 +144,24 @@ const heroLines = [
   { text: "Designed and built.", em: false },
 ];
 
-const gulpyPhones = [
-  { src: "/work/gulpy/city.webp", alt: "Gulpy gameplay on the city map" },
-  { src: "/work/gulpy/island.webp", alt: "Gulpy gameplay on the island map" },
-];
-
 export default async function Home() {
   const studies = await getProjects();
-  const featured = featuredFrom(studies);
-  const earlier = moreFrom(studies).slice(0, 6);
+  const ordered = [...featuredFrom(studies), ...moreFrom(studies)];
+  const workItems = ordered.map((study) => ({
+    id: study.id,
+    client: nameFor(study),
+    category: study.category,
+    image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
+    group: groupFor(study),
+    frame: workFrame(study),
+    stage: stageFor(study.id),
+  }));
   const catalog = await getServices();
   const quotes = await getTestimonials();
   const cards = services.map((service) => {
     const id = service.href.split("/").pop();
     const remote = catalog.find((item) => item.id === id);
-    return remote ? { ...service, title: remote.title, copy: remote.description } : service;
+    return remote ? { ...service, copy: remote.description } : service;
   });
   return (
     <>
@@ -275,109 +277,35 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="skills" aria-labelledby="skills-title">
-          <div className="container">
-            <header className="section-head">
-              <h2 id="skills-title">Web, mobile, games and the interface.</h2>
-              <p>
-                One person across the stack. Mobile apps in Flutter and React
-                Native. Games in Godot with GDScript, and in Unity with C#.
-              </p>
-            </header>
-            <SkillGrid />
-          </div>
-        </section>
+        <ReviewStrip />
 
         <section className="work" id="work" aria-labelledby="work-title">
           <div className="container">
             <header className="section-head">
               <h2 id="work-title">Selected work</h2>
               <p>
-                Live websites, the agency I run, and Gulpy, an Android game I
-                published. Each one links to a short case study.
+                A few projects from each kind of work. The full set, with the
+                same categories, is on the case studies page.
               </p>
             </header>
+            <WorkIndex items={workItems} limit={9} viewAllBase="/case-studies" />
+          </div>
+        </section>
 
-            <div className="featured">
-              {featured.map((study, index) => (
-                <article
-                  className={`feature${index % 2 ? " feature--flip" : ""}`}
-                  key={study.id}
-                >
-                  {study.layout === "game" ? (
-                    <Link
-                      href={`/case-studies/${study.id}`}
-                      className="game-link"
-                      aria-label={`Read the ${nameFor(study)} case study`}
-                    >
-                      <GameStage
-                        poster={study.image}
-                        icon="/work/gulpy/icon.webp"
-                        iconAlt="Gulpy app icon"
-                        phones={gulpyPhones}
-                      />
-                    </Link>
-                  ) : (
-                    <Link
-                      href={`/case-studies/${study.id}`}
-                      className="stage"
-                      data-tilt
-                      style={{ "--stage": stageFor(study.id) } as React.CSSProperties}
-                      aria-label={`Read the ${nameFor(study)} case study`}
-                    >
-                      <BrowserFrame
-                        src={study.image}
-                        alt={`${nameFor(study)} website`}
-                        label={liveFor(study.id)?.replace(/^https?:\/\//, "") ?? nameFor(study)}
-                        fit
-                        fullPage={fullPageFor(study.id)}
-                        priority={index === 0}
-                        sizes="(max-width: 900px) 92vw, 720px"
-                      />
-                      {fullPageFor(study.id) ? (
-                        <span className="stage__hint">Hover to scroll the live site</span>
-                      ) : null}
-                    </Link>
-                  )}
+        <FiverrReviews />
 
-                  <div className="feature__body">
-                    <p className="feature__kind">{study.category}</p>
-                    <h3>{nameFor(study)}</h3>
-                    <p className="feature__pitch">{pitchFor(study)}</p>
-                    <ul className="feature__results">
-                      {study.results.slice(0, 3).map((result) => (
-                        <li key={result}>
-                          <Check aria-hidden="true" />
-                          {result}
-                        </li>
-                      ))}
-                    </ul>
-                    <ul className="chips" aria-label="Technologies">
-                      {study.technologies.slice(0, 5).map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                    <div className="feature__links">
-                      <Link className="text-link" href={`/case-studies/${study.id}`}>
-                        Read the case study
-                        <ArrowRight aria-hidden="true" />
-                      </Link>
-                      {liveFor(study.id) ? (
-                        <a
-                          className="text-link text-link--muted"
-                          href={liveFor(study.id)}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          Visit live site
-                          <ArrowUpRight aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+        <OrderInsights />
+
+        <section className="skills" aria-labelledby="skills-title">
+          <div className="container">
+            <header className="section-head">
+              <h2 id="skills-title">Web apps, mobile, games and the interface.</h2>
+              <p>
+                The same categories as the project filters: web apps, WordPress,
+                mobile apps, e-commerce, backend APIs, game dev and UI/UX.
+              </p>
+            </header>
+            <SkillGrid />
           </div>
         </section>
 
@@ -391,41 +319,6 @@ export default async function Home() {
               </p>
             </header>
             <DesignGallery items={designConcepts} />
-          </div>
-        </section>
-
-        <section className="work work--more" aria-labelledby="more-work-title">
-          <div className="container">
-            <div className="more-work">
-              <header className="more-work__head">
-                <h3 id="more-work-title">Earlier projects</h3>
-                <Link className="text-link" href="/case-studies">
-                  View all {studies.length} case studies
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </header>
-              <ul className="tiles">
-                {earlier.map((study) => (
-                  <li key={study.id}>
-                    <Link href={`/case-studies/${study.id}`} className="tile">
-                      <div
-                        className="stage stage--sm"
-                        style={{ "--stage": stageFor(study.id) } as React.CSSProperties}
-                      >
-                        <BrowserFrame
-                          src={study.image}
-                          alt={`${nameFor(study)}, ${study.category}`}
-                          fullPage={fullPageFor(study.id)}
-                          sizes="(max-width: 700px) 92vw, 400px"
-                        />
-                      </div>
-                      <span className="tile__kind">{study.category}</span>
-                      <strong>{nameFor(study)}</strong>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </section>
 
@@ -455,17 +348,13 @@ export default async function Home() {
           </section>
         ) : null}
 
-        <FiverrReviews />
-
-        <OrderInsights />
-
         <section className="services" id="services" aria-labelledby="services-title">
           <div className="container">
             <header className="section-head">
               <h2 id="services-title">What I can build for you</h2>
               <p>
-                Web, mobile, games and UI/UX. One person from the first screen
-                to the launch, so nothing gets lost between people.
+                Web apps, WordPress, mobile apps, e-commerce, backend APIs,
+                game dev and UI/UX. One person from the first screen to launch.
               </p>
             </header>
             <ul className="service-list">

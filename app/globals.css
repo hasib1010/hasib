@@ -2181,6 +2181,68 @@ svg {
   font-weight: 500;
 }
 
+.work-all {
+  margin-top: 28px;
+}
+
+.praise {
+  padding: 28px 0 8px;
+  background: var(--bg, #f4f7fb);
+}
+
+.praise__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.praise__card {
+  display: grid;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 16px;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.praise__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.praise__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.praise__card blockquote {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.praise__card figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
 /* Case-study detail */
 .cs-hero {
   padding-top: clamp(32px, 5vw, 56px);
@@ -2585,8 +2647,6 @@ svg {
     .section-head,
     .feature__body,
     .more-work__head,
-    .reviews__head,
-    .reviews__spot > *,
     .service-list > li,
     .stack,
     .steps > li,
@@ -2603,13 +2663,11 @@ svg {
     }
 
     /* Stagger items that sit side by side. */
-    .reviews__spot > :nth-child(2),
     .service-list > li:nth-child(2n),
     .steps > li:nth-child(2) {
       animation-range: entry 10% entry 100%;
     }
 
-    .reviews__spot > :nth-child(3),
     .steps > li:nth-child(3) {
       animation-range: entry 20% cover 30%;
     }
@@ -2999,8 +3057,6 @@ svg {
     .feature__body,
     .feature .stage,
     .more-work__head,
-    .reviews__head,
-    .reviews__spot > *,
     .service-list > li,
     .stack,
     .steps > li,
@@ -3075,7 +3131,7 @@ svg {
 
 .skill-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 0.8fr;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
 }
 
