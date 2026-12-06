@@ -32,18 +32,19 @@ export const caseStudies: CaseStudy[] = [
         category: "Agency website",
         role: "Founder",
         description:
-            "The website for Elevate IT, the software agency I own. It introduces custom software, practical AI, and dedicated engineering teams.",
+            "The website for Elevate IT, the software agency I own. It introduces websites, web applications and custom software, with a portfolio, a blog and a way to start a project.",
         challenge:
-            "The agency needed a clear public site: what Elevate IT builds, who it is for, and a straight path to start a project.",
+            "The agency needed a public site that says what Elevate IT builds, shows the work, and gives someone a straight path to start a project.",
         solution:
-            "I run Elevate IT and the site at elevateit.agency. It presents the studio as an independent engineering partner, with services, capabilities, about, careers, and a way to start a project. The work covers custom software, practical AI and automation, and dedicated teams for clients in the USA, Europe and the Middle East.",
+            "I run Elevate IT and the site at elevateit.agency. The current design is a dark marketing site: a hero, a portfolio of product work, services, about, careers, a blog, and a start-a-project path. The pages are built with Next.js.",
         results: [
             "Public site for the agency I own",
-            "Services, capabilities, about and careers",
+            "Portfolio, services, about, careers and a blog",
             "A direct path to start a project",
         ],
-        technologies: ["Web design", "Web development"],
+        technologies: ["Next.js"],
         image: "/work/live/elevate.webp",
+        gallery: ["/work/elevate/mobile.webp"],
         featured: true,
     },
     {

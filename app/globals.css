@@ -2264,6 +2264,18 @@ svg {
   gap: 16px;
 }
 
+.cs-gallery {
+  display: flex;
+  justify-content: center;
+}
+
+.cs-gallery img {
+  width: min(100%, 390px);
+  height: auto;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+}
+
 .cs-main h2 {
   font-size: var(--step-2);
 }

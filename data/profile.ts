@@ -14,7 +14,7 @@ export const profile = {
     href: "https://wa.me/8801608471414?text=Hi%20Hasib%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   },
   portrait: "/work/hasib-portrait.webp",
-  avatar: "/contact/hasib image.webp",
+  avatar: "/contact/hasib.webp",
   startedYear: 2017,
 };
 
