@@ -174,6 +174,24 @@ export default async function CaseStudyPage({
               <h2>What I built</h2>
               <p>{study.solution}</p>
             </section>
+            {study.gallery?.length && study.layout !== "game" ? (
+              <section>
+                <h2>On a phone</h2>
+                <div className="cs-gallery">
+                  {study.gallery.map((src) => (
+                    <Image
+                      key={src}
+                      src={src}
+                      alt={`${nameFor(study)} on a phone`}
+                      width={315}
+                      height={16000}
+                      unoptimized
+                      sizes="390px"
+                    />
+                  ))}
+                </div>
+              </section>
+            ) : null}
             <section>
               <h2>What went live</h2>
               <ul className="shipped">

@@ -69,11 +69,11 @@ const presentation: Record<
       "An Android hole-and-swallow arcade game. Grow a hole across a city and an island, and race the round's leaderboard.",
   },
   "elevate-it": {
-    stage: "#16325c",
+    stage: "#160b28",
     live: "https://www.elevateit.agency",
     fullPage: "/work/full/elevate.webp",
     pitch:
-      "The site for Elevate IT, the software agency I own. It introduces custom software, practical AI, and dedicated engineering teams.",
+      "The site for Elevate IT, the software agency I own. It introduces websites, web apps and custom software, with a portfolio and a way to start a project.",
   },
   "eco-agriculture-platform": { stage: "#3f7d3a" },
   "deephash-cloud-mining": { stage: "#1d2b4a" },
