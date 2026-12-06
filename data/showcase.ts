@@ -112,9 +112,23 @@ export const fullPageFor = (id: string) => presentation[id]?.fullPage;
 export const pitchFor = (study: CaseStudy) =>
   presentation[study.id]?.pitch ?? study.description;
 
-export const featuredWork = featuredOrder
-  .map((id) => caseStudies.find((study) => study.id === id))
-  .filter((study): study is CaseStudy => Boolean(study));
+export function featuredFrom(studies: CaseStudy[]) {
+  return featuredOrder
+    .map((id) => studies.find((study) => study.id === id))
+    .filter((study): study is CaseStudy => Boolean(study));
+}
+
+export function moreFrom(studies: CaseStudy[]) {
+  const picked = new Set([...featuredOrder, ...moreOrder]);
+  return [
+    ...moreOrder
+      .map((id) => studies.find((study) => study.id === id))
+      .filter((study): study is CaseStudy => Boolean(study)),
+    ...studies.filter((study) => !picked.has(study.id)),
+  ];
+}
+
+export const featuredWork = featuredFrom(caseStudies);
 
 // Strongest visuals first; everything else follows in data order.
 const moreOrder = [
@@ -157,21 +171,14 @@ const relatedIds: Record<string, string[]> = {
   ],
 };
 
-export function relatedWorkFor(serviceId: string) {
+export function relatedWorkFor(serviceId: string, studies: CaseStudy[] = caseStudies) {
   const ids = relatedIds[serviceId] ?? [];
   return ids
-    .map((id) => caseStudies.find((study) => study.id === id))
+    .map((id) => studies.find((study) => study.id === id))
     .filter((study): study is CaseStudy => Boolean(study));
 }
 
-export const moreWork = [
-  ...moreOrder
-    .map((id) => caseStudies.find((study) => study.id === id))
-    .filter((study): study is CaseStudy => Boolean(study)),
-  ...caseStudies.filter(
-    (study) => !featuredOrder.includes(study.id) && !moreOrder.includes(study.id),
-  ),
-];
+export const moreWork = moreFrom(caseStudies);
 
 // Product name for display: the part of the title before ": ", which reads
 // better than generic client labels like "Personal Project".

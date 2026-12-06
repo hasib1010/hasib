@@ -27,16 +27,16 @@ import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
-import { caseStudies } from "@/data/case-studies";
 import { designConcepts } from "@/data/designs";
 import { agency, highlights, platforms, profile, resume, stack, type PlatformKey } from "@/data/profile";
+import { getProjects, getServices, getTestimonials } from "@/lib/content";
 import { homeJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import {
-  featuredWork,
+  featuredFrom,
   fullPageFor,
   liveFor,
-  moreWork,
+  moreFrom,
   nameFor,
   pitchFor,
   stageFor,
@@ -46,6 +46,7 @@ const DesignGallery = dynamic(() => import("@/components/DesignGallery"));
 const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
 
 export const metadata: Metadata = pageMetadata("/");
+export const revalidate = 60;
 
 const services = [
   {
@@ -149,7 +150,17 @@ const gulpyPhones = [
   { src: "/work/gulpy/island.webp", alt: "Gulpy gameplay on the island map" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const studies = await getProjects();
+  const featured = featuredFrom(studies);
+  const earlier = moreFrom(studies).slice(0, 6);
+  const catalog = await getServices();
+  const quotes = await getTestimonials();
+  const cards = services.map((service) => {
+    const id = service.href.split("/").pop();
+    const remote = catalog.find((item) => item.id === id);
+    return remote ? { ...service, title: remote.title, copy: remote.description } : service;
+  });
   return (
     <>
       <JsonLd data={homeJsonLd()} />
@@ -161,7 +172,7 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" aria-labelledby="hero-title" data-glow>
-          <HeroWall />
+          <HeroWall studies={studies} />
           <span className="glow" aria-hidden="true" />
           <div className="container hero__inner">
             <div className="hero__copy">
@@ -288,7 +299,7 @@ export default function Home() {
             </header>
 
             <div className="featured">
-              {featuredWork.map((study, index) => (
+              {featured.map((study, index) => (
                 <article
                   className={`feature${index % 2 ? " feature--flip" : ""}`}
                   key={study.id}
@@ -389,12 +400,12 @@ export default function Home() {
               <header className="more-work__head">
                 <h3 id="more-work-title">Earlier projects</h3>
                 <Link className="text-link" href="/case-studies">
-                  View all {caseStudies.length} case studies
+                  View all {studies.length} case studies
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </header>
               <ul className="tiles">
-                {moreWork.slice(0, 6).map((study) => (
+                {earlier.map((study) => (
                   <li key={study.id}>
                     <Link href={`/case-studies/${study.id}`} className="tile">
                       <div
@@ -418,6 +429,32 @@ export default function Home() {
           </div>
         </section>
 
+        {quotes.source === "database" ? (
+          <section className="container" aria-labelledby="quotes-title" style={{ paddingBottom: "var(--section)" }}>
+            <header className="section-head">
+              <h2 id="quotes-title">What clients say</h2>
+            </header>
+            <ul className="quotes">
+              {quotes.items.map((item) => (
+                <li key={item.id}>
+                  <figure>
+                    <blockquote>{item.quote}</blockquote>
+                    <figcaption>
+                      <strong>{item.author}</strong>
+                      {item.role || item.company ? (
+                        <span>
+                          {" "}
+                          · {[item.role, item.company].filter(Boolean).join(", ")}
+                        </span>
+                      ) : null}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         <FiverrReviews />
 
         <OrderInsights />
@@ -432,7 +469,7 @@ export default function Home() {
               </p>
             </header>
             <ul className="service-list">
-              {services.map((service) => (
+              {cards.map((service) => (
                 <li key={service.title}>
                   <Link href={service.href} className="service" data-glow>
                     <span className="service__icon">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import "./globals.css";
 
 
@@ -69,7 +70,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <meta name="google-site-verification" content="JpcXh7Lfvyrv4_qCeBhDUZeUCMllHLucwPHm2PL4lIg" />
-      <body>{children}</body>
+      <body>
+        <AnalyticsTracker />
+        {children}
+      </body>
     </html>
   );
 }

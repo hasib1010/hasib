@@ -1,19 +1,22 @@
 import Image from "next/image";
-import { featuredWork, moreWork, nameFor } from "@/data/showcase";
+import { caseStudies } from "@/data/case-studies";
+import { featuredFrom, moreFrom, nameFor } from "@/data/showcase";
+import type { CaseStudy } from "@/types";
 
 // Decorative backdrop. The same projects are listed, with text, further down
 // the page. Keep the set small so the homepage does not download every shot.
 const skip = new Set(["/work/lab.webp"]);
-const shots = [...featuredWork, ...moreWork]
-  .filter((study) => study.image && !skip.has(study.image))
-  .slice(0, 12)
-  .map((study) => ({
-    src: study.image,
-    alt: `${nameFor(study)} project preview`,
-  }));
-const columns = [0, 1, 2].map((col) => shots.filter((_, index) => index % 3 === col));
 
-export default function HeroWall() {
+export default function HeroWall({ studies = caseStudies }: { studies?: CaseStudy[] }) {
+  const shots = [...featuredFrom(studies), ...moreFrom(studies)]
+    .filter((study) => study.image && !skip.has(study.image))
+    .slice(0, 12)
+    .map((study) => ({
+      src: study.image,
+      alt: `${nameFor(study)} project preview`,
+    }));
+  const columns = [0, 1, 2].map((col) => shots.filter((_, index) => index % 3 === col));
+
   return (
     <div className="wall" aria-hidden="true">
       <div className="wall__plane">

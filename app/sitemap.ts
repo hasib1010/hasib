@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/data/case-studies";
-import { services } from "@/data/services";
+import { getProjects, getServices } from "@/lib/content";
 import { listPublishedPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
   const posts = await listPublishedPosts();
+  const [caseStudies, services] = await Promise.all([getProjects(), getServices()]);
 
   const pages: MetadataRoute.Sitemap = [
     {

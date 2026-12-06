@@ -10,6 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
+import { getProjects } from "@/lib/content";
 import { fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,13 +18,16 @@ export async function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.id }));
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const study = caseStudies.find((item) => item.id === slug);
+  const studies = await getProjects();
+  const study = studies.find((item) => item.id === slug);
   if (!study) return { title: "Case study not found" };
   return pageMetadata(`/case-studies/${study.id}`, {
     title: study.title,
@@ -38,10 +42,11 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = caseStudies.findIndex((item) => item.id === slug);
+  const studies = await getProjects();
+  const index = studies.findIndex((item) => item.id === slug);
   if (index === -1) notFound();
-  const study = caseStudies[index];
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const study = studies[index];
+  const next = studies[(index + 1) % studies.length];
 
   return (
     <>

@@ -9,6 +9,7 @@ import SiteHeader from "@/components/SiteHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
+import { getProjects, getServices } from "@/lib/content";
 import { groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/schema";
@@ -18,13 +19,15 @@ export async function generateStaticParams() {
   return services.map((service) => ({ slug: service.id }));
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find((item) => item.id === slug);
+  const service = (await getServices()).find((item) => item.id === slug);
   if (!service) return { title: "Service not found" };
   return pageMetadata(`/services/${service.id}`, {
     title: service.title,
@@ -38,10 +41,10 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = services.find((item) => item.id === slug);
+  const service = (await getServices()).find((item) => item.id === slug);
   if (!service) notFound();
 
-  const related = relatedWorkFor(service.id).map((study) => ({
+  const related = relatedWorkFor(service.id, await getProjects()).map((study) => ({
     id: study.id,
     client: nameFor(study),
     category: study.category,
