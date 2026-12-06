@@ -17,8 +17,9 @@ export default function CaseStudiesPage() {
     id: study.id,
     client: nameFor(study),
     category: study.category,
-    image: study.image,
+    image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
+    frame: groupFor(study) === "Mobile Apps" ? ("phone" as const) : ("browser" as const),
     stage: stageFor(study.id),
     fullPage: fullPageFor(study.id),
   }));

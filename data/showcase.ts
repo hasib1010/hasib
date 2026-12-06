@@ -84,13 +84,25 @@ const presentation: Record<
     live: "https://amazoniaroofing.com",
     pitch: "A WordPress website for a roofing contractor, built with Elementor to showcase services and drive customer inquiries."
   },
-  "wp-custom-theme-concept": { stage: "#21759b" },
-  "wp-booking-plugin-concept": { stage: "#0073aa" },
-  "wp-divi-business-concept": { stage: "#2c3e50" },
-  "wp-woocommerce-store-concept": { stage: "#7f54b3" },
-  "fitness-tracker-mobile-concept": { stage: "#00bcd4" },
-  "delivery-driver-app-concept": { stage: "#4caf50" },
-  "chat-messenger-app-concept": { stage: "#2196f3" },
+  "wp-custom-theme-concept": { stage: "#1f4b6e" },
+  "wp-booking-plugin-concept": { stage: "#0b6e4f" },
+  "wp-membership-plugin-concept": { stage: "#3d348b" },
+  "wp-lms-plugin-concept": { stage: "#0f6e8c" },
+  "wp-elementor-restaurant-concept": { stage: "#8c3a2f" },
+  "wp-elementor-realestate-concept": { stage: "#1e3a34" },
+  "wp-elementor-agency-concept": { stage: "#241c3a" },
+  "wp-divi-business-concept": { stage: "#243044" },
+  "wp-woocommerce-store-concept": { stage: "#5c3d7a" },
+  "wp-headless-next-concept": { stage: "#111827" },
+  "wp-speed-seo-concept": { stage: "#14532d" },
+  "fitness-tracker-mobile-concept": { stage: "#0e7490" },
+  "food-delivery-app-concept": { stage: "#c2410c" },
+  "wallet-app-concept": { stage: "#1e1b4b" },
+  "delivery-driver-app-concept": { stage: "#166534" },
+  "chat-messenger-app-concept": { stage: "#1d4ed8" },
+  "shop-app-concept": { stage: "#9a3412" },
+  "booking-app-concept": { stage: "#0f766e" },
+  "healthcare-app-concept": { stage: "#1e3a5f" },
   "python-fastapi-backend-concept": { stage: "#009688" },
   "django-ai-platform-concept": { stage: "#0c4b33" },
   "python-automation-suite-concept": { stage: "#306998" },
@@ -144,7 +156,7 @@ export const moreWork = [
 export function nameFor(study: CaseStudy) {
   const [prefix, rest] = study.title.split(/:\s|\s-\s/);
   if (rest) return prefix.trim();
-  const genericClient = /client|business|project|platform|agency/i.test(study.client);
+  const genericClient = /client|business|project|platform|agency|concept/i.test(study.client);
   return genericClient ? study.title : study.client;
 }
 
@@ -152,7 +164,7 @@ export function nameFor(study: CaseStudy) {
 export function groupFor(study: CaseStudy): string {
   const text = `${study.category} ${study.title}`.toLowerCase();
   if (/wordpress|elementor|divi|woocommerce/.test(text)) return "WordPress";
-  if (/mobile app|flutter|react native/.test(text)) return "Mobile Apps";
+  if (/mobile app|mobile game|flutter|react native|godot/.test(text)) return "Mobile Apps";
   if (/python|django|fastapi/.test(text)) return "Python";
   if (/java|spring boot/.test(text)) return "Java";
   if (/game/.test(text)) return "Games";

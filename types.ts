@@ -27,8 +27,8 @@ export interface CaseStudy {
   technologies: string[];
   image: string;
   gallery?: string[];
-  /** "game" presents phone screenshots instead of a browser frame. */
-  layout?: "site" | "game";
+  /** "game" is Gulpy's stage. "phone" is a device mockup for an app concept. */
+  layout?: "site" | "game" | "phone";
   testimonial?: {
     quote: string;
     author: string;
