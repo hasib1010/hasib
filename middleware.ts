@@ -1,11 +1,28 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
 import { readSession, SESSION_COOKIE } from "./lib/session";
 
-export async function middleware(request: NextRequest) {
+function cookieValue(request: Request, name: string) {
+  const jar = (request as Request & { cookies?: { get?: (key: string) => { value?: string } | undefined } })
+    .cookies;
+  const fromRequest = jar?.get?.(name)?.value;
+  if (fromRequest) return fromRequest;
+  const header = request.headers.get("cookie");
+  if (!header) return undefined;
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return undefined;
+}
+
+function continueRequest() {
+  return new Response(null, { headers: { "x-middleware-next": "1" } });
+}
+
+export async function middleware(request: Request) {
+  const url = new URL(request.url);
   const key = process.env.INDEXNOW_KEY;
-  if (key && request.nextUrl.pathname === `/${key}.txt`) {
-    return new NextResponse(key, {
+  if (key && url.pathname === `/${key}.txt`) {
+    return new Response(key, {
       headers: {
         "content-type": "text/plain; charset=utf-8",
         "cache-control": "public, max-age=3600",
@@ -13,26 +30,23 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  const { pathname } = request.nextUrl;
-  const session = await readSession(request.cookies.get(SESSION_COOKIE)?.value);
+  const { pathname } = url;
+  const session = await readSession(cookieValue(request, SESSION_COOKIE));
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     if (!session) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/admin/login";
-      url.searchParams.set("next", pathname);
-      return NextResponse.redirect(url);
+      const login = new URL("/admin/login", request.url);
+      login.searchParams.set("next", pathname);
+      return Response.redirect(login, 307);
     }
   }
   if (pathname === "/admin/login" && session) {
-    return NextResponse.redirect(new URL("/admin", request.url));
+    return Response.redirect(new URL("/admin", request.url), 307);
   }
-  return NextResponse.next();
+  return continueRequest();
 }
 
 export const config = {
-  // Stay on the Edge runtime. Vercel's Node middleware function looks for
-  // next/server in its own node_modules and exits before any page can render.
-  // The session helper uses Web Crypto only, and the import is relative so the
-  // Edge bundle can include it.
+  // Plain Web Response, with no next/server import. Vercel compiles this file
+  // as its own function, and next/server crashes there (__dirname / missing module).
   matcher: ["/((?!_next/static|_next/image|assets/|work/|brand/).*)"],
 };
