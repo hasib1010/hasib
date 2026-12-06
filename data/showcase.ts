@@ -30,7 +30,7 @@ const presentation: Record<
   },
   "myperfecthire-recruiting-platform": {
     stage: "#4b0a6b",
-    live: "https://myperfecthire.com",
+    live: "https://www.myperfecthire.com",
     fullPage: "/work/full/perfect.webp",
     pitch:
       "Marketing site and lead funnel for a flat-fee executive search firm, including an ROI calculator and content hub.",
@@ -45,14 +45,14 @@ const presentation: Record<
     pitch:
       "Custom baseball glove store with a product builder, stock catalogue and team ordering for a brand serving 500,000+ players.",
   },
+  // i24pay.com and onewzx.com currently answer 503, so they are not linked.
+  // The full-page captures stay so the case studies can still show the work.
   "i24pay-payment-automation": {
     stage: "#3d2fc9",
-    live: "https://i24pay.com",
     fullPage: "/work/full/i24pay.webp",
   },
   "one-newz-express": {
     stage: "#0f4c6e",
-    live: "https://onewzx.com",
     fullPage: "/work/full/onewzx.webp",
   },
   "marblestone-property-management": { stage: "#7d97bd" },
@@ -124,9 +124,23 @@ export const fullPageFor = (id: string) => presentation[id]?.fullPage;
 export const pitchFor = (study: CaseStudy) =>
   presentation[study.id]?.pitch ?? study.description;
 
-export const featuredWork = featuredOrder
-  .map((id) => caseStudies.find((study) => study.id === id))
-  .filter((study): study is CaseStudy => Boolean(study));
+export function featuredFrom(studies: CaseStudy[]) {
+  return featuredOrder
+    .map((id) => studies.find((study) => study.id === id))
+    .filter((study): study is CaseStudy => Boolean(study));
+}
+
+export function moreFrom(studies: CaseStudy[]) {
+  const picked = new Set([...featuredOrder, ...moreOrder]);
+  return [
+    ...moreOrder
+      .map((id) => studies.find((study) => study.id === id))
+      .filter((study): study is CaseStudy => Boolean(study)),
+    ...studies.filter((study) => !picked.has(study.id)),
+  ];
+}
+
+export const featuredWork = featuredFrom(caseStudies);
 
 // Strongest visuals first; everything else follows in data order.
 const moreOrder = [
@@ -142,14 +156,41 @@ const moreOrder = [
   "airnexus-b2b-landing-page",
 ];
 
-export const moreWork = [
-  ...moreOrder
-    .map((id) => caseStudies.find((study) => study.id === id))
-    .filter((study): study is CaseStudy => Boolean(study)),
-  ...caseStudies.filter(
-    (study) => !featuredOrder.includes(study.id) && !moreOrder.includes(study.id),
-  ),
-];
+const relatedIds: Record<string, string[]> = {
+  "web-development": ["elevate-it", "amazonia-roofing", "lso-bar-exam-platform"],
+  "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
+  "mobile-apps": [
+    "fitness-tracker-mobile-concept",
+    "delivery-driver-app-concept",
+    "chat-messenger-app-concept",
+  ],
+  "game-development": ["gulpy"],
+  "frontend-development": [
+    "airnexus-b2b-landing-page",
+    "corporate-agency-website",
+    "dynamic-restaurant-website",
+  ],
+  "backend-development": [
+    "inter-cafe-social-platform",
+    "python-fastapi-backend-concept",
+    "java-spring-boot-api-concept",
+  ],
+  "ecommerce": ["fliday-esim", "super-media-bros-auction", "44pro-custom-ecommerce"],
+  "website-maintenance": [
+    "marblestone-property-management",
+    "clemson-printing-lab-scheduler",
+    "eco-agriculture-platform",
+  ],
+};
+
+export function relatedWorkFor(serviceId: string, studies: CaseStudy[] = caseStudies) {
+  const ids = relatedIds[serviceId] ?? [];
+  return ids
+    .map((id) => studies.find((study) => study.id === id))
+    .filter((study): study is CaseStudy => Boolean(study));
+}
+
+export const moreWork = moreFrom(caseStudies);
 
 // Product name for display: the part of the title before ": ", which reads
 // better than generic client labels like "Personal Project".

@@ -18,7 +18,7 @@ export default function ContactBlock({
           <div className="contact__person">
             <Image
               src={profile.avatar}
-              alt={profile.name}
+              alt={`Portrait of ${profile.name}`}
               width={64}
               height={64}
               unoptimized
