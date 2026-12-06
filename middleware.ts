@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { readSession, SESSION_COOKIE } from "@/lib/session";
+import { readSession, SESSION_COOKIE } from "./lib/session";
 
 export async function middleware(request: NextRequest) {
   const key = process.env.INDEXNOW_KEY;
@@ -30,5 +30,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Vercel compiles this file as its own function. The Node.js runtime can load
+  // the session helper; the default Edge runtime rejects that import.
+  runtime: "nodejs",
   matcher: ["/((?!_next/static|_next/image|assets/|work/|brand/).*)"],
 };
