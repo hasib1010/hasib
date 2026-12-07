@@ -22,6 +22,8 @@ Hasib (Md Hasibul Hasan) is an independent developer and the founder of Elevate 
 - [Elevate IT](https://hasibventure.com/case-studies/elevate-it): The agency site Hasib owns.
 - [Fliday](https://hasibventure.com/case-studies/fliday-esim): A travel eSIM store, live at https://fliday.com
 - [Amazonia Roofing](https://hasibventure.com/case-studies/amazonia-roofing): A WordPress site for a roofing contractor, live at https://amazoniaroofing.com
+- [Pena Holland](https://hasibventure.com/case-studies/pena-holland): A Next.js repair studio and shop in Nijmegen, live at https://penaholland.nl
+- [Kolega Informatyk](https://hasibventure.com/case-studies/kolega-informatyk): A Next.js site for a data-recovery lab in Gdańsk, live at https://kolegainformatyk.pl/pl
 
 ## Blog
 
