@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { OG_IMAGE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 
 export async function generateMetadata(): Promise<Metadata> {
-  const origin = "https://hasibventure.com";
+  const origin = SITE_URL;
 
   return {
     metadataBase: new URL(origin),
@@ -32,14 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: "en_US",
       siteName: "Hasib Venture",
-      images: [
-        {
-          url: `${origin}/og.png`,
-          width: 1200,
-          height: 630,
-          alt: "Md Hasibul Hasan. Full-stack web, mobile apps, games and UI/UX.",
-        },
-      ],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",

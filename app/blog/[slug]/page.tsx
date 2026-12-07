@@ -10,7 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { readingMinutes, renderMarkdown } from "@/lib/markdown";
 import { getPublishedPost, listPublishedPosts, relatedPosts } from "@/lib/posts";
 import { blogPostingJsonLd } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, resolveShareImage } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -35,9 +35,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
-      images: post.cover_image_url
-        ? [{ url: post.cover_image_url, alt: post.image_alt || post.title }]
-        : undefined,
+      images: [await resolveShareImage(post.cover_image_url, post.image_alt || post.title)],
     },
   });
 }

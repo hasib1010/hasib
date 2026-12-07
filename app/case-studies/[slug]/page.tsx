@@ -13,7 +13,7 @@ import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/content";
 import { fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, resolveShareImage } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.id }));
@@ -33,7 +33,9 @@ export async function generateMetadata({
   return pageMetadata(`/case-studies/${study.id}`, {
     title: study.title,
     description: study.description,
-    openGraph: { images: [study.image] },
+    openGraph: {
+      images: [await resolveShareImage(study.image, `${study.title} by Md Hasibul Hasan`)],
+    },
   });
 }
 
