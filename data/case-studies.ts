@@ -48,6 +48,56 @@ export const caseStudies: CaseStudy[] = [
         featured: true,
     },
     {
+        id: "pena-holland",
+        title: "Pena Holland: Device repair and shop",
+        client: "Pena Holland",
+        category: "E-commerce · Device repair",
+        role: "Web development",
+        description:
+            "The website for Pena Holland, a device-repair studio in Nijmegen. Visitors start a repair, book a handover, and can buy refurbished devices and accessories.",
+        challenge:
+            "The studio needed one site where someone can choose a device, see the repair, book a workshop visit, pickup or shipment, and also buy from the shop.",
+        solution:
+            "I built the site at penaholland.nl as a Next.js app. The homepage starts a repair for smartphones, tablets, laptops and consoles, then a repair wizard takes the device and the fault. A visitor can book a workshop visit, pickup and delivery in Nijmegen and Arnhem, or PostNL shipping, and check a postcode before booking. The shop lists refurbished devices and accessories, with a cart. There is an account, a repair-status page and a business login. The shop names iDEAL, Wero, Visa, Mastercard and Klarna as ways to pay.",
+        results: [
+            "Live at penaholland.nl",
+            "Repair flow for phones, tablets, laptops and consoles",
+            "Workshop visits, local pickup and PostNL shipping, with a postcode check",
+            "Shop and cart for refurbished devices and accessories",
+            "Repair status, an account and a business login",
+        ],
+        technologies: ["Next.js", "React", "Tailwind CSS"],
+        image: "/work/live/pena.webp",
+        gallery: ["/work/pena/mobile.webp"],
+        link: "https://penaholland.nl",
+        featured: true,
+    },
+    {
+        id: "kolega-informatyk",
+        title: "Kolega Informatyk: Data recovery lab",
+        client: "Kolega Informatyk",
+        category: "Web app · Computer service",
+        role: "Web development",
+        description:
+            "The website for Kolega Informatyk, a computer workshop and data-recovery lab in Gdańsk. It explains the recovery process, takes a request, and includes a PC builder.",
+        challenge:
+            "The lab needed a site that covers recovery and repair in enough detail for someone to start an order, and that reads in Polish, English and Ukrainian.",
+        solution:
+            "I built the site at kolegainformatyk.pl as a Next.js app. The Polish homepage leads with data recovery and repairs, a symptom picker, and a three-step process: describe the case, receive a file list and a quote, then approve the recovery. Service pages cover disks, SSDs, RAID, phones, drones, laptops, MacBooks and consoles. There is a price list, guides, a blog, and a page about the lab. A PC configurator asks what the computer is for, then shows a compatible build and its price. Order status sits on a separate client panel. The same site is published in Polish, English and Ukrainian.",
+        results: [
+            "Live at kolegainformatyk.pl",
+            "Recovery and repair pages, a price list, guides and a blog",
+            "A symptom picker and an order form, with status on a client panel",
+            "A PC configurator that shows a compatible build and its price",
+            "Polish, English and Ukrainian versions",
+        ],
+        technologies: ["Next.js", "React", "Tailwind CSS"],
+        image: "/work/live/kolega.webp",
+        gallery: ["/work/kolega/mobile.webp"],
+        link: "https://kolegainformatyk.pl/pl",
+        featured: true,
+    },
+    {
         "id": "inter-cafe-social-platform",
         "title": "Inter Cafe: Full-Stack Social Media Platform",
         "client": "Personal Project",

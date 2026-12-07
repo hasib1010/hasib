@@ -75,6 +75,20 @@ const presentation: Record<
     pitch:
       "The site for Elevate IT, the software agency I own. It introduces websites, web apps and custom software, with a portfolio and a way to start a project.",
   },
+  "pena-holland": {
+    stage: "#16120e",
+    live: "https://penaholland.nl",
+    fullPage: "/work/full/pena.webp",
+    pitch:
+      "A repair studio in Nijmegen. Start a repair, book pickup or shipping, and buy refurbished devices and accessories.",
+  },
+  "kolega-informatyk": {
+    stage: "#0c1b33",
+    live: "https://kolegainformatyk.pl/pl",
+    fullPage: "/work/full/kolega.webp",
+    pitch:
+      "A data-recovery lab in Gdańsk. Service pages, an order form, a client status panel and a PC builder, in three languages.",
+  },
   "eco-agriculture-platform": { stage: "#3f7d3a" },
   "deephash-cloud-mining": { stage: "#1d2b4a" },
   "airnexus-b2b-landing-page": { stage: "#d4672b" },
@@ -111,6 +125,8 @@ const presentation: Record<
 };
 
 const featuredOrder = [
+  "pena-holland",
+  "kolega-informatyk",
   "i-need-hypno",
   "fliday-esim",
   "super-media-bros-auction",
@@ -157,7 +173,7 @@ const moreOrder = [
 ];
 
 const relatedIds: Record<string, string[]> = {
-  "web-development": ["elevate-it", "amazonia-roofing", "lso-bar-exam-platform"],
+  "web-development": ["kolega-informatyk", "elevate-it", "amazonia-roofing"],
   "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
   "mobile-apps": [
     "fitness-tracker-mobile-concept",
@@ -175,7 +191,7 @@ const relatedIds: Record<string, string[]> = {
     "python-fastapi-backend-concept",
     "java-spring-boot-api-concept",
   ],
-  "ecommerce": ["fliday-esim", "super-media-bros-auction", "44pro-custom-ecommerce"],
+  "ecommerce": ["pena-holland", "fliday-esim", "super-media-bros-auction"],
   "website-maintenance": [
     "marblestone-property-management",
     "clemson-printing-lab-scheduler",
