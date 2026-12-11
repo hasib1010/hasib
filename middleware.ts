@@ -1,3 +1,4 @@
+import { agentDestination, isAiAgent } from "./lib/agent/bots";
 import { readSession, SESSION_COOKIE } from "./lib/session";
 
 function cookieValue(request: Request, name: string) {
@@ -14,8 +15,19 @@ function cookieValue(request: Request, name: string) {
   return undefined;
 }
 
-function continueRequest() {
-  return new Response(null, { headers: { "x-middleware-next": "1" } });
+function continueRequest(varyUserAgent = false) {
+  const headers = new Headers();
+  headers.set("x-middleware-next", "1");
+  if (varyUserAgent) headers.set("vary", "User-Agent");
+  return new Response(null, { headers });
+}
+
+function rewriteToAgent(request: Request, dest: string) {
+  const url = new URL(request.url);
+  const headers = new Headers();
+  headers.set("vary", "User-Agent");
+  headers.set("x-middleware-rewrite", new URL(`${dest}${url.search}`, request.url).toString());
+  return new Response(null, { headers });
 }
 
 export async function middleware(request: Request) {
@@ -41,6 +53,12 @@ export async function middleware(request: Request) {
   }
   if (pathname === "/admin/login" && session) {
     return Response.redirect(new URL("/admin", request.url), 307);
+  }
+
+  const dest = agentDestination(pathname);
+  if (dest) {
+    if (isAiAgent(request.headers.get("user-agent"))) return rewriteToAgent(request, dest);
+    return continueRequest(true);
   }
   return continueRequest();
 }

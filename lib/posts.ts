@@ -128,14 +128,25 @@ async function publishedFromDatabase() {
   return rows.map((row) => mapRow(row as Record<string, unknown>));
 }
 
-export async function listPublishedPosts() {
+export function isAgentAnswerPost(post: Post) {
+  return post.category === "agent-answer" || post.tags.includes("agent-answer");
+}
+
+export async function listPublishedPosts(options?: { agentAnswers?: "omit" | "only" | "include" }) {
+  const mode = options?.agentAnswers ?? "omit";
+  const keep = (post: Post) => {
+    const answer = isAgentAnswerPost(post);
+    if (mode === "only") return answer;
+    if (mode === "omit") return !answer;
+    return true;
+  };
   try {
     const rows = await publishedFromDatabase();
-    if (!rows || rows.length === 0) return samplePosts;
-    return rows;
+    if (!rows || rows.length === 0) return samplePosts.filter(keep);
+    return rows.filter(keep);
   } catch (error) {
     console.error("Falling back to sample posts", error);
-    return samplePosts;
+    return samplePosts.filter(keep);
   }
 }
 
