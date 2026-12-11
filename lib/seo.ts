@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { markdownPath } from "@/lib/agent/bots";
 
 export const SITE_URL = "https://hasibventure.com";
 
@@ -117,11 +118,17 @@ export async function resolveShareImage(src?: string | null, alt?: string | null
 export function pageMetadata(path: string, metadata: Metadata = {}): Metadata {
   const url = absoluteUrl(path);
   const { openGraph, alternates, ...rest } = metadata;
+  const markdown = markdownPath(path);
+  const types = {
+    ...(alternates?.types ?? {}),
+    ...(markdown ? { "text/markdown": absoluteUrl(markdown) } : {}),
+  };
   return {
     ...rest,
     alternates: {
       ...alternates,
       canonical: url,
+      ...(Object.keys(types).length ? { types } : {}),
     },
     openGraph: {
       siteName: "Hasib Venture",

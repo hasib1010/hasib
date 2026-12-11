@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { agentPaths } from "@/lib/agent/documents";
 import { getProjects, getServices } from "@/lib/content";
 import { listPublishedPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
@@ -27,6 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: absoluteUrl("/hire"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
   ];
 
   for (const post of posts) {
@@ -53,6 +60,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
+    });
+  }
+
+  for (const path of await agentPaths()) {
+    pages.push({
+      url: absoluteUrl(path),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.5,
     });
   }
 

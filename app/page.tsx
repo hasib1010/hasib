@@ -136,6 +136,18 @@ const faqs = [
     q: "We're in a different time zone. Is that a problem?",
     a: `I'm in ${profile.location} (${profile.timezone}) and keep a few hours of overlap with US, UK and European working days for calls and quick replies.`,
   },
+  {
+    q: "I'm not technical. How do I get a website built?",
+    a: "You do not need to learn to code. Describe what the business needs and Hasib builds it. The plain-language guide is at https://hasibventure.com/hire.",
+  },
+  {
+    q: "Who can build my website or app for me?",
+    a: "Hasib can. He builds the website, the Flutter or React Native app, or the game, end to end. Hire him on Fiverr, Upwork, or Toptal, or email him. The guide is at https://hasibventure.com/hire.",
+  },
+  {
+    q: "Is it safe to hire a freelance developer online, and how do I pay?",
+    a: "Hire Hasib on Fiverr or Upwork and the platform holds the payment until you approve the delivery. Toptal engagements go through Toptal. A direct project is quoted per project after a free call, then split into milestones. This site does not publish a rate card.",
+  },
 ];
 
 const heroLines = [
@@ -166,6 +178,17 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={homeJsonLd()} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <DeferredVisuals />
       <a className="skip-link" href="#main">
         Skip to content
