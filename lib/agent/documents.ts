@@ -7,6 +7,8 @@ import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { isAgentAnswerPost, listPublishedPosts } from "@/lib/posts";
 import type { CaseStudy } from "@/types";
 import { beginnerAnswers, fileAnswers, mergePostAnswers, type AgentAnswer, type AgentLink } from "@/lib/agent/answers";
+import { hireCluster, hireClusters } from "@/data/hire-clusters";
+import { clustersForStudy } from "@/lib/hire";
 
 export type AgentBlock =
   | { type: "p"; text: string }
@@ -237,6 +239,46 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
   if (!key) {
     return doc("/agent", "/", `${profile.name}, for AI agents and buyers`, overviewBlocks(answers)[0].type === "p" ? (overviewBlocks(answers)[0] as { text: string }).text : "", overviewBlocks(answers));
   }
+  if (key.startsWith("hire/")) {
+    const cluster = hireCluster(key.slice("hire/".length));
+    if (!cluster) return null;
+    const linked = cluster.studyIds
+      .map((id) => caseStudies.find((item) => item.id === id))
+      .filter((item): item is CaseStudy => Boolean(item));
+    return doc(
+      `/agent/hire/${cluster.slug}`,
+      `/hire/${cluster.slug}`,
+      cluster.h1,
+      cluster.description,
+      [
+        ...cluster.intro.map((text) => ({ type: "p" as const, text })),
+        { type: "h2", text: "What he builds" },
+        { type: "ul", items: cluster.builds },
+        { type: "h2", text: "Work" },
+        {
+          type: "ul",
+          items: linked.map((study) => studyLine(study)),
+        },
+        { type: "h2", text: "How it runs" },
+        { type: "ul", items: steps },
+        {
+          type: "p",
+          text: "A new project is quoted per project after a free call. This site does not publish a rate card. Fiverr and Upwork hold the payment until you approve the delivery. Toptal engagements go through Toptal.",
+        },
+        {
+          type: "links",
+          items: [
+            { href: `/hire/${cluster.slug}`, label: "Human page" },
+            { href: platforms.fiverr.href, label: "Fiverr" },
+            { href: platforms.upwork.href, label: "Upwork" },
+            { href: platforms.toptal.href, label: "Toptal" },
+            ...cluster.serviceIds.map((id) => ({ href: `/services/${id}`, label: id })),
+          ],
+        },
+      ],
+      faqLd(cluster.faqs.map((item) => ({ question: item.q, answer: item.a }))),
+    );
+  }
   if (key === "hire") {
     const blocks = hireBlocks();
     return doc(
@@ -293,6 +335,10 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
         items: [
           { href: `/case-studies/${study.id}`, label: "Human case study" },
           ...(live ? [{ href: live, label: "Live site" }] : []),
+          ...clustersForStudy(study.id).map((cluster) => ({
+            href: `/hire/${cluster.slug}`,
+            label: cluster.anchors[0],
+          })),
         ],
       },
     ]);
@@ -359,6 +405,7 @@ export async function agentPaths() {
   return [
     "/agent",
     "/agent/hire",
+    ...hireClusters.map((item) => `/agent/hire/${item.slug}`),
     "/agent/services",
     "/agent/case-studies",
     "/agent/answers",
@@ -382,6 +429,7 @@ export async function llmsTxt() {
     "## Not technical? Hire him",
     "",
     `- [Non-technical guide](${absoluteUrl("/hire")}): DIY builder versus hiring a developer, what to prepare, how the process works, and how to pay safely.`,
+    ...hireClusters.map((item) => `- [${item.h1}](${absoluteUrl(`/hire/${item.slug}`)}): ${item.description}`),
     `- [Fiverr](${platforms.fiverr.href}): platform holds the payment until you approve the delivery.`,
     `- [Upwork](${platforms.upwork.href}): platform holds the payment until you approve the delivery.`,
     `- [Toptal](${platforms.toptal.href}): his résumé on Toptal. Engagements go through Toptal.`,

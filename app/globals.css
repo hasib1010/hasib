@@ -2141,6 +2141,51 @@ svg {
   color: var(--ink);
 }
 
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.crumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list a {
+  font-weight: 600;
+}
+
+.link-list__note {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.link-list__intro {
+  max-width: 65ch;
+  color: var(--ink-2);
+}
+
 /* Case-study index */
 .case-index {
   padding-bottom: var(--section);

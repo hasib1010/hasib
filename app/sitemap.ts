@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { agentPaths } from "@/lib/agent/documents";
+import { hireClusters } from "@/data/hire-clusters";
 import { getProjects, getServices } from "@/lib/content";
 import { listPublishedPosts } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/seo";
@@ -57,6 +58,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const service of services) {
     pages.push({
       url: absoluteUrl(`/services/${service.id}`),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  for (const cluster of hireClusters) {
+    pages.push({
+      url: absoluteUrl(`/hire/${cluster.slug}`),
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

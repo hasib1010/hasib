@@ -17,7 +17,9 @@ The build happens in the open. You get a preview you can click, or an installabl
 
 Launch is the handover, not the end of the conversation. The repository, hosting, and third-party accounts are in your name or transferred to you. Bugs that show up in the agreed window after launch are fixed. After that, monthly maintenance is available, or you can hire me per task.
 
-I work from Bangladesh, on GMT+6, and keep overlap with US, UK, and European hours for calls. The person you talk to is the person doing the work.`,
+I work from Bangladesh, on GMT+6, and keep overlap with US, UK, and European hours for calls. The person you talk to is the person doing the work.
+
+If you already know the kind of job, the [full-stack hiring page](/hire/full-stack-developer) and the [notes on maintenance](/hire/website-maintenance) are the short versions. The [non-technical guide](/hire) is the longer one.`,
     cover_image_url: null,
     image_alt: null,
     tags: ["process", "freelance"],
@@ -45,7 +47,9 @@ Games are Godot with GDScript, or Unity with C#. Gulpy, the Android hole-and-swa
 
 WordPress is in the mix when a business wants Elementor and a site they can edit themselves. Amazonia Roofing is a live example.
 
-I design the screens in Figma when the interface needs to be settled before the build. The concept boards on this site are invented brands. The client work is labeled as client work.`,
+I design the screens in Figma when the interface needs to be settled before the build. The concept boards on this site are invented brands. The client work is labeled as client work.
+
+The matching hiring pages are [Next.js](/hire/nextjs-developer), [Flutter](/hire/flutter-developer), [React Native](/hire/react-native-developer), [WordPress](/hire/wordpress-developer), [games](/hire/game-developer), and [interface design](/hire/ui-ux-designer).`,
     cover_image_url: null,
     image_alt: null,
     tags: ["nextjs", "flutter", "godot"],
@@ -69,7 +73,7 @@ I built the gameplay, the interface, and the Android build myself. The rounds ar
 
 Godot and GDScript are a good fit for this kind of 2D arcade game. Unity and C# are there when a project needs that engine instead. The case study on this site shows the phone screens and what shipped.
 
-If you want something in the same family, a small game with a clear loop and an installable build, that is a conversation I know how to have.`,
+If you want something in the same family, a small game with a clear loop and an installable build, that is a conversation I know how to have. The [game hiring page](/hire/game-developer) says what is real and what is only a skill named on the site, and the [Gulpy case study](/case-studies/gulpy) shows the screens.`,
     cover_image_url: "/work/gulpy/feature.webp",
     image_alt: "Gulpy gameplay, a hole-and-swallow arcade game",
     tags: ["godot", "android", "games"],

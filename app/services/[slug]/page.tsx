@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactBlock from "@/components/ContactBlock";
+import LinkList from "@/components/LinkList";
 import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -13,6 +15,7 @@ import { getProjects, getServices } from "@/lib/content";
 import { groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/schema";
+import { linksOnService } from "@/lib/hire";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -64,10 +67,13 @@ export default async function ServicePage({
       <main id="main">
         <section className="page-hero">
           <div className="container">
-            <Link className="crumb" href="/#services">
-              <ArrowLeft aria-hidden="true" />
-              All services
-            </Link>
+            <Breadcrumbs
+              items={[
+                { href: "/", label: "Home" },
+                { href: "/#services", label: "Services" },
+                { href: `/services/${service.id}`, label: service.title },
+              ]}
+            />
             <h1>{service.title}</h1>
             <p>{service.description}</p>
           </div>
@@ -192,6 +198,11 @@ export default async function ServicePage({
         </section>
         ) : null}
 
+        <LinkList
+          id="service-hire"
+          title="Hire for this kind of work"
+          links={linksOnService(service.id)}
+        />
         <ContactBlock />
       </main>
       <SiteFooter />

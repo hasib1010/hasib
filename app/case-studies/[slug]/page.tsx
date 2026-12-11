@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import BrowserFrame from "@/components/BrowserFrame";
 import GameStage from "@/components/GameStage";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactBlock from "@/components/ContactBlock";
+import LinkList from "@/components/LinkList";
 import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -13,6 +15,7 @@ import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/content";
 import { fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
+import { linksOnStudy } from "@/lib/hire";
 import { pageMetadata, resolveShareImage } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -60,10 +63,13 @@ export default async function CaseStudyPage({
       <main id="main">
         <section className="cs-hero">
           <div className="container">
-            <Link className="crumb" href="/case-studies">
-              <ArrowLeft aria-hidden="true" />
-              All case studies
-            </Link>
+            <Breadcrumbs
+              items={[
+                { href: "/", label: "Home" },
+                { href: "/case-studies", label: "Case studies" },
+                { href: `/case-studies/${study.id}`, label: study.title },
+              ]}
+            />
             <div className="cs-hero__top">
               <div>
                 <p className="cs-hero__kind">{study.category}</p>
@@ -207,6 +213,12 @@ export default async function CaseStudyPage({
             </section>
           </div>
         </div>
+
+        <LinkList
+          id="related-hiring"
+          title="Related on this site"
+          links={linksOnStudy(study)}
+        />
 
         <section className="next-case container" aria-label="Next case study">
           <Link href={`/case-studies/${next.id}`}>

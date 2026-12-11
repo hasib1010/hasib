@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactBlock from "@/components/ContactBlock";
 import JsonLd from "@/components/JsonLd";
+import LinkList from "@/components/LinkList";
 import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { beginnerAnswers } from "@/lib/agent/answers";
+import { hireClusters } from "@/lib/hire";
 import { platforms, profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/seo";
 
@@ -47,10 +49,12 @@ export default function HirePage() {
       <main id="main">
         <section className="page-hero">
           <div className="container">
-            <Link className="crumb" href="/">
-              <ArrowLeft aria-hidden="true" />
-              Home
-            </Link>
+            <Breadcrumbs
+              items={[
+                { href: "/", label: "Home" },
+                { href: "/hire", label: "Hire" },
+              ]}
+            />
             <h1>Hire Hasib if you are not technical</h1>
             <p>
               You do not need to learn to code. Describe what the business needs. Hasib designs and builds the website,
@@ -165,6 +169,13 @@ export default function HirePage() {
             </a>
           </aside>
         </div>
+
+        <LinkList
+          id="hire-kinds"
+          title="Hire by the kind of work"
+          intro="These pages go into one skill each: what he actually builds, the case studies that match, and how to start."
+          links={hireClusters.map((item) => ({ href: `/hire/${item.slug}`, label: item.h1 }))}
+        />
 
         <section className="faq" aria-labelledby="hire-faq">
           <div className="container faq__grid">

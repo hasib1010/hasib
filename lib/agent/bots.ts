@@ -57,7 +57,8 @@ export function agentDestination(pathname: string) {
     pathname.startsWith("/blog/") ||
     pathname === "/services" ||
     pathname.startsWith("/services/") ||
-    pathname === "/hire"
+    pathname === "/hire" ||
+    pathname.startsWith("/hire/")
   ) {
     return pathname === "/" ? "/agent" : `/agent${pathname}`;
   }
@@ -66,7 +67,7 @@ export function agentDestination(pathname: string) {
 
 export function markdownPath(humanPath: string) {
   if (humanPath === "/") return "/agent-md";
-  if (humanPath === "/hire") return "/agent-md/hire";
+  if (humanPath === "/hire" || humanPath.startsWith("/hire/")) return `/agent-md${humanPath}`;
   if (
     humanPath === "/case-studies" ||
     humanPath.startsWith("/case-studies/") ||
