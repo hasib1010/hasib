@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactBlock from "@/components/ContactBlock";
+import LinkList from "@/components/LinkList";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { readingMinutes, renderMarkdown } from "@/lib/markdown";
 import { getPublishedPost, listPublishedPosts, relatedPosts } from "@/lib/posts";
 import { blogPostingJsonLd } from "@/lib/schema";
+import { linksOnPost } from "@/lib/hire";
 import { pageMetadata, resolveShareImage } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -65,10 +67,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <SiteHeader />
       <main id="main">
         <article className="container post">
-          <Link className="crumb" href="/blog">
-            <ArrowLeft aria-hidden="true" />
-            All notes
-          </Link>
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/blog", label: "Notes" },
+              { href: `/blog/${post.slug}`, label: post.title },
+            ]}
+          />
           <p className="blog-meta">
             {post.category ? <span>{post.category}</span> : null}
             {post.published_at ? <time dateTime={post.published_at}>{formatDate(post.published_at)}</time> : null}
@@ -91,6 +96,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ) : null}
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content_md) }} />
         </article>
+
+        <LinkList
+          id="post-hire"
+          title="If you are hiring"
+          links={linksOnPost(post)}
+        />
 
         {related.length ? (
           <section className="container related-posts" aria-labelledby="related-posts">
