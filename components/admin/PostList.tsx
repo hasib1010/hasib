@@ -20,7 +20,26 @@ export default function PostList() {
   }
 
   useEffect(() => {
-    load();
+    let cancelled = false;
+    fetch("/api/admin/posts", { cache: "no-store" })
+      .then(async (response) => {
+        const body = (await response.json()) as { posts?: Post[]; error?: string };
+        if (cancelled) return;
+        if (!response.ok) {
+          setError(body.error || "Could not load posts");
+          setPosts([]);
+          return;
+        }
+        setPosts(body.posts ?? []);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setError("Could not load posts");
+        setPosts([]);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function remove(id: string) {
