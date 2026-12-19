@@ -8,7 +8,7 @@ Set these in the Vercel project for Production (and Preview, if you want the das
 
 | Variable | Required for | Notes |
 | --- | --- | --- |
-| `POSTGRES_URL` | Blog, content, analytics | Vercel Postgres or Neon connection string. `DATABASE_URL` is accepted as a fallback. |
+| `POSTGRES_URL` | Blog, content, analytics | PostgreSQL connection string (`postgresql://...`). `DATABASE_URL` is accepted as a fallback. Use `sslmode=require` for a remote TLS server. |
 | `DATABASE_URL` | Same as `POSTGRES_URL` | Used only when `POSTGRES_URL` is empty. |
 | `BLOB_READ_WRITE_TOKEN` | Cover and image uploads | Vercel Blob read/write token. |
 | `BLOG_API_TOKEN` | `POST/PUT/DELETE /api/blog/posts` and `POST /api/blog/upload` | Send as `Authorization: Bearer <token>`. See `docs/BLOG_API.md`. |
