@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 const technologies = [
   "React", "Next.js", "TypeScript", "Node.js", "Python", "Java",
   "Flutter", "React Native", "PostgreSQL", "MongoDB", "Docker",
-  "AWS", "GraphQL", "FastAPI", "Spring Boot", "WordPress"
+  "AWS", "GraphQL", "FastAPI", "Spring Boot", "WordPress", "Squarespace"
 ];
 
 export default function TechMarquee() {

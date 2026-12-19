@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import BrowserFrame from "@/components/BrowserFrame";
-import { WORK_GROUPS } from "@/data/showcase";
+import { resolveWorkGroup, WORK_GROUPS } from "@/data/showcase";
 
 export interface WorkItem {
   id: string;
@@ -84,9 +84,10 @@ export default function WorkIndex({
     );
     return [["All", items.length] as const, ...known, ...extra];
   }, [items]);
+  const resolvedInitial = resolveWorkGroup(initial);
   const [active, setActive] = useState(
-    initial && (initial === "All" || (WORK_GROUPS as readonly string[]).includes(initial))
-      ? initial
+    resolvedInitial && (resolvedInitial === "All" || (WORK_GROUPS as readonly string[]).includes(resolvedInitial))
+      ? resolvedInitial
       : "All",
   );
   const matched = active === "All" ? items : items.filter((item) => item.group === active);

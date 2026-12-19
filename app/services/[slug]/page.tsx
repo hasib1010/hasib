@@ -12,7 +12,7 @@ import BrowserFrame from "@/components/BrowserFrame";
 import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { getProjects, getServices } from "@/lib/content";
-import { groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
+import { categoryLabel, groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/schema";
 import { linksOnService } from "@/lib/hire";
@@ -50,7 +50,7 @@ export default async function ServicePage({
   const related = relatedWorkFor(service.id, await getProjects()).map((study) => ({
     id: study.id,
     client: nameFor(study),
-    category: study.category,
+    category: categoryLabel(study.category),
     image: study.image,
     group: groupFor(study),
     stage: stageFor(study.id),

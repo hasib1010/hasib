@@ -32,7 +32,7 @@ import { agency, highlights, platforms, profile, resume, stack, type PlatformKey
 import { getProjects, getServices, getTestimonials } from "@/lib/content";
 import { homeJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { featuredFrom, groupFor, moreFrom, nameFor, stageFor, workFrame } from "@/data/showcase";
+import { categoryLabel, featuredFrom, groupFor, moreFrom, nameFor, stageFor, workFrame } from "@/data/showcase";
 
 const DesignGallery = dynamic(() => import("@/components/DesignGallery"));
 const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
@@ -49,10 +49,10 @@ const services = [
     icon: Globe,
   },
   {
-    title: "WordPress",
-    copy: "Custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
-    points: ["Themes & Elementor", "WooCommerce", "Headless WordPress"],
-    href: "/case-studies?group=WordPress",
+    title: "CMS",
+    copy: "WordPress and Squarespace sites a business can edit, including custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
+    points: ["WordPress", "Squarespace"],
+    href: "/case-studies?group=CMS",
     icon: SiWordpress,
   },
   {
@@ -162,7 +162,7 @@ export default async function Home() {
   const workItems = ordered.map((study) => ({
     id: study.id,
     client: nameFor(study),
-    category: study.category,
+    category: categoryLabel(study.category),
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
     frame: workFrame(study),
@@ -324,7 +324,7 @@ export default async function Home() {
             <header className="section-head">
               <h2 id="skills-title">Web apps, mobile, games and the interface.</h2>
               <p>
-                The same categories as the project filters: web apps, WordPress,
+                The same categories as the project filters: web apps, CMS,
                 mobile apps, e-commerce, backend APIs, game dev and UI/UX.
               </p>
             </header>
@@ -376,7 +376,7 @@ export default async function Home() {
             <header className="section-head">
               <h2 id="services-title">What I can build for you</h2>
               <p>
-                Web apps, WordPress, mobile apps, e-commerce, backend APIs,
+                Web apps, CMS, mobile apps, e-commerce, backend APIs,
                 game dev and UI/UX. One person from the first screen to launch.
               </p>
             </header>
