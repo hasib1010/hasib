@@ -31,6 +31,7 @@ export const shotRatios: Record<string, number> = {
   "/work/live/fliday.webp": 1.6,
   "/work/live/smb.webp": 1.6,
   "/work/live/elevate.webp": 1.6,
+  "/work/live/pulse.webp": 1.6,
   "/work/gulpy/feature.webp": 2.048,
   "/work/gulpy/icon.webp": 1,
   "/work/gulpy/city.webp": 0.563,

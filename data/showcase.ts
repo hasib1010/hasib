@@ -89,6 +89,13 @@ const presentation: Record<
     pitch:
       "A data-recovery lab in Gdańsk. Service pages, an order form, a client status panel and a PC builder, in three languages.",
   },
+  "pulse-with-care": {
+    stage: "#0f1c35",
+    live: "https://pulsewithcare.com/",
+    fullPage: "/work/full/pulse.webp",
+    pitch:
+      "A verified healthcare directory. Search practitioners on a map or list, filter by specialty, and join as a patient or a provider.",
+  },
   "eco-agriculture-platform": { stage: "#3f7d3a" },
   "deephash-cloud-mining": { stage: "#1d2b4a" },
   "airnexus-b2b-landing-page": { stage: "#d4672b" },
@@ -125,6 +132,7 @@ const presentation: Record<
 };
 
 const featuredOrder = [
+  "pulse-with-care",
   "pena-holland",
   "kolega-informatyk",
   "i-need-hypno",
@@ -173,7 +181,7 @@ const moreOrder = [
 ];
 
 const relatedIds: Record<string, string[]> = {
-  "web-development": ["kolega-informatyk", "elevate-it", "amazonia-roofing"],
+  "web-development": ["pulse-with-care", "kolega-informatyk", "elevate-it"],
   "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
   "mobile-apps": [
     "fitness-tracker-mobile-concept",

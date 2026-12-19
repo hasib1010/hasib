@@ -50,10 +50,11 @@ export const hireClusters: HireCluster[] = [
     builds: [
       "Marketing sites and product sites, including the Elevate IT agency site.",
       "Shops and service flows. Pena Holland (penaholland.nl) is a repair studio with a wizard, pickup, a shop, and a cart. Fliday (fliday.com) is a travel eSIM store. Super Media Bros (supermediabros.co.uk) is an auction site with a shop.",
-      "Accounts, payments, and an admin side when the product needs them. The LSO bar-exam case study describes OTP sign-in, paid practice sets, and Stripe. Kolega Informatyk (kolegainformatyk.pl) is a data-recovery lab in Polish, English, and Ukrainian.",
+      "Accounts, payments, and an admin side when the product needs them. The LSO bar-exam case study describes OTP sign-in, paid practice sets, and Stripe. Kolega Informatyk (kolegainformatyk.pl) is a data-recovery lab in Polish, English, and Ukrainian. PULSE (pulsewithcare.com) is a verified healthcare practitioner directory with map and list search.",
       "A headless WordPress and Next.js pairing is in the portfolio as a concept demonstration, not a named client launch.",
     ],
     studyIds: [
+      "pulse-with-care",
       "pena-holland",
       "kolega-informatyk",
       "fliday-esim",
@@ -424,7 +425,7 @@ export const hireClusters: HireCluster[] = [
     ],
     intro: [
       "Hasib is a full-stack developer in Bangladesh (GMT+6). He builds the interface, the API, the database, and the deployment, and he is the person you talk to.",
-      "He keeps overlap with US, UK, and European working days. Reviews pasted on this site include the United States and the United Kingdom. Two live sites are in the Netherlands (penaholland.nl) and Poland (kolegainformatyk.pl).",
+      "He keeps overlap with US, UK, and European working days. Reviews pasted on this site include the United States and the United Kingdom. Two live sites are in the Netherlands (penaholland.nl) and Poland (kolegainformatyk.pl). PULSE (pulsewithcare.com) is a live US healthcare directory.",
       "People also ask what a website developer costs. This site does not publish a rate card or an hourly price. A new project is quoted per project after a free call.",
     ],
     builds: [
@@ -433,6 +434,7 @@ export const hireClusters: HireCluster[] = [
       "Handover of the code and the accounts, then bug fixes for an agreed period after launch.",
     ],
     studyIds: [
+      "pulse-with-care",
       "pena-holland",
       "kolega-informatyk",
       "fliday-esim",
