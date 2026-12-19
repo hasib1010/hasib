@@ -68,6 +68,11 @@ const presentation: Record<
     pitch:
       "An Android hole-and-swallow arcade game. Grow a hole across a city and an island, and race the round's leaderboard.",
   },
+  clinicsrx: {
+    stage: "#1d5c53",
+    pitch:
+      "US telehealth brand identity and end-to-end product UI in Figma: marketing site, medical intake, patient portal and admin dashboard.",
+  },
   "elevate-it": {
     stage: "#160b28",
     live: "https://www.elevateit.agency",
@@ -133,6 +138,7 @@ const presentation: Record<
 
 const featuredOrder = [
   "pulse-with-care",
+  "clinicsrx",
   "i-need-hypno",
   "fliday-esim",
   "super-media-bros-auction",
@@ -187,7 +193,7 @@ const moreOrder = [
 
 const relatedIds: Record<string, string[]> = {
   "web-development": ["pulse-with-care", "elevate-it", "i-need-hypno"],
-  "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
+  "ui-ux-design": ["clinicsrx", "i-need-hypno", "hatildoo-landing-page"],
   "mobile-apps": [
     "fitness-tracker-mobile-concept",
     "delivery-driver-app-concept",

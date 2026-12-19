@@ -27,8 +27,8 @@ export interface CaseStudy {
   technologies: string[];
   image: string;
   gallery?: string[];
-  /** "game" is Gulpy's stage. "phone" is a device mockup for an app concept. */
-  layout?: "site" | "game" | "phone";
+  /** "game" is Gulpy's stage. "phone" is a device mockup for an app concept. "design" is a Figma case study. */
+  layout?: "site" | "game" | "phone" | "design";
   testimonial?: {
     quote: string;
     author: string;

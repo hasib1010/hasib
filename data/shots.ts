@@ -42,4 +42,8 @@ export const shotRatios: Record<string, number> = {
   "/work/design/fieldwork.webp": 1.664,
   "/work/design/vellum.webp": 1.664,
   "/work/design/maree.webp": 1.664,
+  "/work/clinicsrx/homepage.webp": 1.6,
+  "/work/clinicsrx/foundations.webp": 0.5,
+  "/work/clinicsrx/marketing.webp": 1.563,
+  "/work/clinicsrx/app-ui.webp": 1.903,
 };

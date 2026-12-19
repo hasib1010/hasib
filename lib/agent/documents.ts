@@ -335,6 +335,9 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
         items: [
           { href: `/case-studies/${study.id}`, label: "Human case study" },
           ...(live ? [{ href: live, label: "Live site" }] : []),
+          ...(study.link && /^https?:\/\//.test(study.link)
+            ? [{ href: study.link, label: /figma\.com/i.test(study.link) ? "Figma design" : "Project link" }]
+            : []),
           ...clustersForStudy(study.id).map((cluster) => ({
             href: `/hire/${cluster.slug}`,
             label: cluster.anchors[0],
@@ -515,6 +518,7 @@ export async function llmsFullTxt() {
         study.results.map((item) => `- ${item}`).join("\n"),
         `Human page: ${absoluteUrl(`/case-studies/${study.id}`)}`,
         live ? `Live: ${live}` : "",
+        study.link && /^https?:\/\//.test(study.link) ? `Design: ${study.link}` : "",
       ]
         .filter(Boolean)
         .join("\n\n");

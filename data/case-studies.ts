@@ -27,6 +27,37 @@ export const caseStudies: CaseStudy[] = [
         featured: true,
     },
     {
+        id: "clinicsrx",
+        title: "ClinicsRx: Telehealth brand and product UI",
+        client: "ClinicsRx",
+        category: "UI/UX · Telehealth",
+        role: "Brand identity and product UI design",
+        layout: "design",
+        description:
+            "US telehealth brand identity and end-to-end product UI design in Figma. The system covers foundations, a marketing website, medical intake, a patient portal and an admin dashboard, at desktop 1440px and mobile 390px.",
+        challenge:
+            "ClinicsRx needed one Figma system for a US telehealth brand built on the MD Integrations (MDI) API: a marketing site with a treatment catalog and the required medical, compounding and 911 disclaimers, plus the intake, patient portal and admin screens.",
+        solution:
+            "I designed the Spruce & Mist identity with the Open Circle logo mark, WCAG AA colour and type, and eight ClinicsRx-branded product illustrations. The three-page Figma file holds the foundations and component system, the marketing website (W1–W6) with catalog, open navigation and disclaimers, and the application flows: a 12-screen medical intake (I1–I12), an 8-screen patient portal (P1–P8) and a 7-screen admin dashboard (A1–A7), with MDI API annotations and empty, loading and error states.",
+        results: [
+            "Spruce & Mist brand identity and Open Circle logo mark",
+            "Foundations, tokens, typography and reusable UI components",
+            "Marketing website W1–W6 at desktop 1440px and mobile 390px",
+            "Medical intake I1–I12, patient portal P1–P8 and admin A1–A7",
+            "WCAG AA accessibility and eight branded product illustrations",
+            "Empty, loading and error states, with MDI API annotations",
+        ],
+        technologies: ["Figma", "UI/UX design", "Design systems", "WCAG AA"],
+        image: "/work/clinicsrx/homepage.webp",
+        gallery: [
+            "/work/clinicsrx/foundations.webp",
+            "/work/clinicsrx/marketing.webp",
+            "/work/clinicsrx/app-ui.webp",
+        ],
+        link: "https://www.figma.com/design/JK8CgE6l9KqQHSPQjp79jG",
+        featured: true,
+    },
+    {
         id: "gulpy",
         title: "Gulpy: Eat the City!",
         client: "Self-published",

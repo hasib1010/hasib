@@ -559,7 +559,7 @@ export const hireClusters: HireCluster[] = [
     ],
     intro: [
       "Hasib designs in Figma and builds what he designs, so the screens stay realistic. He starts with the main task, sketches the flow, then designs type, grid, and a mobile layout.",
-      "The UI/UX gallery on the homepage uses invented brands. Those boards are not clients. Case studies that are concepts say Concept build.",
+      "The ClinicsRx case study is a named Figma brand and product UI system. The UI/UX gallery on the homepage uses invented brands. Those boards are not clients. Case studies that are concepts say Concept build.",
     ],
     builds: [
       "Key screens before the build, so you can react to a flow instead of a finished product.",
@@ -567,6 +567,7 @@ export const hireClusters: HireCluster[] = [
       "A design that matches the stack he will actually build in, rather than a file nobody can implement.",
     ],
     studyIds: [
+      "clinicsrx",
       "airnexus-b2b-landing-page",
       "powerup-device-rental",
       "hatildoo-landing-page",
