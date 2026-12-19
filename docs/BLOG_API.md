@@ -14,7 +14,7 @@ Missing or wrong tokens get `401`. If `POSTGRES_URL` / `DATABASE_URL` is unset, 
 
 | Variable | Purpose |
 | --- | --- |
-| `POSTGRES_URL` or `DATABASE_URL` | Neon or Vercel Postgres connection string |
+| `POSTGRES_URL` or `DATABASE_URL` | PostgreSQL connection string (`postgresql://...`) |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob token used when a cover image is uploaded |
 | `BLOG_API_TOKEN` | Bearer token for these routes |
 | `INDEXNOW_KEY` | Key used to ping IndexNow when a post is published. The site serves it at `https://hasibventure.com/$INDEXNOW_KEY.txt` |
