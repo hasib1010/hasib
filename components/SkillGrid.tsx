@@ -20,12 +20,15 @@ import {
   SiSquarespace,
   SiWebflow,
   SiSupabase,
+  SiShopify,
+  SiWoocommerce,
 } from "react-icons/si";
 import { Code2 } from "lucide-react";
 
 const groups: {
   label: string;
   note: string;
+  dense?: boolean;
   items: { name: string; Icon: ElementType; color: string }[];
 }[] = [
   {
@@ -56,15 +59,18 @@ const groups: {
   },
   {
     label: "E-commerce",
-    note: "Checkout and catalogues",
+    note: "Checkout, catalogues and shops",
     items: [
       { name: "Next.js", Icon: SiNextdotjs, color: "#111111" },
       { name: "Node.js", Icon: SiNodedotjs, color: "#3C873A" },
+      { name: "Shopify", Icon: SiShopify, color: "#96BF48" },
+      { name: "WooCommerce", Icon: SiWoocommerce, color: "#96588A" },
     ],
   },
   {
     label: "Backend/API",
     note: "NestJS, Node, Python, Java, databases",
+    dense: true,
     items: [
       { name: "NestJS", Icon: SiNestjs, color: "#E0234E" },
       { name: "Node.js", Icon: SiNodedotjs, color: "#3C873A" },
@@ -98,7 +104,7 @@ export default function SkillGrid() {
   return (
     <ul className="skill-grid">
       {groups.map((group) => (
-        <li key={group.label} className="skill-card">
+        <li key={group.label} className={`skill-card${group.dense ? " skill-card--dense" : ""}`}>
           <h3>{group.label}</h3>
           <p>{group.note}</p>
           <ul>

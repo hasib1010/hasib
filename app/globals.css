@@ -3349,8 +3349,9 @@ svg {
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .skill-card {
@@ -3392,6 +3393,26 @@ svg {
 .skill-card svg {
   width: 26px;
   height: 26px;
+}
+
+.skill-card--dense {
+  grid-column: span 2;
+}
+
+.skill-card--dense ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.skill-card--dense li {
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.skill-card--dense svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
 
 .game-link {
@@ -3620,6 +3641,16 @@ svg {
   }
 }
 
+@media (max-width: 1100px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-card--dense {
+    grid-column: span 1;
+  }
+}
+
 @media (max-width: 900px) {
   .skill-grid,
   .design-grid {
@@ -3635,6 +3666,10 @@ svg {
   .skill-grid,
   .design-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-card--dense {
+    grid-column: span 1;
   }
 
   .phone {
