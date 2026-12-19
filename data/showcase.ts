@@ -233,7 +233,7 @@ export function nameFor(study: CaseStudy) {
 // One set of filters for the homepage and the case-study index.
 export const WORK_GROUPS = [
   "Web Apps",
-  "WordPress",
+  "CMS",
   "Mobile Apps",
   "E-commerce",
   "Backend/API",
@@ -241,9 +241,22 @@ export const WORK_GROUPS = [
   "UI/UX",
 ] as const;
 
+// Old portfolio links used ?group=WordPress before the category was renamed.
+export function resolveWorkGroup(group?: string) {
+  if (!group) return undefined;
+  if (group === "WordPress") return "CMS";
+  return group;
+}
+
+// Keep WordPress/Squarespace/Webflow implementation labels intact while showing CMS
+// as the portfolio category, including any older stored "WordPress · …" values.
+export function categoryLabel(category: string) {
+  return category.replace(/^WordPress\b/, "CMS");
+}
+
 export function groupFor(study: CaseStudy): (typeof WORK_GROUPS)[number] {
   const text = `${study.category} ${study.title}`.toLowerCase();
-  if (/wordpress|elementor|divi|woocommerce/.test(text)) return "WordPress";
+  if (/wordpress|squarespace|webflow|elementor|divi|woocommerce|\bcms\b/.test(text)) return "CMS";
   if (/godot|unity|mobile game/.test(text)) return "Game Dev";
   if (/mobile app|flutter|react native/.test(text)) return "Mobile Apps";
   if (/e-?commerce|auction|marketplace|\bpos\b|retail/.test(text)) return "E-commerce";

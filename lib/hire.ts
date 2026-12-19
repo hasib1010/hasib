@@ -2,6 +2,7 @@ import { fileAnswers } from "@/lib/agent/answers";
 import { hireCluster, hireClusters, type HireCluster } from "@/data/hire-clusters";
 import { caseStudies } from "@/data/case-studies";
 import { services } from "@/data/services";
+import { categoryLabel } from "@/data/showcase";
 import type { CaseStudy } from "@/types";
 import type { Post } from "@/lib/posts";
 
@@ -36,7 +37,7 @@ export function clusterAnchor(cluster: HireCluster, seed: string) {
 export function studyAnchor(study: CaseStudy, seed: string) {
   const concept = isConceptStudy(study);
   const options = concept
-    ? [`${study.title} (concept)`, `${study.category}`, `the ${study.title} demonstration`]
+    ? [`${study.title} (concept)`, `${categoryLabel(study.category)}`, `the ${study.title} demonstration`]
     : [study.title, `${study.client}`, `${study.title} case study`];
   return options[hash(`${seed}:${study.id}`) % options.length];
 }

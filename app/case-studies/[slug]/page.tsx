@@ -14,7 +14,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { caseStudies } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/content";
-import { fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
+import { categoryLabel, fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
 import { linksOnStudy } from "@/lib/hire";
 import { pageMetadata, resolveShareImage } from "@/lib/seo";
 
@@ -72,7 +72,7 @@ export default async function CaseStudyPage({
             />
             <div className="cs-hero__top">
               <div>
-                <p className="cs-hero__kind">{study.category}</p>
+                <p className="cs-hero__kind">{categoryLabel(study.category)}</p>
                 <h1>{study.title}</h1>
               </div>
               <p>{study.description}</p>
@@ -134,7 +134,7 @@ export default async function CaseStudyPage({
               </div>
               <div>
                 <dt>Type</dt>
-                <dd>{study.category}</dd>
+                <dd>{categoryLabel(study.category)}</dd>
               </div>
               <div>
                 <dt>My role</dt>

@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WorkIndex from "@/components/WorkIndex";
 import { getProjects } from "@/lib/content";
-import { groupFor, fullPageFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
+import { categoryLabel, groupFor, fullPageFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -25,7 +25,7 @@ export default async function CaseStudiesPage({
   const items = studies.map((study) => ({
     id: study.id,
     client: nameFor(study),
-    category: study.category,
+    category: categoryLabel(study.category),
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
     frame: workFrame(study),

@@ -1,7 +1,7 @@
 import { caseStudies } from "@/data/case-studies";
 import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
-import { liveFor } from "@/data/showcase";
+import { categoryLabel, liveFor } from "@/data/showcase";
 import type { CaseStudy } from "@/types";
 
 export type AgentLink = { href: string; label: string };
@@ -593,7 +593,7 @@ export function studyAnswers(): AgentAnswer[] {
     const live = liveFor(study.id);
     const direct = concept
       ? `${study.title} is a concept demonstration on Hasib's portfolio, not a named client launch.`
-      : `${study.title} is a ${study.category} project for ${study.client}${live ? `, live at ${live}` : ""}.`;
+      : `${study.title} is a ${categoryLabel(study.category)} project for ${study.client}${live ? `, live at ${live}` : ""}.`;
     return answer(
       `work-${study.id}`,
       "Portfolio",

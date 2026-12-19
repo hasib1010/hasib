@@ -17,6 +17,8 @@ import {
   SiGraphql,
   SiDocker,
   SiWordpress,
+  SiSquarespace,
+  SiWebflow,
   SiSupabase,
 } from "react-icons/si";
 import { Code2 } from "lucide-react";
@@ -36,9 +38,13 @@ const groups: {
     ],
   },
   {
-    label: "WordPress",
-    note: "Themes, builders and shops",
-    items: [{ name: "WordPress", Icon: SiWordpress, color: "#21759B" }],
+    label: "CMS",
+    note: "WordPress, Squarespace, and Webflow",
+    items: [
+      { name: "WordPress", Icon: SiWordpress, color: "#21759B" },
+      { name: "Squarespace", Icon: SiSquarespace, color: "#000000" },
+      { name: "Webflow", Icon: SiWebflow, color: "#146EF5" },
+    ],
   },
   {
     label: "Mobile Apps",

@@ -90,6 +90,8 @@ export const stack = [
   "REST APIs",
   "Stripe",
   "WordPress",
+  "Squarespace",
+  "Webflow",
   "Elementor",
   "Tailwind CSS",
   "AWS",

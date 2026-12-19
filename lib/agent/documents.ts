@@ -2,7 +2,7 @@ import { caseStudies } from "@/data/case-studies";
 import { fiverrReviews, fiverrSummary } from "@/data/reviews";
 import { agency, highlights, platforms, profile, resume, stack } from "@/data/profile";
 import { services } from "@/data/services";
-import { liveFor, pitchFor } from "@/data/showcase";
+import { categoryLabel, liveFor, pitchFor } from "@/data/showcase";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { isAgentAnswerPost, listPublishedPosts } from "@/lib/posts";
 import type { CaseStudy } from "@/types";
@@ -40,7 +40,7 @@ function isConcept(study: CaseStudy) {
 function studyLine(study: CaseStudy) {
   const live = liveFor(study.id);
   const kind = isConcept(study) ? "Concept" : "Client work";
-  return `${study.title} (${kind}, ${study.category})${live ? `, live at ${live}` : ""}. ${study.description}`;
+  return `${study.title} (${kind}, ${categoryLabel(study.category)})${live ? `, live at ${live}` : ""}. ${study.description}`;
 }
 
 function hrefOf(href: string) {

@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { caseStudies } from "@/data/case-studies";
+import { categoryLabel } from "@/data/showcase";
 import { services as staticServices } from "@/data/services";
 import { fiverrReviews } from "@/data/reviews";
 import type { CaseStudy, Service } from "@/types";
@@ -83,6 +84,7 @@ export async function getProjects(): Promise<CaseStudy[]> {
       }
       const base = byId.get(row.id);
       const merged = { ...(base ?? {}), ...row.data, id: row.id } as CaseStudy;
+      if (merged.category) merged.category = categoryLabel(merged.category);
       if (!merged.title || !merged.image) continue;
       if (base) byId.set(row.id, merged);
       else extras.push(merged);
