@@ -113,8 +113,15 @@ export default async function CaseStudyPage({
               >
                 <BrowserFrame
                   src={study.image}
-                  alt={`${nameFor(study)} website`}
-                  label={liveFor(study.id)?.replace(/^https?:\/\//, "") ?? nameFor(study)}
+                  alt={
+                    study.layout === "design"
+                      ? `${nameFor(study)} homepage design`
+                      : `${nameFor(study)} website`
+                  }
+                  label={
+                    liveFor(study.id)?.replace(/^https?:\/\//, "") ??
+                    (study.layout === "design" ? "Figma design" : nameFor(study))
+                  }
                   fit
                   fullPage={fullPageFor(study.id)}
                   priority
@@ -162,6 +169,17 @@ export default async function CaseStudyPage({
                 <ArrowUpRight aria-hidden="true" />
               </a>
             ) : null}
+            {study.link && /^https?:\/\//.test(study.link) && study.link !== liveFor(study.id) ? (
+              <a
+                className="btn btn--ghost"
+                href={study.link}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {/figma\.com/i.test(study.link) ? "Open Figma design" : "View project"}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ) : null}
             <a
               className="btn btn--whatsapp"
               href={profile.whatsapp.href}
@@ -179,10 +197,10 @@ export default async function CaseStudyPage({
               <p>{study.challenge}</p>
             </section>
             <section>
-              <h2>What I built</h2>
+              <h2>{study.layout === "design" ? "What I designed" : "What I built"}</h2>
               <p>{study.solution}</p>
             </section>
-            {study.gallery?.length && study.layout !== "game" ? (
+            {study.gallery?.length && study.layout !== "game" && study.layout !== "design" ? (
               <section>
                 <h2>On a phone</h2>
                 <div className="cs-gallery">
@@ -201,7 +219,7 @@ export default async function CaseStudyPage({
               </section>
             ) : null}
             <section>
-              <h2>What went live</h2>
+              <h2>{study.layout === "design" ? "What the file includes" : "What went live"}</h2>
               <ul className="shipped">
                 {study.results.map((result) => (
                   <li key={result}>
@@ -213,6 +231,39 @@ export default async function CaseStudyPage({
             </section>
           </div>
         </div>
+
+        {study.layout === "design" && study.gallery?.length ? (
+          <section className="cs-boards container" aria-labelledby="boards-title">
+            <h2 id="boards-title">Design boards</h2>
+            {study.gallery.map((src, index) => (
+              <figure key={src}>
+                <Image
+                  src={src}
+                  alt={
+                    [
+                      `${nameFor(study)} foundations and component system`,
+                      `${nameFor(study)} marketing website`,
+                      `${nameFor(study)} intake, patient portal and admin dashboard`,
+                    ][index] ?? `${nameFor(study)} design board`
+                  }
+                  width={index === 0 ? 1600 : 2400}
+                  height={index === 0 ? 3200 : index === 1 ? 1536 : 1261}
+                  unoptimized
+                  sizes="(max-width: 1200px) 92vw, 1100px"
+                />
+                <figcaption>
+                  {
+                    [
+                      "Foundations and components: brand tokens, typography, colour and reusable UI.",
+                      "Marketing website: treatment catalog, product visuals, navigation and required disclaimers.",
+                      "Application flows: medical intake, patient portal and admin dashboard, with empty, loading and error states.",
+                    ][index] ?? "Design board"
+                  }
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        ) : null}
 
         <LinkList
           id="related-hiring"
@@ -230,7 +281,9 @@ export default async function CaseStudyPage({
           </Link>
         </section>
 
-        <ContactBlock title="Need something like this built?" />
+        <ContactBlock
+          title={study.layout === "design" ? "Need a similar design?" : "Need something like this built?"}
+        />
       </main>
       <SiteFooter />
     </>

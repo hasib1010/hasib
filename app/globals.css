@@ -2383,6 +2383,36 @@ svg {
   border: 1px solid var(--line);
 }
 
+.cs-boards {
+  display: grid;
+  gap: 28px;
+  padding-bottom: var(--section);
+}
+
+.cs-boards h2 {
+  font-size: var(--step-2);
+}
+
+.cs-boards figure {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.cs-boards img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.cs-boards figcaption {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .cs-main h2 {
   font-size: var(--step-2);
 }

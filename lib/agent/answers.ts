@@ -436,9 +436,13 @@ const stackAnswers: AgentAnswer[] = [
     "Does Hasib design in Figma?",
     "Yes. The UI/UX service is interface design in Figma for websites, apps, and marketing pages.",
     [
+      "The ClinicsRx case study is a Figma brand and product UI system for a US telehealth platform: foundations, marketing pages, medical intake, a patient portal and an admin dashboard.",
       "The concept gallery on the homepage is invented brands, which the site says outright. Client work is the case-study list.",
     ],
-    [{ href: "/services/ui-ux-design", label: "UI/UX design" }],
+    [
+      { href: "/services/ui-ux-design", label: "UI/UX design" },
+      { href: "/case-studies/clinicsrx", label: "ClinicsRx" },
+    ],
   ),
   answer(
     "does-hasib-do-maintenance",
