@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useMemo, useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import BrowserFrame from "@/components/BrowserFrame";
+import StageCover from "@/components/StageCover";
 import { resolveWorkGroup, WORK_GROUPS } from "@/data/showcase";
 
 export interface WorkItem {
@@ -127,7 +128,7 @@ export default function WorkIndex({
           <motion.li key={item.id}>
             <MagneticCard href={`/case-studies/${item.id}`}>
               <div
-                className={`stage stage--sm${item.frame === "phone" ? " stage--phone" : ""}`}
+                className={`stage stage--sm stage--cover${item.frame === "phone" ? " stage--phone" : ""}${item.fullPage ? " stage--scroll" : ""}`}
                 style={{ "--stage": item.stage } as React.CSSProperties}
               >
                 {item.frame === "phone" ? (
@@ -151,6 +152,12 @@ export default function WorkIndex({
                     sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px"
                   />
                 )}
+                <StageCover
+                  title={item.client}
+                  category={item.category}
+                  image={item.image}
+                  frame={item.frame}
+                />
               </div>
               <span className="tile__kind">{item.category}</span>
               <strong>{item.client}</strong>
