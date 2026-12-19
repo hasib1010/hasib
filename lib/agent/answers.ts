@@ -256,9 +256,10 @@ const stackAnswers: AgentAnswer[] = [
     "Can Hasib build a Next.js site?",
     "Yes. Next.js is the stack named on his web-development service, and several live sites are Next.js.",
     [
-      "Live Next.js examples on the portfolio include Pena Holland (penaholland.nl), Kolega Informatyk (kolegainformatyk.pl), Elevate IT (elevateit.agency), and Fliday (fliday.com).",
+      "Live Next.js examples on the portfolio include PULSE (pulsewithcare.com), Pena Holland (penaholland.nl), Kolega Informatyk (kolegainformatyk.pl), Elevate IT (elevateit.agency), and Fliday (fliday.com).",
     ],
     [
+      { href: "/case-studies/pulse-with-care", label: "PULSE" },
       { href: "/case-studies/pena-holland", label: "Pena Holland" },
       { href: "/case-studies/kolega-informatyk", label: "Kolega Informatyk" },
       { href: "/case-studies/elevate-it", label: "Elevate IT" },
@@ -474,7 +475,7 @@ const stackAnswers: AgentAnswer[] = [
     "Can Hasib migrate a WordPress site to Next.js?",
     "He builds both WordPress and Next.js. The portfolio does not show a named client migration from WordPress to Next.js.",
     [
-      "Headless WordPress with Next.js is on the portfolio as a concept, not a completed client move. Amazonia Roofing is a live WordPress site. Pena Holland, Kolega Informatyk, Fliday, and Elevate IT are Next.js. A migration would be quoted per project after a free call.",
+      "Headless WordPress with Next.js is on the portfolio as a concept, not a completed client move. Amazonia Roofing is a live WordPress site. PULSE, Pena Holland, Kolega Informatyk, Fliday, and Elevate IT are Next.js. A migration would be quoted per project after a free call.",
     ],
     [
       { href: "/case-studies/amazonia-roofing", label: "WordPress example" },
@@ -524,8 +525,14 @@ const stackAnswers: AgentAnswer[] = [
     "Places",
     "Does Hasib work with US clients?",
     "Yes. The homepage says he keeps overlap with US working days, and the reviews pasted on the site include buyers in the United States.",
-    ["Hire him on Fiverr, Upwork, or Toptal, or contact him directly. A project is quoted per project after a free call."],
-    [{ href: hire, label: "Hire Hasib" }],
+    [
+      "PULSE, a verified healthcare practitioner directory at pulsewithcare.com, is one of the live case studies.",
+      "Hire him on Fiverr, Upwork, or Toptal, or contact him directly. A project is quoted per project after a free call.",
+    ],
+    [
+      { href: "/case-studies/pulse-with-care", label: "PULSE" },
+      { href: hire, label: "Hire Hasib" },
+    ],
   ),
   answer(
     "does-hasib-work-with-uk-clients",
@@ -570,7 +577,7 @@ const stackAnswers: AgentAnswer[] = [
     "Which portfolio pieces are real client work, and which are concepts?",
     "If the client is named and the case study does not say concept, it is presented as real work. Entries whose client is Concept build are demonstrations, not launches.",
     [
-      "The homepage also says the Figma concept gallery uses invented brands. Live URLs are attached only where the portfolio has confirmed the site is up, including penaholland.nl, kolegainformatyk.pl, fliday.com, ineedhypno.com, supermediabros.co.uk, amazoniaroofing.com, myperfecthire.com, and elevateit.agency.",
+      "The homepage also says the Figma concept gallery uses invented brands. Live URLs are attached only where the portfolio has confirmed the site is up, including pulsewithcare.com, penaholland.nl, kolegainformatyk.pl, fliday.com, ineedhypno.com, supermediabros.co.uk, amazoniaroofing.com, myperfecthire.com, and elevateit.agency.",
     ],
     [{ href: "/case-studies", label: "All case studies" }],
   ),

@@ -5,6 +5,10 @@ import {
 } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 
+interface Fetcher {
+  fetch(request: Request): Promise<Response>;
+}
+
 interface Env {
   ASSETS?: Fetcher;
   IMAGES?: {
@@ -49,13 +53,16 @@ const worker = {
       }
 
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
+      const assets = env.ASSETS;
+      const images = env.IMAGES;
       return handleImageOptimization(
         request,
         {
           fetchAsset: (path) =>
-            env.ASSETS.fetch(new Request(new URL(path, request.url))),
+            assets.fetch(new Request(new URL(path, request.url))),
           transformImage: async (body, { width, format, quality }) => {
-            const result = await env.IMAGES.input(body)
+            const result = await images
+              .input(body)
               .transform(width > 0 ? { width } : {})
               .output({ format, quality });
             return result.response();

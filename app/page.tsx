@@ -28,11 +28,11 @@ import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
 import WorkIndex from "@/components/WorkIndex";
 import { designConcepts } from "@/data/designs";
-import { agency, highlights, platforms, profile, resume, stack, type PlatformKey } from "@/data/profile";
+import { agency, highlights, platforms, profile, resume, type PlatformKey } from "@/data/profile";
 import { getProjects, getServices, getTestimonials } from "@/lib/content";
 import { homeJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { categoryLabel, featuredFrom, groupFor, moreFrom, nameFor, stageFor, workFrame } from "@/data/showcase";
+import { categoryLabel, fullPageFor, groupFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
 
 const DesignGallery = dynamic(() => import("@/components/DesignGallery"));
 const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
@@ -158,7 +158,7 @@ const heroLines = [
 
 export default async function Home() {
   const studies = await getProjects();
-  const ordered = [...featuredFrom(studies), ...moreFrom(studies)];
+  const ordered = portfolioFrom(studies);
   const workItems = ordered.map((study) => ({
     id: study.id,
     client: nameFor(study),
@@ -167,6 +167,7 @@ export default async function Home() {
     group: groupFor(study),
     frame: workFrame(study),
     stage: stageFor(study.id),
+    fullPage: fullPageFor(study.id),
   }));
   const catalog = await getServices();
   const quotes = await getTestimonials();

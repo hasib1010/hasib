@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WorkIndex from "@/components/WorkIndex";
 import { getProjects } from "@/lib/content";
-import { categoryLabel, groupFor, fullPageFor, nameFor, stageFor, workFrame } from "@/data/showcase";
+import { categoryLabel, groupFor, fullPageFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -21,7 +21,7 @@ export default async function CaseStudiesPage({
   searchParams: Promise<{ group?: string }>;
 }) {
   const { group } = await searchParams;
-  const studies = await getProjects();
+  const studies = portfolioFrom(await getProjects());
   const items = studies.map((study) => ({
     id: study.id,
     client: nameFor(study),

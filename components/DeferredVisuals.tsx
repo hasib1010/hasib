@@ -25,8 +25,8 @@ export default function DeferredVisuals() {
       return () => window.cancelIdleCallback(id);
     }
 
-    const id = window.setTimeout(start, 700);
-    return () => window.clearTimeout(id);
+    const id = globalThis.setTimeout(start, 700);
+    return () => globalThis.clearTimeout(id);
   }, []);
 
   return (

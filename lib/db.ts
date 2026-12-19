@@ -1,6 +1,16 @@
-import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import { Pool, type PoolConfig } from "pg";
 
-export type Sql = NeonQueryFunction<false, false>;
+export type SqlRow = Record<string, unknown>;
+
+export type Sql = {
+  (strings: TemplateStringsArray, ...values: unknown[]): Promise<SqlRow[]>;
+};
+
+type PgGlobal = typeof globalThis & {
+  __pgPool?: Pool;
+};
+
+const globalForPg = globalThis as PgGlobal;
 
 let cached: Sql | null | undefined;
 
@@ -8,10 +18,112 @@ export function databaseUrl() {
   return process.env.POSTGRES_URL || process.env.DATABASE_URL || "";
 }
 
+function isLocalHost(hostname: string) {
+  const host = hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  return (
+    host === "" ||
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host.startsWith("/")
+  );
+}
+
+function sslModeFromUrl(url: URL) {
+  return (url.searchParams.get("sslmode") || "").trim().toLowerCase();
+}
+
+function shouldUseSsl(hostname: string, sslmode: string) {
+  if (sslmode === "disable") return false;
+  if (sslmode) return true;
+  return !isLocalHost(hostname);
+}
+
+function stripSslQueryParams(url: URL) {
+  url.searchParams.delete("sslmode");
+  url.searchParams.delete("ssl");
+  url.searchParams.delete("uselibpqcompat");
+}
+
+function poolConfigFromUrl(connectionString: string): PoolConfig {
+  const shared: PoolConfig = {
+    max: 5,
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000,
+  };
+
+  try {
+    const url = new URL(connectionString);
+    const hostname = url.searchParams.get("host") || url.hostname;
+    const sslmode = sslModeFromUrl(url);
+    const useSsl = shouldUseSsl(hostname, sslmode);
+    stripSslQueryParams(url);
+
+    return {
+      ...shared,
+      connectionString: url.toString(),
+      ssl: useSsl ? { rejectUnauthorized: false } : false,
+    };
+  } catch {
+    const sslmodeMatch = connectionString.match(/[?&]sslmode=([^&]*)/i);
+    const sslmode = (sslmodeMatch?.[1] || "").trim().toLowerCase();
+    const local = /localhost|127\.0\.0\.1|::1/i.test(connectionString);
+    const useSsl = sslmode === "disable" ? false : Boolean(sslmode) || !local;
+    const cleaned = connectionString
+      .replace(/([?&])sslmode=[^&]*/gi, "$1")
+      .replace(/([?&])uselibpqcompat=[^&]*/gi, "$1")
+      .replace(/([?&])ssl=[^&]*/gi, "$1")
+      .replace(/[?&]$/, "")
+      .replace(/\?&/, "?")
+      .replace(/&&+/g, "&");
+
+    return {
+      ...shared,
+      connectionString: cleaned,
+      ssl: useSsl ? { rejectUnauthorized: false } : false,
+    };
+  }
+}
+
+function compileTaggedQuery(strings: TemplateStringsArray, values: unknown[]) {
+  let text = "";
+  const params: unknown[] = [];
+
+  for (let i = 0; i < strings.length; i++) {
+    text += strings[i];
+    if (i < values.length) {
+      params.push(values[i] === undefined ? null : values[i]);
+      text += `$${params.length}`;
+    }
+  }
+
+  return { text, params };
+}
+
+function getPool(connectionString: string) {
+  if (!globalForPg.__pgPool) {
+    const pool = new Pool(poolConfigFromUrl(connectionString));
+    pool.on("error", (error) => {
+      console.error("Unexpected PostgreSQL pool error", error);
+    });
+    globalForPg.__pgPool = pool;
+  }
+  return globalForPg.__pgPool;
+}
+
+function createSql(connectionString: string): Sql {
+  const pool = getPool(connectionString);
+  return async (strings, ...values) => {
+    const { text, params } = compileTaggedQuery(strings, values);
+    const result = await pool.query<SqlRow>(text, params);
+    return result.rows;
+  };
+}
+
 export function getDb(): Sql | null {
   if (cached !== undefined) return cached;
   const url = databaseUrl();
-  cached = url ? neon(url) : null;
+  cached = url ? createSql(url) : null;
   return cached;
 }
 
