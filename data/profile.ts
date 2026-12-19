@@ -91,6 +91,7 @@ export const stack = [
   "Stripe",
   "WordPress",
   "Squarespace",
+  "Webflow",
   "Elementor",
   "Tailwind CSS",
   "AWS",

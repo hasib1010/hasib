@@ -50,8 +50,8 @@ const services = [
   },
   {
     title: "CMS",
-    copy: "WordPress and Squarespace sites a business can edit, including custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
-    points: ["WordPress", "Squarespace"],
+    copy: "WordPress, Squarespace, and Webflow sites a business can edit, including custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
+    points: ["WordPress", "Squarespace", "Webflow"],
     href: "/case-studies?group=CMS",
     icon: SiWordpress,
   },

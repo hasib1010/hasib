@@ -235,7 +235,7 @@ export function resolveWorkGroup(group?: string) {
   return group;
 }
 
-// Keep WordPress/Squarespace implementation labels intact while showing CMS
+// Keep WordPress/Squarespace/Webflow implementation labels intact while showing CMS
 // as the portfolio category, including any older stored "WordPress · …" values.
 export function categoryLabel(category: string) {
   return category.replace(/^WordPress\b/, "CMS");
@@ -243,7 +243,7 @@ export function categoryLabel(category: string) {
 
 export function groupFor(study: CaseStudy): (typeof WORK_GROUPS)[number] {
   const text = `${study.category} ${study.title}`.toLowerCase();
-  if (/wordpress|squarespace|elementor|divi|woocommerce|\bcms\b/.test(text)) return "CMS";
+  if (/wordpress|squarespace|webflow|elementor|divi|woocommerce|\bcms\b/.test(text)) return "CMS";
   if (/godot|unity|mobile game/.test(text)) return "Game Dev";
   if (/mobile app|flutter|react native/.test(text)) return "Mobile Apps";
   if (/e-?commerce|auction|marketplace|\bpos\b|retail/.test(text)) return "E-commerce";
