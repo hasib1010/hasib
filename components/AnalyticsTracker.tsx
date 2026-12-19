@@ -10,9 +10,10 @@ export default function AnalyticsTracker() {
 
   useEffect(() => {
     if (!pathname || pathname.startsWith("/admin")) return;
+    const windowDnt = (window as Window & { doNotTrack?: string }).doNotTrack;
     const doNotTrack =
       navigator.doNotTrack === "1" ||
-      window.doNotTrack === "1" ||
+      windowDnt === "1" ||
       navigator.doNotTrack === "yes";
     if (doNotTrack) return;
 

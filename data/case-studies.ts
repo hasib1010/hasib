@@ -2,6 +2,31 @@ import { CaseStudy } from '@/types';
 
 export const caseStudies: CaseStudy[] = [
     {
+        id: "pulse-with-care",
+        title: "PULSE: Verified healthcare directory",
+        client: "PULSE",
+        category: "Healthcare · Practitioner directory",
+        role: "Web development",
+        description:
+            "A verified healthcare practitioner directory. Patients search by name, specialty and location, and practitioners join a community where every provider is license-checked and NPI-confirmed before going live.",
+        challenge:
+            "Patients need a clear way to find a local provider they can trust, and practitioners need a public profile that shows they have been checked before they appear in search.",
+        solution:
+            "I built the site at pulsewithcare.com as a Next.js app. The homepage leads with Healthcare united in one place and two paths: Find a Provider for patients, and Join the Community for practitioners. The practitioner directory can be searched by name or specialty, filtered by group and location, and viewed on a map or as a list. Categories cover Primary Care, Specialties, Surgeons, Women's & Children's Health, Brain & Mental Health, Bones, Muscles & Rehab, Skin & Beauty, Dental, Vision & Hearing, and Allied Health Professionals. The public site states that every provider is license-checked and NPI-confirmed before going live. Patient copy covers finding verified practitioners, health records, a care-team dashboard, and seeing who is accepting new patients. Practitioner copy covers a verified profile, patient connections, profile analytics, check-ins, publishing research, and a professional community. Navigation includes Directory, About, Insights and Membership, with separate sign-in and join paths.",
+        results: [
+            "Live at pulsewithcare.com",
+            "Map and list directory with search by name, specialty, group and location",
+            "Specialty categories from primary care through allied health",
+            "Separate patient and practitioner paths, including Find a Provider and Join the Community",
+            "License and NPI checks described on the public site before a provider goes live",
+        ],
+        technologies: ["Next.js", "React", "Tailwind CSS"],
+        image: "/work/live/pulse.webp",
+        gallery: ["/work/pulse/mobile.webp"],
+        link: "https://pulsewithcare.com/",
+        featured: true,
+    },
+    {
         id: "gulpy",
         title: "Gulpy: Eat the City!",
         client: "Self-published",
@@ -95,31 +120,6 @@ export const caseStudies: CaseStudy[] = [
         image: "/work/live/kolega.webp",
         gallery: ["/work/kolega/mobile.webp"],
         link: "https://kolegainformatyk.pl/pl",
-        featured: true,
-    },
-    {
-        id: "pulse-with-care",
-        title: "PULSE: Verified healthcare directory",
-        client: "PULSE",
-        category: "Healthcare · Practitioner directory",
-        role: "Web development",
-        description:
-            "A verified healthcare practitioner directory. Patients search by name, specialty and location, and practitioners join a community where every provider is license-checked and NPI-confirmed before going live.",
-        challenge:
-            "Patients need a clear way to find a local provider they can trust, and practitioners need a public profile that shows they have been checked before they appear in search.",
-        solution:
-            "I built the site at pulsewithcare.com as a Next.js app. The homepage leads with Healthcare united in one place and two paths: Find a Provider for patients, and Join the Community for practitioners. The practitioner directory can be searched by name or specialty, filtered by group and location, and viewed on a map or as a list. Categories cover Primary Care, Specialties, Surgeons, Women's & Children's Health, Brain & Mental Health, Bones, Muscles & Rehab, Skin & Beauty, Dental, Vision & Hearing, and Allied Health Professionals. The public site states that every provider is license-checked and NPI-confirmed before going live. Patient copy covers finding verified practitioners, health records, a care-team dashboard, and seeing who is accepting new patients. Practitioner copy covers a verified profile, patient connections, profile analytics, check-ins, publishing research, and a professional community. Navigation includes Directory, About, Insights and Membership, with separate sign-in and join paths.",
-        results: [
-            "Live at pulsewithcare.com",
-            "Map and list directory with search by name, specialty, group and location",
-            "Specialty categories from primary care through allied health",
-            "Separate patient and practitioner paths, including Find a Provider and Join the Community",
-            "License and NPI checks described on the public site before a provider goes live",
-        ],
-        technologies: ["Next.js", "React", "Tailwind CSS"],
-        image: "/work/live/pulse.webp",
-        gallery: ["/work/pulse/mobile.webp"],
-        link: "https://pulsewithcare.com/",
         featured: true,
     },
     {

@@ -133,8 +133,6 @@ const presentation: Record<
 
 const featuredOrder = [
   "pulse-with-care",
-  "pena-holland",
-  "kolega-informatyk",
   "i-need-hypno",
   "fliday-esim",
   "super-media-bros-auction",
@@ -166,7 +164,12 @@ export function moreFrom(studies: CaseStudy[]) {
 
 export const featuredWork = featuredFrom(caseStudies);
 
+export function portfolioFrom(studies: CaseStudy[]) {
+  return [...featuredFrom(studies), ...moreFrom(studies)];
+}
+
 // Strongest visuals first; everything else follows in data order.
+// Device-repair and computer-service sites sit below the stronger live work.
 const moreOrder = [
   "lso-bar-exam-platform",
   "myperfecthire-recruiting-platform",
@@ -178,10 +181,12 @@ const moreOrder = [
   "eco-agriculture-platform",
   "deephash-cloud-mining",
   "airnexus-b2b-landing-page",
+  "pena-holland",
+  "kolega-informatyk",
 ];
 
 const relatedIds: Record<string, string[]> = {
-  "web-development": ["pulse-with-care", "kolega-informatyk", "elevate-it"],
+  "web-development": ["pulse-with-care", "elevate-it", "i-need-hypno"],
   "ui-ux-design": ["i-need-hypno", "myperfecthire-recruiting-platform", "hatildoo-landing-page"],
   "mobile-apps": [
     "fitness-tracker-mobile-concept",

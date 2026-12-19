@@ -2562,14 +2562,17 @@ svg {
   inset: 0 0 auto 0;
   width: 100%;
   height: auto;
+  transform: translateY(0);
   transition: transform 1.2s var(--ease);
+  will-change: transform;
 }
 
 /* Scroll the full capture from top to bottom while hovered. */
 .stage:hover .browser__long,
+.stage:focus-within .browser__long,
 .stage:focus-visible .browser__long {
   transform: translateY(calc(-100% + 100cqh));
-  transition: transform 9s cubic-bezier(0.45, 0, 0.55, 1);
+  transition: transform 10s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage__hint {
