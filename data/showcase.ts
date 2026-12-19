@@ -70,6 +70,7 @@ const presentation: Record<
   },
   clinicsrx: {
     stage: "#1d5c53",
+    fullPage: "/work/full/clinicsrx.webp",
     pitch:
       "US telehealth brand identity and end-to-end product UI in Figma: marketing site, medical intake, patient portal and admin dashboard.",
   },
