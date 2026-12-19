@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useMemo, useState, useRef, useEffect } from "react";
+import { useMemo, useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import BrowserFrame from "@/components/BrowserFrame";
 import { resolveWorkGroup, WORK_GROUPS } from "@/data/showcase";
@@ -62,6 +62,19 @@ function MagneticCard({ children, href }: { children: React.ReactNode; href: str
   );
 }
 
+function subscribeToUrl() {
+  return () => {};
+}
+
+function readGroupParam() {
+  return new URLSearchParams(window.location.search).get("group") ?? "";
+}
+
+function knownGroup(name?: string) {
+  if (name && (name === "All" || (WORK_GROUPS as readonly string[]).includes(name))) return name;
+  return undefined;
+}
+
 export default function WorkIndex({
   items,
   initial,
@@ -84,12 +97,12 @@ export default function WorkIndex({
     );
     return [["All", items.length] as const, ...known, ...extra];
   }, [items]);
-  const resolvedInitial = resolveWorkGroup(initial);
-  const [active, setActive] = useState(
-    resolvedInitial && (resolvedInitial === "All" || (WORK_GROUPS as readonly string[]).includes(resolvedInitial))
-      ? resolvedInitial
-      : "All",
-  );
+  // Cached /case-studies HTML can ignore ?group=, so read the query on the client.
+  // Old links still use ?group=WordPress, which resolveWorkGroup maps to CMS.
+  const urlGroup = useSyncExternalStore(subscribeToUrl, readGroupParam, () => "");
+  const resolved = knownGroup(resolveWorkGroup(urlGroup || initial));
+  const [picked, setPicked] = useState<string | null>(null);
+  const active = picked ?? resolved ?? "All";
   const matched = active === "All" ? items : items.filter((item) => item.group === active);
   const shown = typeof limit === "number" ? matched.slice(0, limit) : matched;
 
@@ -101,7 +114,7 @@ export default function WorkIndex({
             key={name}
             type="button"
             aria-pressed={active === name}
-            onClick={() => setActive(name)}
+            onClick={() => setPicked(name)}
           >
             {name}
             <span>{count}</span>
