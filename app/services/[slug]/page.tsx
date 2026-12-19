@@ -9,6 +9,7 @@ import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import BrowserFrame from "@/components/BrowserFrame";
+import StageCover from "@/components/StageCover";
 import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { getProjects, getServices } from "@/lib/content";
@@ -51,8 +52,9 @@ export default async function ServicePage({
     id: study.id,
     client: nameFor(study),
     category: categoryLabel(study.category),
-    image: study.image,
+    image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
+    frame: study.layout === "phone" || study.layout === "game" ? "phone" as const : "browser" as const,
     stage: stageFor(study.id),
     fullPage: fullPageFor(study.id),
   }));
@@ -179,13 +181,27 @@ export default async function ServicePage({
                 <li key={item.id}>
                   <Link href={`/case-studies/${item.id}`} className="tile">
                     <div
-                      className="stage stage--sm"
+                      className={`stage stage--sm stage--cover${item.frame === "phone" ? " stage--phone" : ""}${item.fullPage ? " stage--scroll" : ""}`}
                       style={{ "--stage": item.stage } as React.CSSProperties}
                     >
-                      <BrowserFrame
-                        src={item.image}
-                        alt={`${item.client}, ${item.category}`}
-                        sizes="(max-width: 600px) 92vw, 400px"
+                      {item.frame === "phone" ? (
+                        <div className="phone">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- related cards reuse the same unoptimized shots */}
+                          <img src={item.image} alt={`${item.client}, ${item.category}`} />
+                        </div>
+                      ) : (
+                        <BrowserFrame
+                          src={item.image}
+                          alt={`${item.client}, ${item.category}`}
+                          fullPage={item.fullPage}
+                          sizes="(max-width: 600px) 92vw, 400px"
+                        />
+                      )}
+                      <StageCover
+                        title={item.client}
+                        category={item.category}
+                        image={item.image}
+                        frame={item.frame}
                       />
                     </div>
                     <span className="tile__kind">{item.category}</span>
