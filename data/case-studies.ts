@@ -285,6 +285,7 @@ export const caseStudies: CaseStudy[] = [
         //   "Rate limiting and queue management"
         // ],
         "image": "/work/live/smb.webp",
+        "gallery": ["/work/smb/mobile.webp"],
         "role": "Website development",
         "featured": true
       },
