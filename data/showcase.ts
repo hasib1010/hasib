@@ -139,6 +139,7 @@ const presentation: Record<
 const featuredOrder = [
   "pulse-with-care",
   "clinicsrx",
+  "pena-holland",
   "i-need-hypno",
   "fliday-esim",
   "super-media-bros-auction",
@@ -179,7 +180,6 @@ export function portfolioFrom(studies: CaseStudy[]) {
 const moreOrder = [
   "lso-bar-exam-platform",
   "myperfecthire-recruiting-platform",
-  "inter-cafe-social-platform",
   "44pro-custom-ecommerce",
   "i24pay-payment-automation",
   "one-newz-express",
@@ -187,8 +187,8 @@ const moreOrder = [
   "eco-agriculture-platform",
   "deephash-cloud-mining",
   "airnexus-b2b-landing-page",
-  "pena-holland",
   "kolega-informatyk",
+  "inter-cafe-social-platform",
 ];
 
 const relatedIds: Record<string, string[]> = {
