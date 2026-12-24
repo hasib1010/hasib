@@ -1,6 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/agent/answers/can-i-hire-hasib-on-fiverr",
+        destination: "/agent/answers/how-do-i-start-a-project-with-hasib",
+        permanent: true,
+      },
+      {
+        source: "/agent/answers/can-i-hire-hasib-on-upwork",
+        destination: "/agent/answers/can-i-hire-hasib-directly",
+        permanent: true,
+      },
+      {
+        source: "/agent/answers/can-i-hire-hasib-on-toptal",
+        destination: "/agent/answers/where-can-i-read-hasibs-background",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

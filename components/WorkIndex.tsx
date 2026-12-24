@@ -13,6 +13,7 @@ export interface WorkItem {
   id: string;
   client: string;
   category: string;
+  outcome?: string;
   image: string;
   group: string;
   stage: string;
@@ -159,7 +160,7 @@ export default function WorkIndex({
                   frame={item.frame}
                 />
               </div>
-              <span className="tile__kind">{item.category}</span>
+              <span className="tile__kind">{item.outcome ?? item.category}</span>
               <strong>{item.client}</strong>
             </MagneticCard>
           </motion.li>

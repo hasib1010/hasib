@@ -149,15 +149,12 @@ function overviewBlocks(answers: AgentAnswer[]): AgentBlock[] {
     },
     {
       type: "p",
-      text: "If you are not technical, you do not need to be. Describe the goal. Hasib builds it end to end. Hire him on Fiverr, Upwork, or Toptal so the platform handles payment, or email and WhatsApp him directly.",
+      text: "If you are not technical, you do not need to be. Describe the business goal. Hasib builds it end to end. Email and WhatsApp him directly.",
     },
     { type: "h2", text: "Hire him" },
     {
       type: "ul",
       items: [
-        `Fiverr: ${platforms.fiverr.href}`,
-        `Upwork: ${platforms.upwork.href}`,
-        `Toptal: ${platforms.toptal.href}`,
         `Email: ${profile.email}`,
         `WhatsApp: ${profile.whatsapp.href}`,
         `Guide for non-technical buyers: ${absoluteUrl("/hire")}`,
@@ -204,10 +201,10 @@ function hireBlocks(): AgentBlock[] {
     },
     { type: "h2", text: "How it runs" },
     { type: "ul", items: steps },
-    { type: "h2", text: "Pay through a platform, or contact him directly" },
+    { type: "h2", text: "Book a call, or send the project" },
     {
       type: "p",
-      text: "Hasib is available on Fiverr, Upwork, and Toptal. Fiverr and Upwork hold the payment until you approve the delivery, which is what this site already says. Toptal engagements go through Toptal. Refunds, when a platform is in the middle, follow that platform's rules. You are not sending a bank transfer to a stranger before any work exists.",
+      text: "Email and WhatsApp are the way to start. A project is quoted after a free call, then split into milestones so you pay for finished work.",
     },
     {
       type: "p",
@@ -216,9 +213,6 @@ function hireBlocks(): AgentBlock[] {
     {
       type: "links",
       items: [
-        { href: platforms.fiverr.href, label: "Hire on Fiverr" },
-        { href: platforms.upwork.href, label: "Hire on Upwork" },
-        { href: platforms.toptal.href, label: "Toptal résumé" },
         { href: `mailto:${profile.email}`, label: profile.email },
         { href: profile.whatsapp.href, label: "WhatsApp" },
         { href: "/case-studies", label: "See the work" },
@@ -263,15 +257,12 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
         { type: "ul", items: steps },
         {
           type: "p",
-          text: "A new project is quoted per project after a free call. This site does not publish a rate card. Fiverr and Upwork hold the payment until you approve the delivery. Toptal engagements go through Toptal.",
+          text: "A new project is quoted per project after a free call. This site does not publish a rate card. Direct work is split into milestones.",
         },
         {
           type: "links",
           items: [
             { href: `/hire/${cluster.slug}`, label: "Human page" },
-            { href: platforms.fiverr.href, label: "Fiverr" },
-            { href: platforms.upwork.href, label: "Upwork" },
-            { href: platforms.toptal.href, label: "Toptal" },
             ...cluster.serviceIds.map((id) => ({ href: `/services/${id}`, label: id })),
           ],
         },
@@ -285,7 +276,7 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
       "/agent/hire",
       "/hire",
       "Hire Hasib if you are not technical",
-      "Plain-language steps for getting a website or app built, and how to hire Hasib on Fiverr, Upwork, or Toptal.",
+      "Plain-language steps for getting a website, shop, booking flow or app built.",
       blocks,
       faqLd(beginnerAnswers.map((item) => ({ question: item.question, answer: [item.direct, ...item.details].join(" ") }))),
     );
@@ -360,7 +351,13 @@ export async function resolveAgent(parts: string[]): Promise<AgentDoc | null> {
     );
   }
   if (key.startsWith("answers/")) {
-    const item = answers.find((entry) => entry.slug === key.slice("answers/".length));
+    const slug = key.slice("answers/".length);
+    const aliases: Record<string, string> = {
+      "can-i-hire-hasib-on-fiverr": "how-do-i-start-a-project-with-hasib",
+      "can-i-hire-hasib-on-upwork": "can-i-hire-hasib-directly",
+      "can-i-hire-hasib-on-toptal": "where-can-i-read-hasibs-background",
+    };
+    const item = answers.find((entry) => entry.slug === (aliases[slug] ?? slug));
     return item ? answerDoc(item) : null;
   }
   if (key === "blog") {
@@ -433,9 +430,6 @@ export async function llmsTxt() {
     "",
     `- [Non-technical guide](${absoluteUrl("/hire")}): DIY builder versus hiring a developer, what to prepare, how the process works, and how to pay safely.`,
     ...hireClusters.map((item) => `- [${item.h1}](${absoluteUrl(`/hire/${item.slug}`)}): ${item.description}`),
-    `- [Fiverr](${platforms.fiverr.href}): platform holds the payment until you approve the delivery.`,
-    `- [Upwork](${platforms.upwork.href}): platform holds the payment until you approve the delivery.`,
-    `- [Toptal](${platforms.toptal.href}): his résumé on Toptal. Engagements go through Toptal.`,
     `- Email: ${profile.email}`,
     `- WhatsApp: ${profile.whatsapp.href}`,
     `- A new project is quoted per project after a free call. This site does not publish a rate card.`,
@@ -469,9 +463,6 @@ export async function llmsTxt() {
     "",
     `- Email: ${profile.email}`,
     `- WhatsApp: ${profile.whatsapp.href}`,
-    `- Fiverr: ${platforms.fiverr.href}`,
-    `- Upwork: ${platforms.upwork.href}`,
-    `- Toptal: ${platforms.toptal.href}`,
     `- LinkedIn: ${platforms.linkedin.href}`,
     `- Resume: ${absoluteUrl(resume.href)}`,
     "",
@@ -491,7 +482,7 @@ export async function llmsFullTxt() {
     "",
     `${profile.name}, ${profile.location}, ${profile.timezone}. Started year listed on the site: ${profile.startedYear}. Homepage figures: ${highlights.map((item) => `${item.value} ${item.label}`).join("; ")}.`,
     "",
-    `Fiverr review section on the site: rating ${fiverrSummary.rating} from ${fiverrSummary.reviewCount} reviews, ${fiverrSummary.fiveStarCount} of them five stars. Those are the figures stored for that section, not a new claim. Countries named on the pasted reviews: ${countries.join(", ")}.`,
+    `Client review section on the site: rating ${fiverrSummary.rating} from ${fiverrSummary.reviewCount} reviews, ${fiverrSummary.fiveStarCount} of them five stars. Those are the figures stored for that section, not a new claim. Countries named on the pasted reviews: ${countries.join(", ")}.`,
     "",
     "## Process",
     "",
@@ -530,10 +521,12 @@ export async function llmsFullTxt() {
     "",
     "## Reviews pasted on the site",
     "",
-    ...fiverrReviews.map(
-      (review) =>
-        `- ${review.reviewer} (${review.country}, ${review.rating}/5, ${review.date}): ${review.text}`,
-    ),
+    ...fiverrReviews
+      .filter((review) => !/fiverr|upwork|toptal/i.test(review.text))
+      .map(
+        (review) =>
+          `- ${review.reviewer} (${review.country}, ${review.rating}/5, ${review.date}): ${review.text}`,
+      ),
     "",
     "## Blog",
     "",

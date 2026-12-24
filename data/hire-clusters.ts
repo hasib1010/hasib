@@ -22,7 +22,7 @@ export type HireCluster = {
 };
 
 const price =
-  "This site does not publish a rate card. A new project is quoted per project after a free call. Fiverr and Upwork hold the payment until you approve the delivery. Toptal engagements go through Toptal. A direct project is split into milestones so you pay for finished work.";
+  "This site does not publish a rate card. A new project is quoted per project after a free call. A direct project is split into milestones so you pay for finished work.";
 
 const steps =
   "The homepage describes four steps: a short call, a written plan and fixed quote, a build you can click or install, then launch and handover. You own the code and the accounts.";
@@ -86,7 +86,7 @@ export const hireClusters: HireCluster[] = [
     faqs: [
       {
         q: "Can I hire Hasib to build a Next.js site?",
-        a: "Yes. He builds Next.js sites and web apps and is the person who does the work. Start on Fiverr, Upwork, or Toptal, or email him.",
+        a: "Yes. He builds websites and web apps and is the person who does the work. Email or WhatsApp is enough to start.",
       },
       {
         q: "Do you migrate a WordPress site to Next.js?",
@@ -143,14 +143,14 @@ export const hireClusters: HireCluster[] = [
       "what-if-i-only-have-an-idea",
       "how-do-i-pay-a-developer-safely",
       "who-owns-the-website-when-it-is-done",
-      "can-i-hire-hasib-on-fiverr",
+      "how-do-i-start-a-project-with-hasib",
       "does-hasib-design-in-figma",
     ],
     postNeedles: ["flutter"],
     faqs: [
       {
         q: "Can I hire Hasib as a Flutter developer?",
-        a: "Yes. Mobile apps in Flutter are one of the services on this site. Hire him on Fiverr, Upwork, or Toptal, or write directly.",
+        a: "Yes. Mobile apps are one of the services on this site. Write by email or WhatsApp to start.",
       },
       {
         q: "Are the Flutter screens in the portfolio live apps?",
@@ -265,14 +265,14 @@ export const hireClusters: HireCluster[] = [
       "what-is-the-process",
       "how-do-i-pay-a-developer-safely",
       "who-owns-the-code",
-      "can-i-hire-hasib-on-upwork",
+      "can-i-hire-hasib-directly",
       "does-hasib-design-in-figma",
     ],
     postNeedles: ["react native"],
     faqs: [
       {
         q: "Can a startup hire Hasib for React Native?",
-        a: "Yes. React Native is one of the mobile stacks on this site. You can hire him on Fiverr, Upwork, or Toptal, or email him.",
+        a: "Yes. Customer apps for iOS and Android are one of the services on this site. Email or WhatsApp is enough to start.",
       },
       {
         q: "Will he publish the app to the stores?",
@@ -322,7 +322,7 @@ export const hireClusters: HireCluster[] = [
       "what-are-concept-projects",
       "does-hasib-use-stripe",
       "who-owns-the-code",
-      "can-i-hire-hasib-on-fiverr",
+      "how-do-i-start-a-project-with-hasib",
       "how-do-i-pay-a-developer-safely",
       "does-hasib-do-handover",
       "can-hasib-build-a-pos",
@@ -384,9 +384,9 @@ export const hireClusters: HireCluster[] = [
       "does-hasib-design-in-figma",
       "who-owns-the-code",
       "how-do-i-pay-a-developer-safely",
-      "can-i-hire-hasib-on-fiverr",
-      "can-i-hire-hasib-on-upwork",
-      "can-i-hire-hasib-on-toptal",
+      "how-do-i-start-a-project-with-hasib",
+      "can-i-hire-hasib-directly",
+      "where-can-i-read-hasibs-background",
     ],
     postNeedles: ["godot", "gulpy", "unity"],
     faqs: [
@@ -471,7 +471,7 @@ export const hireClusters: HireCluster[] = [
       },
       {
         q: "Is it safe to pay a freelance developer?",
-        a: "Hire him on Fiverr or Upwork and that platform holds the payment until you approve the delivery. Toptal engagements go through Toptal. Direct work is split into milestones.",
+        a: "A project is quoted after a free call, then split into milestones so you pay for finished work.",
       },
       {
         q: "Who does the work?",
@@ -585,7 +585,7 @@ export const hireClusters: HireCluster[] = [
       "what-is-the-process",
       "who-owns-the-code",
       "how-do-i-pay-a-developer-safely",
-      "can-i-hire-hasib-on-fiverr",
+      "how-do-i-start-a-project-with-hasib",
       "what-if-i-only-have-an-idea",
     ],
     postNeedles: ["figma", "design"],

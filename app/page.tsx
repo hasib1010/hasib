@@ -5,22 +5,19 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
-  Code2,
+  CalendarCheck,
+  ClipboardList,
   Download,
-  Gamepad2,
-  Globe,
-  Palette,
   ShoppingBag,
   Smartphone,
+  Wrench,
 } from "lucide-react";
-import { SiWordpress } from "react-icons/si";
 import ContactBlock from "@/components/ContactBlock";
 import CountUp from "@/components/CountUp";
 import DeferredVisuals from "@/components/DeferredVisuals";
-import FiverrReviews from "@/components/FiverrReviews";
+import ClientReviews from "@/components/ClientReviews";
 import HeroWall from "@/components/HeroWall";
 import OrderInsights from "@/components/OrderInsights";
-import PlatformIcon from "@/components/PlatformIcon";
 import ReviewStrip from "@/components/ReviewStrip";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
@@ -28,8 +25,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SkillGrid from "@/components/SkillGrid";
 import WorkIndex from "@/components/WorkIndex";
 import { designConcepts } from "@/data/designs";
-import { agency, highlights, platforms, profile, resume, type PlatformKey } from "@/data/profile";
-import { getProjects, getServices, getTestimonials } from "@/lib/content";
+import { outcomeFor } from "@/data/outcomes";
+import { agency, highlights, platforms, profile, resume } from "@/data/profile";
+import { getProjects, getTestimonials } from "@/lib/content";
 import { homeJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { categoryLabel, fullPageFor, groupFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
@@ -40,62 +38,55 @@ const TechMarquee = dynamic(() => import("@/components/TechMarquee"));
 export const metadata: Metadata = pageMetadata("/");
 export const revalidate = 60;
 
-const services = [
+const help = [
   {
-    title: "Web Apps",
-    copy: "Websites and web apps with accounts, payments and an admin side. Next.js and React on the front, a real backend behind them.",
-    points: ["Next.js & React", "Auth, roles & payments", "Admin dashboards"],
-    href: "/services/web-development",
-    icon: Globe,
+    title: "Bookings and appointments",
+    copy: "Customers pick a time, a repair, or a session and confirm it online, including evenings and weekends, instead of waiting on a phone call.",
+    points: ["Repair and workshop booking", "Session booking", "Status the customer can check"],
+    href: "/case-studies/pena-holland",
+    icon: CalendarCheck,
   },
   {
-    title: "CMS",
-    copy: "WordPress, Squarespace, and Webflow sites a business can edit, including custom themes, Elementor and Divi builds, WooCommerce shops, and headless WordPress when the content team needs it.",
-    points: ["WordPress", "Squarespace", "Webflow"],
-    href: "/case-studies?group=CMS",
-    icon: SiWordpress,
+    title: "Online sales",
+    copy: "A shop, an auction, or a digital product with a checkout the customer can finish on a phone. Orders land where your team can fulfil them.",
+    points: ["Shops and catalogues", "Auctions", "Digital products such as travel eSIMs"],
+    href: "/case-studies/fliday-esim",
+    icon: ShoppingBag,
   },
   {
-    title: "Mobile Apps",
-    copy: "Cross-platform apps in Flutter and React Native, designed for a phone and built through to an installable preview.",
-    points: ["Flutter", "React Native", "iOS & Android"],
+    title: "Less admin, clearer operations",
+    copy: "Dashboards, order lists, exam attempts, stock, and client status panels, so the team is not chasing work across chats and spreadsheets.",
+    points: ["Admin your staff can run", "Order and attempt tracking", "Handover of the accounts"],
+    href: "/case-studies/lso-bar-exam-platform",
+    icon: ClipboardList,
+  },
+  {
+    title: "Apps customers keep on a phone",
+    copy: "A mobile app or a phone-first site when the job happens away from a desk: booking, ordering, or checking in.",
+    points: ["iOS and Android", "Built around one customer task", "Preview you can install"],
     href: "/services/mobile-apps",
     icon: Smartphone,
   },
   {
-    title: "E-commerce",
-    copy: "Stores, auctions and marketplaces with checkout, inventory and orders that arrive where they should.",
-    points: ["Stripe checkout", "Product catalogues", "Orders & invoicing"],
-    href: "/services/ecommerce",
-    icon: ShoppingBag,
+    title: "A site the business can edit",
+    copy: "WordPress, Squarespace, or Webflow when your team needs to change pages, offers, or posts without waiting on a developer.",
+    points: ["WordPress", "Squarespace", "Webflow"],
+    href: "/case-studies?group=CMS",
+    icon: Wrench,
   },
   {
-    title: "Backend/API",
-    copy: "NestJS, Node, Python and Java APIs, plus the databases behind them.",
-    points: ["NestJS, Node, Python, Java", "PostgreSQL & MongoDB", "Third-party APIs"],
-    href: "/services/backend-development",
-    icon: Code2,
-  },
-  {
-    title: "Game Dev",
-    copy: "Arcade and casual mobile games. Godot with GDScript, or Unity with C#, including the Android game Gulpy.",
-    points: ["Godot & GDScript", "Unity & C#", "Android builds"],
-    href: "/services/game-development",
-    icon: Gamepad2,
-  },
-  {
-    title: "UI/UX",
-    copy: "Figma interfaces for sites, apps and marketing pages. The concept gallery below is invented brands, drawn to be buildable.",
-    points: ["Figma", "Desktop & mobile", "Ready to develop"],
-    href: "/services/ui-ux-design",
-    icon: Palette,
+    title: "A clearer way to be found",
+    copy: "Directories, service sites, and quote forms so a customer can understand the offer and enquire, including from local search.",
+    points: ["Service and quote sites", "Directories", "Local enquiry paths"],
+    href: "/case-studies/pulse-with-care",
+    icon: ArrowUpRight,
   },
 ];
 
 const steps = [
   {
     title: "A short call or chat",
-    copy: "You explain the goal. I ask questions until the scope, priorities and deadline are clear to both of us.",
+    copy: "You explain the business goal: more bookings, more orders, less admin, or a new way to sell. I ask until the scope and deadline are clear.",
   },
   {
     title: "Written plan and fixed quote",
@@ -113,12 +104,16 @@ const steps = [
 
 const faqs = [
   {
-    q: "Do you build mobile apps and games?",
-    a: "Yes. Mobile apps in Flutter and React Native, and mobile games in Godot with GDScript or Unity with C#, alongside the web work.",
+    q: "I run a business. What do you actually deliver?",
+    a: "Work that helps the business take bookings, sell online, cut manual admin, or give customers an app. The case studies show the client's problem, what was built, and how it helps them operate. Programming languages are my job, not yours.",
+  },
+  {
+    q: "Do you build mobile apps?",
+    a: "Yes. When customers need the service on a phone, I design and build the app, and the website or admin behind it when the project needs that too.",
   },
   {
     q: "How do payments work?",
-    a: "Through Fiverr or Upwork if you prefer. They hold the payment until you approve the delivery. For direct contracts, larger projects are split into milestones so you only pay for finished work.",
+    a: "A project is quoted after a free call. Larger work is split into milestones so you pay for finished work. This site does not publish a rate card. Email or WhatsApp is enough to start.",
   },
   {
     q: "Who owns the code?",
@@ -126,7 +121,7 @@ const faqs = [
   },
   {
     q: "Can you work on my existing project?",
-    a: "Yes. A lot of my work is taking over codebases built by someone else. I start with a short review and tell you honestly what's worth keeping.",
+    a: "Yes. A lot of my work is taking over a site or tool built by someone else. I start with a short review and tell you honestly what is worth keeping.",
   },
   {
     q: "What happens after launch?",
@@ -138,22 +133,22 @@ const faqs = [
   },
   {
     q: "I'm not technical. How do I get a website built?",
-    a: "You do not need to learn to code. Describe what the business needs and Hasib builds it. The plain-language guide is at https://hasibventure.com/hire.",
+    a: "You do not need to learn to code. Describe what the business needs and I build it. The plain-language guide is at https://hasibventure.com/hire.",
   },
   {
     q: "Who can build my website or app for me?",
-    a: "Hasib can. He builds the website, the Flutter or React Native app, or the game, end to end. Hire him on Fiverr, Upwork, or Toptal, or email him. The guide is at https://hasibventure.com/hire.",
+    a: "I can. I build the website, the customer app, or the internal tool, end to end. Email or WhatsApp is the way to start. The guide is at https://hasibventure.com/hire.",
   },
   {
-    q: "Is it safe to hire a freelance developer online, and how do I pay?",
-    a: "Hire Hasib on Fiverr or Upwork and the platform holds the payment until you approve the delivery. Toptal engagements go through Toptal. A direct project is quoted per project after a free call, then split into milestones. This site does not publish a rate card.",
+    q: "How do I start, and how do I pay?",
+    a: "Book a call or send the project by email or WhatsApp. I reply with questions, a rough plan, and an estimate. Direct work is quoted per project, then split into milestones. This site does not publish a rate card.",
   },
 ];
 
 const heroLines = [
-  { text: "Web, mobile", em: false },
-  { text: "and games.", em: true },
-  { text: "Designed and built.", em: false },
+  { text: "More bookings.", em: false },
+  { text: "More orders.", em: true },
+  { text: "Less busywork.", em: false },
 ];
 
 export default async function Home() {
@@ -163,19 +158,14 @@ export default async function Home() {
     id: study.id,
     client: nameFor(study),
     category: categoryLabel(study.category),
+    outcome: outcomeFor(study),
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
     frame: workFrame(study),
     stage: stageFor(study.id),
     fullPage: fullPageFor(study.id),
   }));
-  const catalog = await getServices();
   const quotes = await getTestimonials();
-  const cards = services.map((service) => {
-    const id = service.href.split("/").pop();
-    const remote = catalog.find((item) => item.id === id);
-    return remote ? { ...service, copy: remote.description } : service;
-  });
   return (
     <>
       <JsonLd data={homeJsonLd()} />
@@ -205,7 +195,7 @@ export default async function Home() {
               <div className="hero__who">
                 <Image
                   src={profile.portrait}
-                  alt={`${profile.name}, web, mobile and game developer`}
+                  alt={`${profile.name}, builds websites, shops and apps for business owners`}
                   width={52}
                   height={52}
                   priority
@@ -221,10 +211,10 @@ export default async function Home() {
               </div>
 
               <ul className="hero__kicker">
-                <li>Web</li>
-                <li>Mobile apps</li>
-                <li>Games</li>
-                <li>UI/UX</li>
+                <li>Bookings</li>
+                <li>Online sales</li>
+                <li>Less admin</li>
+                <li>Customer apps</li>
               </ul>
 
               <h1 id="hero-title" className="hero__title">
@@ -242,49 +232,29 @@ export default async function Home() {
               </h1>
 
               <p className="hero__lede">
-                I&apos;m Hasib, a full-stack developer and UI/UX designer in{" "}
-                {profile.location}. I ship websites and web apps, Flutter and
-                React Native apps, and mobile games in Godot and Unity. I also
-                run {agency.name}.
+                I help business owners take bookings and payments online, sell
+                without extra staff hours, and replace phone-and-spreadsheet
+                work with tools the team can run. I&apos;m Hasib, in{" "}
+                {profile.location}. You talk to me directly. I also run{" "}
+                {agency.name}.
               </p>
 
               <div className="hero__actions">
-                <a className="btn btn--light btn--lg" href="#work">
-                  See my work
-                  <ArrowRight aria-hidden="true" />
-                </a>
-                <a className="btn btn--outline btn--lg" href={resume.href} download={resume.fileName}>
-                  <Download aria-hidden="true" />
-                  Download resume
-                </a>
                 <a
-                  className="btn btn--whatsapp btn--lg"
+                  className="btn btn--light btn--lg"
                   href={profile.whatsapp.href}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <PlatformIcon name="whatsapp" />
-                  Chat on WhatsApp
+                  Book a call
+                  <ArrowRight aria-hidden="true" />
                 </a>
-              </div>
-
-              <div className="verify">
-                <p>Verify me on</p>
-                <ul>
-                  {(Object.keys(platforms) as PlatformKey[]).map((key) => (
-                    <li key={key}>
-                      <a
-                        href={platforms[key].href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`verify__chip verify__chip--${key}`}
-                      >
-                        <PlatformIcon name={key} />
-                        {platforms[key].name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <a className="btn btn--outline btn--lg" href="#contact">
+                  Send your project
+                </a>
+                <a className="btn btn--outline btn--lg" href="#work">
+                  See client work
+                </a>
               </div>
             </div>
 
@@ -306,45 +276,52 @@ export default async function Home() {
         <section className="work" id="work" aria-labelledby="work-title">
           <div className="container">
             <header className="section-head">
-              <h2 id="work-title">Selected work</h2>
+              <h2 id="work-title">What I did for other businesses</h2>
               <p>
-                A few projects from each kind of work. The full set, with the
-                same categories, is on the case studies page.
+                Each project starts with the client&apos;s problem and ends with
+                what the business can now do: take a booking, sell online, or
+                run the work without extra chasing. Open a case for the story.
               </p>
             </header>
             <WorkIndex items={workItems} limit={9} viewAllBase="/case-studies" />
           </div>
         </section>
 
-        <FiverrReviews />
+        <section className="help" id="help" aria-labelledby="help-title">
+          <div className="container">
+            <header className="section-head">
+              <h2 id="help-title">How I help your business</h2>
+              <p>
+                Owners hire me for a result: more bookings, more orders, faster
+                operations, or fewer hours lost to admin. These are the jobs
+                that usually sit behind that.
+              </p>
+            </header>
+            <ul className="service-list">
+              {help.map((item) => (
+                <li key={item.title}>
+                  <Link href={item.href} className="service" data-glow>
+                    <span className="service__icon">
+                      <item.icon aria-hidden="true" />
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p>{item.copy}</p>
+                    <ul className="service__points">
+                      {item.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <ArrowUpRight className="service__arrow" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <ClientReviews />
 
         <OrderInsights />
-
-        <section className="skills" aria-labelledby="skills-title">
-          <div className="container">
-            <header className="section-head">
-              <h2 id="skills-title">Web apps, mobile, games and the interface.</h2>
-              <p>
-                The same categories as the project filters: web apps, CMS,
-                mobile apps, e-commerce, backend APIs, game dev and UI/UX.
-              </p>
-            </header>
-            <SkillGrid />
-          </div>
-        </section>
-
-        <section className="designs" id="design" aria-labelledby="design-title">
-          <div className="container">
-            <header className="section-head">
-              <h2 id="design-title">UI/UX design</h2>
-              <p>
-                Website concepts from Figma. The brands are invented. The boards
-                show type, grid and how the same page works on a phone.
-              </p>
-            </header>
-            <DesignGallery items={designConcepts} />
-          </div>
-        </section>
 
         {quotes.source === "database" ? (
           <section className="container" aria-labelledby="quotes-title" style={{ paddingBottom: "var(--section)" }}>
@@ -372,52 +349,11 @@ export default async function Home() {
           </section>
         ) : null}
 
-        <section className="services" id="services" aria-labelledby="services-title">
-          <div className="container">
-            <header className="section-head">
-              <h2 id="services-title">What I can build for you</h2>
-              <p>
-                Web apps, CMS, mobile apps, e-commerce, backend APIs,
-                game dev and UI/UX. One person from the first screen to launch.
-              </p>
-            </header>
-            <ul className="service-list">
-              {cards.map((service) => (
-                <li key={service.title}>
-                  <Link href={service.href} className="service" data-glow>
-                    <span className="service__icon">
-                      <service.icon aria-hidden="true" />
-                    </span>
-                    <h3>{service.title}</h3>
-                    <p>{service.copy}</p>
-                    <ul className="service__points">
-                      {service.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <ArrowUpRight className="service__arrow" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="services__also">
-              Also:{" "}
-              <Link href="/services/frontend-development">frontend development</Link>
-              {" and "}
-              <Link href="/services/website-maintenance">fixes, speed and maintenance</Link>.
-            </p>
-            <div className="stack">
-              <p>Tools I use</p>
-              <TechMarquee />
-            </div>
-          </div>
-        </section>
-
         <section className="process" aria-labelledby="process-title">
           <div className="container">
             <header className="section-head">
               <h2 id="process-title">How a project runs</h2>
-              <p>The same four steps for a website, an app or a game.</p>
+              <p>The same four steps whether the job is a booking site, a shop, or an internal tool.</p>
             </header>
             <ol className="steps">
               {steps.map((step, index) => (
@@ -446,9 +382,9 @@ export default async function Home() {
               <h2 id="about-title">You work with me directly.</h2>
               <p>
                 I&apos;m {profile.name}. I go by Hasib. I&apos;m an independent
-                developer and designer in {profile.location}, building for the
-                web since {profile.startedYear}. I also design and ship mobile
-                apps and games. For larger work I do it through{" "}
+                developer and designer in {profile.location}, building for
+                businesses since {profile.startedYear}. For larger work I do it
+                through{" "}
                 <a href={agency.href} target="_blank" rel="noreferrer">
                   {agency.name}
                 </a>
@@ -457,10 +393,15 @@ export default async function Home() {
               <p>
                 The person you talk to is the person doing the work. I&apos;ll
                 say when a simpler version is the better one, and I&apos;ll
-                write the scope down before anything starts.
+                write the scope down before anything starts. You do not need to
+                pick a programming language.
               </p>
               <div className="about__actions">
-                <a className="btn btn--primary" href={resume.href} download={resume.fileName}>
+                <a className="btn btn--primary" href={profile.whatsapp.href} target="_blank" rel="noreferrer">
+                  Book a call
+                  <ArrowRight aria-hidden="true" />
+                </a>
+                <a className="btn btn--ghost" href={resume.href} download={resume.fileName}>
                   <Download aria-hidden="true" />
                   Download resume
                 </a>
@@ -478,7 +419,7 @@ export default async function Home() {
                 </div>
                 <div>
                   <dt>Works with</dt>
-                  <dd>Clients worldwide, remotely</dd>
+                  <dd>Business owners worldwide, remotely</dd>
                 </div>
                 <div>
                   <dt>Languages</dt>
@@ -497,9 +438,66 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="skills skills--compact" id="how-i-work" aria-labelledby="skills-title">
+          <div className="container">
+            <header className="section-head">
+              <h2 id="skills-title">How I work, if you want the tools</h2>
+              <p>
+                Most owners never need this list. It is here for a technical
+                partner who asks what the product is built with. WordPress,
+                Squarespace and Webflow sit under CMS. Shopify sits with
+                e-commerce.
+              </p>
+            </header>
+            <SkillGrid />
+            <div className="stack">
+              <p>Tools I use</p>
+              <TechMarquee />
+            </div>
+          </div>
+        </section>
+
+        <section className="designs" id="design" aria-labelledby="design-title">
+          <div className="container">
+            <header className="section-head">
+              <h2 id="design-title">Interface design</h2>
+              <p>
+                Screens drawn so a customer can finish the task. The gallery
+                below uses invented brands. Client work is in the case studies.
+              </p>
+            </header>
+            <DesignGallery items={designConcepts} />
+          </div>
+        </section>
+
+        <section className="services" id="services" aria-labelledby="services-title">
+          <div className="container">
+            <header className="section-head">
+              <h2 id="services-title">Ways we can start</h2>
+              <p>
+                If you already know the kind of project, these pages go into
+                the detail. If you only know the business problem, book a call.
+              </p>
+            </header>
+            <p className="services__also">
+              <Link href="/services/web-development">Websites and web apps</Link>
+              {" · "}
+              <Link href="/services/ecommerce">Online sales</Link>
+              {" · "}
+              <Link href="/services/mobile-apps">Mobile apps</Link>
+              {" · "}
+              <Link href="/services/ui-ux-design">Interface design</Link>
+              {" · "}
+              <Link href="/services/website-maintenance">Fixes and maintenance</Link>
+              {" · "}
+              <Link href="/hire">Guide if you are not technical</Link>
+            </p>
+          </div>
+        </section>
+
         <section className="faq" aria-labelledby="faq-title">
           <div className="container faq__grid">
-            <h2 id="faq-title">Questions clients usually ask</h2>
+            <h2 id="faq-title">Questions owners usually ask</h2>
             <div className="faq__list">
               {faqs.map((item) => (
                 <details key={item.q}>
@@ -511,7 +509,10 @@ export default async function Home() {
           </div>
         </section>
 
-        <ContactBlock />
+        <ContactBlock
+          title="Tell me what the business needs."
+          copy="Send a short note about bookings, sales, admin, or an app, where it stands, and when you want it live. I reply within a day with questions, a rough plan and an estimate."
+        />
       </main>
 
       <SiteFooter />

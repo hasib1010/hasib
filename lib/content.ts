@@ -65,7 +65,7 @@ function staticTestimonials(): PublicTestimonial[] {
     id: `fiverr-${index}`,
     quote: review.text,
     author: review.reviewer,
-    role: "Fiverr client",
+    role: "Client",
     company: review.country,
     rating: review.rating,
   }));

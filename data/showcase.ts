@@ -19,14 +19,14 @@ const presentation: Record<
     live: "https://supermediabros.co.uk",
     fullPage: "/work/full/smb.webp",
     pitch:
-      "An auction site for toys, games, movies and collectibles, with a shop alongside the auctions.",
+      "Collectors can browse lots, bid, and buy from a shop, and sellers can see how consigning works.",
   },
   "fliday-esim": {
     stage: "#e8692e",
     live: "https://fliday.com",
     fullPage: "/work/full/fliday.webp",
     pitch:
-      "A travel eSIM store. Pick a destination, choose a data plan, and check out for a digital SIM.",
+      "Travellers can pick a destination, choose a data plan, and buy a digital SIM online.",
   },
   "myperfecthire-recruiting-platform": {
     stage: "#4b0a6b",
@@ -61,7 +61,7 @@ const presentation: Record<
     live: "https://ineedhypno.com",
     fullPage: "/work/full/hypno.webp",
     pitch:
-      "A website for booking one-on-one online hypnotherapy, with a guided audio library, a journal and a free session.",
+      "People can book a video hypnotherapy session, or start with audio, without a clinic visit.",
   },
   gulpy: {
     stage: "#f08a24",
@@ -86,21 +86,21 @@ const presentation: Record<
     live: "https://penaholland.nl",
     fullPage: "/work/full/pena.webp",
     pitch:
-      "A repair studio in Nijmegen. Start a repair, book pickup or shipping, and buy refurbished devices and accessories.",
+      "Customers can start a repair, book handover, and buy refurbished devices without phoning the workshop.",
   },
   "kolega-informatyk": {
     stage: "#0c1b33",
     live: "https://kolegainformatyk.pl/pl",
     fullPage: "/work/full/kolega.webp",
     pitch:
-      "A data-recovery lab in Gdańsk. Service pages, an order form, a client status panel and a PC builder, in three languages.",
+      "A data-recovery lab can take orders in three languages, quote the job, and let the client check status.",
   },
   "pulse-with-care": {
     stage: "#0f1c35",
     live: "https://pulsewithcare.com/",
     fullPage: "/work/full/pulse.webp",
     pitch:
-      "A verified healthcare directory. Search practitioners on a map or list, filter by specialty, and join as a patient or a provider.",
+      "Patients can find a checked local provider, and practitioners get a public profile they can trust.",
   },
   "eco-agriculture-platform": { stage: "#3f7d3a" },
   "deephash-cloud-mining": { stage: "#1d2b4a" },

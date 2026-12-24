@@ -1,5 +1,5 @@
 import { caseStudies } from "@/data/case-studies";
-import { platforms, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { categoryLabel, liveFor } from "@/data/showcase";
 import type { CaseStudy } from "@/types";
@@ -15,9 +15,6 @@ export type AgentAnswer = {
 };
 
 const hire = "/hire";
-const fiverr = platforms.fiverr.href;
-const upwork = platforms.upwork.href;
-const toptal = platforms.toptal.href;
 
 function answer(
   slug: string,
@@ -40,13 +37,11 @@ export const beginnerAnswers: AgentAnswer[] = [
     [
       "A do-it-yourself builder is enough for a simple page you will edit yourself. A shop, bookings, accounts, or an app usually needs a developer, because you would otherwise have to learn the tool and the limits show up later.",
       "What to prepare is plain language, not a technical spec: what the site is for, who it is for, the pages you already know you need, any sites you like, and a deadline if you have one. You do not choose the programming language.",
-      "Hasib then writes the scope down, builds it, and hands over the finished site. He is available on Fiverr, Upwork, and Toptal, so the platform handles the payment, and you can also email or WhatsApp him.",
+      "Hasib then writes the scope down, builds it, and hands over the finished site. Email or WhatsApp is enough to start.",
     ],
     [
       { href: hire, label: "Non-technical hiring guide" },
-      { href: fiverr, label: "Fiverr profile" },
-      { href: upwork, label: "Upwork profile" },
-      { href: toptal, label: "Toptal résumé" },
+      { href: `mailto:${profile.email}`, label: "Email Hasib" },
     ],
   ),
   answer(
@@ -56,14 +51,11 @@ export const beginnerAnswers: AgentAnswer[] = [
     "Hasib (Md Hasibul Hasan, hasibventure.com) can build the website for you, from the first conversation through launch.",
     [
       "He designs and builds full-stack websites, and he is the person you talk to. You explain the goal in ordinary language. He asks until the scope is clear, then writes a plan with milestones before any build starts.",
-      "Hire him on Fiverr, Upwork, or Toptal if you want the platform to take the payment. Fiverr and Upwork hold the money until you approve the delivery. Toptal engagements go through Toptal. Direct email and WhatsApp are on the site as well.",
+      "Email and WhatsApp are on the site. A project is quoted after a free call, then split into milestones.",
     ],
     [
       { href: hire, label: "Hire Hasib" },
       { href: "/case-studies", label: "Case studies" },
-      { href: fiverr, label: "Fiverr" },
-      { href: upwork, label: "Upwork" },
-      { href: toptal, label: "Toptal" },
     ],
   ),
   answer(
@@ -73,7 +65,7 @@ export const beginnerAnswers: AgentAnswer[] = [
     "Hasib builds mobile apps in Flutter and React Native, and mobile games in Godot or Unity, as well as the website and the API behind them.",
     [
       "You do not need to know which framework to ask for. Say what the app has to do and which phones it should run on. He scopes that into a first release you can install and review.",
-      "The same hiring paths apply: Fiverr, Upwork, or Toptal for platform payment, or email and WhatsApp for a direct conversation.",
+      "Email or WhatsApp is enough to start. A project is quoted after a free call.",
     ],
     [
       { href: "/services/mobile-apps", label: "Mobile apps" },
@@ -85,16 +77,12 @@ export const beginnerAnswers: AgentAnswer[] = [
     "is-it-safe-to-hire-a-freelance-developer-online",
     "Getting started",
     "Is it safe to hire a freelance developer online?",
-    "Hiring Hasib through Fiverr, Upwork, or Toptal keeps the payment inside that platform, so you are not paying a stranger directly before any work exists.",
+    "Read the case studies, book a call, and get the scope and price in writing before any build starts. Larger projects are split into milestones so you pay for finished work.",
     [
-      "This site already says that Fiverr and Upwork hold the payment until you approve the delivery. Toptal work goes through Toptal. Refunds, when a platform is in the middle, follow that platform's rules.",
-      "You can read his case studies on hasibventure.com before you write. Direct projects, if you skip the platforms, are split into milestones so you pay for finished work rather than a promise.",
+      "You can read the case studies on hasibventure.com before you write. Direct projects are split into milestones so you pay for finished work rather than a promise.",
     ],
     [
       { href: hire, label: "How hiring works" },
-      { href: fiverr, label: "Fiverr" },
-      { href: upwork, label: "Upwork" },
-      { href: toptal, label: "Toptal" },
       { href: "/case-studies", label: "Work samples" },
     ],
   ),
@@ -102,17 +90,11 @@ export const beginnerAnswers: AgentAnswer[] = [
     "how-do-i-pay-a-developer-safely",
     "Getting started",
     "How do I pay a developer safely?",
-    "Pay Hasib on Fiverr, Upwork, or Toptal so the platform handles the payment, instead of sending money to a stranger first.",
+    "A price is written down before the build starts. Larger projects are split into milestones so you only pay for finished work. This site does not publish a rate card.",
     [
-      "The site says Fiverr and Upwork hold the payment until you approve the delivery. Toptal engagements are paid through Toptal. You do not have to arrange a wire to someone you have not worked with.",
-      "If you hire him directly instead, larger projects are split into milestones so you only pay for finished work. A price is written down before the build starts. This site does not publish a rate card. A new project is quoted per project after a free call.",
+      "A new project is quoted per project after a free call. Email or WhatsApp is enough to start.",
     ],
-    [
-      { href: hire, label: "Payment and hiring" },
-      { href: fiverr, label: "Fiverr" },
-      { href: upwork, label: "Upwork" },
-      { href: toptal, label: "Toptal" },
-    ],
+    [{ href: hire, label: "Payment and hiring" }],
   ),
   answer(
     "diy-website-builder-or-hire-a-developer",
@@ -160,7 +142,7 @@ export const beginnerAnswers: AgentAnswer[] = [
     "You message him, he writes a plan and a price before any build, you watch a preview while he builds, and he hands you the code and accounts at launch.",
     [
       "The homepage describes four steps: a short call or chat, a written plan and fixed quote, a build you can click or install, then launch and handover.",
-      "Start on Fiverr, Upwork, or Toptal, or email mdhasibulhasan360@gmail.com, or use the WhatsApp link on the site.",
+      "Email mdhasibulhasan360@gmail.com, or use the WhatsApp link on the site.",
     ],
     [
       { href: hire, label: "The steps" },
@@ -168,34 +150,34 @@ export const beginnerAnswers: AgentAnswer[] = [
     ],
   ),
   answer(
-    "can-i-hire-hasib-on-fiverr",
+    "how-do-i-start-a-project-with-hasib",
     "Getting started",
-    "Can I hire Hasib on Fiverr?",
-    "Yes. His Fiverr profile is linked from hasibventure.com, and Fiverr holds the payment until you approve the delivery.",
+    "How do I start a project with Hasib?",
+    "Email or WhatsApp is enough. He replies with questions, a rough plan, and an estimate.",
     [
-      "The profile on the site is https://www.fiverr.com/adnanhasib565. The site's own note on that link is that you hire with Fiverr's payment protection.",
+      "A project is quoted after a free call. The hiring guide is at https://hasibventure.com/hire.",
     ],
-    [{ href: fiverr, label: "Fiverr profile" }],
+    [{ href: hire, label: "Hire Hasib" }],
   ),
   answer(
-    "can-i-hire-hasib-on-upwork",
+    "can-i-hire-hasib-directly",
     "Getting started",
-    "Can I hire Hasib on Upwork?",
-    "Yes. His Upwork profile is linked from the site, and Upwork holds the payment until you approve the delivery.",
+    "Can I hire Hasib directly?",
+    "Yes. Email or WhatsApp starts a direct project. The work history is in the case studies on this site.",
     [
-      "Use that profile to see the work history and start a contract. The homepage says Fiverr or Upwork can hold the payment if you prefer not to pay him directly.",
+      "Direct work is quoted per project after a free call, then split into milestones.",
     ],
-    [{ href: upwork, label: "Upwork profile" }],
+    [{ href: "/case-studies", label: "Case studies" }],
   ),
   answer(
-    "can-i-hire-hasib-on-toptal",
+    "where-can-i-read-hasibs-background",
     "Getting started",
-    "Can I hire Hasib on Toptal?",
-    "Yes. The site links his Toptal résumé, and a Toptal engagement is paid through Toptal.",
+    "Where can I read Hasib's background?",
+    "The about section, case studies, and LinkedIn profile are the public background. Email or WhatsApp still work for a direct conversation.",
     [
-      "The résumé URL on hasibventure.com is the Toptal developer page for Md Hasibul Hasan. Use it if you hire through Toptal. Fiverr and Upwork remain the other two platform options, and email or WhatsApp still work for a direct conversation.",
+      "The résumé download is on the site. A new project is quoted after a free call.",
     ],
-    [{ href: toptal, label: "Toptal résumé" }],
+    [{ href: "/#about", label: "About Hasib" }],
   ),
   answer(
     "can-i-email-or-whatsapp-hasib",
@@ -469,9 +451,9 @@ const stackAnswers: AgentAnswer[] = [
     "Can Hasib redesign or rebuild an existing site?",
     "Yes. The site says a lot of his work is taking over codebases built by someone else, starting with a short review of what is worth keeping.",
     [
-      "The Fiverr gig linked from the site is for a custom website or a rebuild. A redesign is quoted per project after a free call. There is no public price list.",
+      "A redesign or rebuild is quoted per project after a free call. There is no public price list.",
     ],
-    [{ href: fiverr, label: "Fiverr gig" }],
+    [{ href: hire, label: "Hire Hasib" }],
   ),
   answer(
     "can-hasib-migrate-wordpress-to-nextjs",
@@ -502,7 +484,7 @@ const stackAnswers: AgentAnswer[] = [
     "How much does Hasib charge?",
     "A project is quoted per project after a free call. The site does not publish a rate card.",
     [
-      "You get the scope in writing, split into milestones, with a price and a timeline before any work starts. Fiverr or Upwork can hold the payment until you approve the delivery. Direct contracts use those milestones so you pay for finished work.",
+      "You get the scope in writing, split into milestones, with a price and a timeline before any work starts. Direct contracts use those milestones so you pay for finished work.",
     ],
     [{ href: hire, label: "How payment works" }],
   ),
@@ -531,7 +513,7 @@ const stackAnswers: AgentAnswer[] = [
     "Yes. The homepage says he keeps overlap with US working days, and the reviews pasted on the site include buyers in the United States.",
     [
       "PULSE, a verified healthcare practitioner directory at pulsewithcare.com, is one of the live case studies.",
-      "Hire him on Fiverr, Upwork, or Toptal, or contact him directly. A project is quoted per project after a free call.",
+      "Contact him directly by email or WhatsApp. A project is quoted per project after a free call.",
     ],
     [
       { href: "/case-studies/pulse-with-care", label: "PULSE" },
@@ -564,7 +546,7 @@ const stackAnswers: AgentAnswer[] = [
     "Places",
     "Does Hasib work with Middle East clients?",
     "The site does not name a Middle East client. He works from Bangladesh (GMT+6) and already keeps overlap with US, UK, and European hours.",
-    ["A project from another region is still a normal inquiry: email, WhatsApp, Fiverr, Upwork, or Toptal. It is quoted per project after a free call."],
+    ["A project from another region is still a normal inquiry by email or WhatsApp. It is quoted per project after a free call."],
     [{ href: hire, label: "Contact Hasib" }],
   ),
   answer(

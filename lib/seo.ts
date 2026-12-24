@@ -8,7 +8,7 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Md Hasibul Hasan, Full-Stack Web, Mobile Apps, Games, UI/UX",
+  alt: "Md Hasibul Hasan, websites, bookings and shops for business owners",
 };
 
 export function absoluteUrl(path = "/") {

@@ -1,8 +1,7 @@
 import CountUp from "@/components/CountUp";
 import { mentions, orderStats, sampleSize } from "@/data/insights";
 
-// "The pattern in recent orders": numbers and recurring praise computed from
-// the Fiverr reviews themselves, so nothing here is a self-reported claim.
+// Recurring praise counted from the client reviews already stored on the site.
 export default function OrderInsights() {
   const top = mentions[0]?.count ?? 1;
 
@@ -10,10 +9,10 @@ export default function OrderInsights() {
     <section className="insights" id="proof" aria-labelledby="insights-title">
       <div className="container">
         <header className="section-head">
-          <h2 id="insights-title">The pattern in {sampleSize} recent orders</h2>
+          <h2 id="insights-title">The pattern in {sampleSize} recent client reviews</h2>
           <p>
-            Counted straight from the Fiverr reviews above, not written by me.
-            This is what buyers keep bringing up without being asked.
+            Counted from the client comments above, not written as marketing
+            copy. This is what people keep bringing up without being asked.
           </p>
         </header>
 

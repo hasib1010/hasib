@@ -11,7 +11,7 @@ export const samplePosts: Post[] = [
       "The same four steps for a website, an app, or a game: a short conversation, a written plan, a preview you can click, and a handover that includes the accounts.",
     content_md: `A project starts as a message. Someone has a site that no longer fits, an app they want on both stores, or a game that exists as a sketch. I ask until the scope, the people who will use it, and the date are clear to both of us.
 
-Then I write it down. The plan is split into milestones, with a price and a timeline, before any build starts. Larger jobs are paid in those milestones, so you are paying for finished work rather than a promise. Fiverr and Upwork can hold the payment if you would rather use them.
+Then I write it down. The plan is split into milestones, with a price and a timeline, before any build starts. Larger jobs are paid in those milestones, so you are paying for finished work rather than a promise.
 
 The build happens in the open. You get a preview you can click, or an installable build on a phone. I send progress as the work moves, so the first time you see the product is not the day it launches.
 
