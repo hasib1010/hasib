@@ -43,6 +43,14 @@ export async function middleware(request: Request) {
   }
 
   const { pathname } = url;
+  const retiredAnswers: Record<string, string> = {
+    "/agent/answers/can-i-hire-hasib-on-fiverr": "/agent/answers/how-do-i-start-a-project-with-hasib",
+    "/agent/answers/can-i-hire-hasib-on-upwork": "/agent/answers/can-i-hire-hasib-directly",
+    "/agent/answers/can-i-hire-hasib-on-toptal": "/agent/answers/where-can-i-read-hasibs-background",
+  };
+  if (retiredAnswers[pathname]) {
+    return Response.redirect(new URL(retiredAnswers[pathname], request.url), 308);
+  }
   const session = await readSession(cookieValue(request, SESSION_COOKIE));
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     if (!session) {

@@ -9,13 +9,13 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { beginnerAnswers } from "@/lib/agent/answers";
 import { hireClusters } from "@/lib/hire";
-import { platforms, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/hire", {
   title: "Hire Hasib if you are not technical",
   description:
-    "How to get a website or app built without learning to code, and how to hire Hasib on Fiverr, Upwork, or Toptal so the platform handles payment.",
+    "How to get a website, shop, booking flow or app built without learning to code. Describe the business need, then book a call.",
 });
 
 const steps = [
@@ -104,31 +104,12 @@ export default function HirePage() {
               </ol>
             </section>
             <section>
-              <h2>Pay through a platform, or write to him</h2>
+              <h2>Book a call, or send the project</h2>
               <p>
-                Hasib is available on Fiverr, Upwork, and Toptal, so you do not have to send a bank transfer to a
-                stranger before any work exists. Fiverr and Upwork hold the payment until you approve the delivery.
-                Toptal engagements go through Toptal. Refunds, when a platform is in the middle, follow that
-                platform&apos;s rules.
+                Email {profile.email} or use WhatsApp ({profile.whatsapp.display}). A project is quoted after a free
+                call, then split into milestones so you pay for finished work. This site does not publish a rate card.
               </p>
               <p>
-                You can also email {profile.email} or use WhatsApp ({profile.whatsapp.display}). A direct project is
-                quoted per project after a free call, then split into milestones so you pay for finished work. This
-                site does not publish a rate card.
-              </p>
-              <p>
-                <a href={platforms.fiverr.href} target="_blank" rel="noreferrer">
-                  Hire on Fiverr
-                </a>
-                {" · "}
-                <a href={platforms.upwork.href} target="_blank" rel="noreferrer">
-                  Hire on Upwork
-                </a>
-                {" · "}
-                <a href={platforms.toptal.href} target="_blank" rel="noreferrer">
-                  Toptal résumé
-                </a>
-                {" · "}
                 <a href={`mailto:${profile.email}`}>Email</a>
                 {" · "}
                 <a href={profile.whatsapp.href} target="_blank" rel="noreferrer">
@@ -146,8 +127,7 @@ export default function HirePage() {
               <div>
                 <dt>Payment</dt>
                 <dd>
-                  Fiverr and Upwork hold the payment until you approve the delivery. Toptal engagements go through
-                  Toptal. Direct work is split into milestones. No rate card is published.
+                  Quoted per project after a free call, then split into milestones. No rate card is published.
                 </dd>
               </div>
             </dl>
@@ -155,17 +135,8 @@ export default function HirePage() {
               <PlatformIcon name="whatsapp" />
               Ask on WhatsApp
             </a>
-            <a className="btn btn--ghost" href={platforms.fiverr.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="fiverr" />
-              Hire on Fiverr
-            </a>
-            <a className="btn btn--ghost" href={platforms.upwork.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="upwork" />
-              Hire on Upwork
-            </a>
-            <a className="btn btn--ghost" href={platforms.toptal.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="toptal" />
-              Toptal résumé
+            <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
+              Send your project
             </a>
           </aside>
         </div>

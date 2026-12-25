@@ -1,5 +1,4 @@
 import { Star } from "lucide-react";
-import PlatformIcon from "@/components/PlatformIcon";
 import { fiverrReviews } from "@/data/reviews";
 
 function shortQuote(text: string, max = 140) {
@@ -10,7 +9,7 @@ function shortQuote(text: string, max = 140) {
   return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
 }
 
-const strip = fiverrReviews.slice(0, 6);
+const strip = fiverrReviews.filter((review) => !/fiverr|upwork|toptal/i.test(review.text)).slice(0, 6);
 
 export default function ReviewStrip() {
   if (strip.length === 0) return null;
@@ -32,10 +31,7 @@ export default function ReviewStrip() {
                       />
                     ))}
                   </span>
-                  <span className="praise__platform">
-                    <PlatformIcon name="fiverr" />
-                    Fiverr
-                  </span>
+                  <span className="praise__platform">Client</span>
                 </div>
                 <blockquote>{shortQuote(review.text)}</blockquote>
                 <figcaption>{review.reviewer}</figcaption>

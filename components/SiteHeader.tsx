@@ -1,19 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import PlatformIcon from "@/components/PlatformIcon";
 import PointerFX from "@/components/PointerFX";
-import { platforms, profile, resume } from "@/data/profile";
+import { profile } from "@/data/profile";
 
 const navItems = [
   { label: "Work", href: "/#work" },
-  { label: "Design", href: "/#design" },
-  { label: "Services", href: "/#services" },
-  { label: "About", href: "/#about" },
+  { label: "How I help", href: "/#help" },
   { label: "Case studies", href: "/case-studies" },
+  { label: "About", href: "/#about" },
   { label: "Hire", href: "/hire" },
   { label: "Blog", href: "/blog" },
 ];
@@ -59,27 +58,18 @@ export default function SiteHeader({ tone = "light" }: { tone?: "light" | "dark"
         </nav>
 
         <div className="header__actions">
-          <a className="btn btn--ghost btn--sm header__resume" href={resume.href} download={resume.fileName}>
-            <Download aria-hidden="true" />
-            Resume
-          </a>
           <a
             className="icon-button icon-button--whatsapp"
             href={profile.whatsapp.href}
             target="_blank"
             rel="noreferrer"
-            aria-label="Message me on WhatsApp"
+            aria-label="Book a call on WhatsApp"
             title="WhatsApp"
           >
             <PlatformIcon name="whatsapp" />
           </a>
-          <a
-            className="btn btn--primary btn--sm"
-            href={platforms.fiverr.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Hire me on Fiverr
+          <a className="btn btn--primary btn--sm" href="/#contact">
+            Book a call
           </a>
           <button
             className="icon-button header__menu"
@@ -107,18 +97,8 @@ export default function SiteHeader({ tone = "light" }: { tone?: "light" | "dark"
           ))}
         </nav>
         <div className="mobile-menu__actions">
-          <a className="btn btn--ghost" href={resume.href} download={resume.fileName}>
-            <Download aria-hidden="true" />
-            Download resume
-          </a>
-          <a
-            className="btn btn--primary"
-            href={platforms.fiverr.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <PlatformIcon name="fiverr" />
-            Hire me on Fiverr
+          <a className="btn btn--primary" href="/#contact" onClick={() => setOpen(false)}>
+            Book a call
           </a>
           <a
             className="btn btn--whatsapp"

@@ -8,18 +8,19 @@ export const caseStudies: CaseStudy[] = [
         category: "Healthcare · Practitioner directory",
         role: "Web development",
         description:
-            "A verified healthcare practitioner directory. Patients search by name, specialty and location, and practitioners join a community where every provider is license-checked and NPI-confirmed before going live.",
+            "A verified healthcare directory. Patients find a local provider they can trust, and practitioners get a public profile that shows they have been checked.",
         challenge:
-            "Patients need a clear way to find a local provider they can trust, and practitioners need a public profile that shows they have been checked before they appear in search.",
+            "Patients needed a clear way to find a local provider they can trust. Practitioners needed a public profile that shows they have been checked before they appear in search. Without that, the directory cannot do its job for either side.",
         solution:
-            "I built the site at pulsewithcare.com as a Next.js app. The homepage leads with Healthcare united in one place and two paths: Find a Provider for patients, and Join the Community for practitioners. The practitioner directory can be searched by name or specialty, filtered by group and location, and viewed on a map or as a list. Categories cover Primary Care, Specialties, Surgeons, Women's & Children's Health, Brain & Mental Health, Bones, Muscles & Rehab, Skin & Beauty, Dental, Vision & Hearing, and Allied Health Professionals. The public site states that every provider is license-checked and NPI-confirmed before going live. Patient copy covers finding verified practitioners, health records, a care-team dashboard, and seeing who is accepting new patients. Practitioner copy covers a verified profile, patient connections, profile analytics, check-ins, publishing research, and a professional community. Navigation includes Directory, About, Insights and Membership, with separate sign-in and join paths.",
+            "I built pulsewithcare.com with two paths: Find a Provider for patients, and Join the Community for practitioners. Patients search by name or specialty, filter by group and location, and view results on a map or as a list. Categories run from primary care through allied health. The public site states that every provider is license-checked and NPI-confirmed before going live. Patients can look for verified practitioners, health records, a care-team dashboard, and who is accepting new patients. Practitioners get a verified profile, patient connections, profile analytics, check-ins, research publishing, and a professional community.",
         results: [
             "Live at pulsewithcare.com",
-            "Map and list directory with search by name, specialty, group and location",
+            "Patients can search by name, specialty, group and location, on a map or a list",
             "Specialty categories from primary care through allied health",
-            "Separate patient and practitioner paths, including Find a Provider and Join the Community",
-            "License and NPI checks described on the public site before a provider goes live",
+            "Separate paths for patients and practitioners",
+            "Providers are described as license-checked and NPI-confirmed before they go live",
         ],
+        // metric: undefined — add verified listings or practitioner sign-ups when PULSE shares them.
         technologies: ["Next.js", "React", "Tailwind CSS"],
         image: "/work/live/pulse.webp",
         gallery: ["/work/pulse/mobile.webp"],
@@ -34,9 +35,9 @@ export const caseStudies: CaseStudy[] = [
         role: "Brand identity and product UI design",
         layout: "design",
         description:
-            "US telehealth brand identity and end-to-end product UI design in Figma. The system covers foundations, a marketing website, medical intake, a patient portal and an admin dashboard, at desktop 1440px and mobile 390px.",
+            "A US telehealth brand and product design so a patient can move from the marketing site through intake, the portal, and admin in one system.",
         challenge:
-            "ClinicsRx needed one Figma system for a US telehealth brand built on the MD Integrations (MDI) API: a marketing site with a treatment catalog and the required medical, compounding and 911 disclaimers, plus the intake, patient portal and admin screens.",
+            "ClinicsRx needed one designed system for a US telehealth offer: a marketing site with a treatment catalog and the required medical, compounding and 911 disclaimers, plus the intake, patient portal and admin screens the operation would run on.",
         solution:
             "I designed the Spruce & Mist identity with the Open Circle logo mark, WCAG AA colour and type, and eight ClinicsRx-branded product illustrations. The three-page Figma file holds the foundations and component system, the marketing website (W1–W6) with catalog, open navigation and disclaimers, and the application flows: a 12-screen medical intake (I1–I12), an 8-screen patient portal (P1–P8) and a 7-screen admin dashboard (A1–A7), with MDI API annotations and empty, loading and error states.",
         results: [
@@ -110,18 +111,19 @@ export const caseStudies: CaseStudy[] = [
         category: "E-commerce · Device repair",
         role: "Web development",
         description:
-            "The website for Pena Holland, a device-repair studio in Nijmegen. Visitors start a repair, book a handover, and can buy refurbished devices and accessories.",
+            "A repair studio in Nijmegen. Customers start a repair, book handover, and buy refurbished devices without phoning the workshop.",
         challenge:
-            "The studio needed one site where someone can choose a device, see the repair, book a workshop visit, pickup or shipment, and also buy from the shop.",
+            "The studio needed customers to choose a device, see the repair, book a workshop visit, pickup or shipment, and buy from the shop, without relying on a phone call for every job.",
         solution:
-            "I built the site at penaholland.nl as a Next.js app. The homepage starts a repair for smartphones, tablets, laptops and consoles, then a repair wizard takes the device and the fault. A visitor can book a workshop visit, pickup and delivery in Nijmegen and Arnhem, or PostNL shipping, and check a postcode before booking. The shop lists refurbished devices and accessories, with a cart. There is an account, a repair-status page and a business login. The shop names iDEAL, Wero, Visa, Mastercard and Klarna as ways to pay.",
+            "I built penaholland.nl so the homepage starts a repair for smartphones, tablets, laptops and consoles, then a wizard takes the device and the fault. A visitor can book a workshop visit, pickup and delivery in Nijmegen and Arnhem, or PostNL shipping, and check a postcode before booking. The shop lists refurbished devices and accessories, with a cart. Customers get an account and a repair-status page. Businesses have a separate login. The shop names iDEAL, Wero, Visa, Mastercard and Klarna as ways to pay.",
         results: [
             "Live at penaholland.nl",
-            "Repair flow for phones, tablets, laptops and consoles",
+            "Customers can start a repair for phones, tablets, laptops and consoles",
             "Workshop visits, local pickup and PostNL shipping, with a postcode check",
-            "Shop and cart for refurbished devices and accessories",
-            "Repair status, an account and a business login",
+            "A shop for refurbished devices and accessories",
+            "Repair status, a customer account and a business login",
         ],
+        // metric: undefined — add repair bookings or shop orders when Pena Holland shares them.
         technologies: ["Next.js", "React", "Tailwind CSS"],
         image: "/work/live/pena.webp",
         gallery: ["/work/pena/mobile.webp"],
@@ -135,9 +137,9 @@ export const caseStudies: CaseStudy[] = [
         category: "Web app · Computer service",
         role: "Web development",
         description:
-            "The website for Kolega Informatyk, a computer workshop and data-recovery lab in Gdańsk. It explains the recovery process, takes a request, and includes a PC builder.",
+            "A data-recovery lab in Gdańsk. Customers can start a recovery order, get a quote, check status, and read the site in three languages.",
         challenge:
-            "The lab needed a site that covers recovery and repair in enough detail for someone to start an order, and that reads in Polish, English and Ukrainian.",
+            "The lab needed people with a failed disk or a broken machine to understand the job and start an order, in Polish, English and Ukrainian, without a long phone explanation first.",
         solution:
             "I built the site at kolegainformatyk.pl as a Next.js app. The Polish homepage leads with data recovery and repairs, a symptom picker, and a three-step process: describe the case, receive a file list and a quote, then approve the recovery. Service pages cover disks, SSDs, RAID, phones, drones, laptops, MacBooks and consoles. There is a price list, guides, a blog, and a page about the lab. A PC configurator asks what the computer is for, then shows a compatible build and its price. Order status sits on a separate client panel. The same site is published in Polish, English and Ukrainian.",
         results: [
@@ -217,8 +219,8 @@ export const caseStudies: CaseStudy[] = [
         client: 'Fliday',
         category: 'Travel / Telecom',
         role: 'Website development',
-        description: 'A travel eSIM website. Visitors pick a destination, compare data plans, and check out for a digital SIM instead of buying a plastic card.',
-        challenge: 'The site has to make a technical product feel simple: choose where you are going, see a plan, and know the phone can install it.',
+        description: 'A travel eSIM store. Travellers pick a destination, compare data plans, and buy a digital SIM online.',
+        challenge: 'A technical product had to feel simple enough to buy: choose the destination, see a plan, and know the phone can install it, without a shop visit for a plastic card.',
         solution: 'I built the Fliday website as a storefront for prepaid travel data. The homepage leads with a destination search, then plan browsing, a short setup explanation, a compatibility check, support, and an FAQ.',
         results: [
             'Destination search and plan browsing',
@@ -242,8 +244,8 @@ export const caseStudies: CaseStudy[] = [
         "title": "Super Media Bros: Auction site",
         "client": "Super Media Bros",
         "category": "E-Commerce / Auction Platform",
-        "description": "The website for Super Media Bros, an auction house for toys, games, movies and pop-culture collectibles, with a shop next to the auctions.",
-        "challenge": "Collectors need a place to browse lots, bid, and buy from a store, and sellers need to know how consigning works before they send anything in.",
+        "description": "An auction house for toys, games, movies and collectibles. Collectors browse, bid and buy, and sellers can see how consigning works.",
+        "challenge": "Collectors needed a place to browse lots, bid, and buy from a store. Sellers needed to know how consigning works before they sent anything in.",
         "solution": "I built the Super Media Bros site. The live homepage explains the auction side and the store, then walks a buyer from browsing a lot to bidding, paying an invoice, and receiving the item. Seller notes cover fees and collections.",
         "results": [
           "Auction site for media, toys, games and collectibles",
@@ -294,8 +296,8 @@ export const caseStudies: CaseStudy[] = [
         title: 'I Need Hypno: Online Hypnotherapy Platform',
         client: 'I Need Hypno',
         category: 'Healthcare / Mental Wellness',
-        description: 'A website for booking one-on-one online hypnotherapy, with a guided audio library, a journal and a free session.',
-        challenge: 'People looking for hypnotherapy needed a calm way to book a video session, or to start with audio, without a clinic visit.',
+        description: 'Online hypnotherapy bookings, with a guided audio library, a journal and a free session, so clients can start without a clinic visit.',
+        challenge: 'People looking for hypnotherapy needed a calm way to book a video session, or to start with audio, without travelling to a clinic.',
         solution: 'I built the I Need Hypno website. It offers one-on-one sessions with certified hypnotherapists, a free session, a library of guided audio, a personal journal, and an account login.',
         results: [
             'Booking for one-on-one video sessions',

@@ -10,26 +10,24 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(origin),
     applicationName: "Hasib Venture",
-    title: "Md Hasibul Hasan | Web, Mobile & Game Developer",
+    title: "Md Hasibul Hasan | Websites, bookings and shops for business owners",
     description:
-      "Hasib designs and builds full-stack websites, Flutter and React Native apps, and mobile games in Godot and Unity. UI/UX design in Figma. Based in Bangladesh.",
+      "Hasib builds websites, booking flows, online shops and apps that help businesses take more orders, cut admin, and run operations faster. Based in Bangladesh.",
     keywords: [
       "Md Hasibul Hasan",
       "Hasib",
-      "full-stack developer",
-      "Flutter developer",
-      "React Native developer",
-      "Godot",
-      "Unity",
-      "UI/UX designer",
+      "business website",
+      "online booking",
+      "e-commerce",
+      "small business apps",
       "Elevate IT",
     ],
     authors: [{ name: "Md Hasibul Hasan" }],
     creator: "Md Hasibul Hasan",
     openGraph: {
-      title: "Md Hasibul Hasan | Web, Mobile & Game Developer",
+      title: "Md Hasibul Hasan | Websites, bookings and shops for business owners",
       description:
-        "Full-stack web, mobile apps and games, plus UI/UX design. Hasib builds from Bangladesh and runs Elevate IT.",
+        "Websites, booking flows, shops and apps for business owners. Hasib builds from Bangladesh and runs Elevate IT.",
       type: "website",
       locale: "en_US",
       siteName: "Hasib Venture",
@@ -37,9 +35,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Md Hasibul Hasan | Web, Mobile & Game Developer",
+      title: "Md Hasibul Hasan | Websites, bookings and shops for business owners",
       description:
-        "Full-stack web, mobile apps and games, plus UI/UX design. Hasib builds from Bangladesh and runs Elevate IT.",
+        "Websites, booking flows, shops and apps for business owners. Hasib builds from Bangladesh and runs Elevate IT.",
       images: [`${origin}/og.png`],
     },
     icons: {

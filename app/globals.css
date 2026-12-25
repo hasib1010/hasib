@@ -1216,6 +1216,11 @@ svg {
 .tile__kind {
   font-size: var(--step--1);
   color: var(--muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tile strong {
@@ -3348,8 +3353,48 @@ svg {
   margin-top: 8px;
 }
 
+.help {
+  padding-block: var(--section);
+}
+
 .skills {
   padding-block: clamp(56px, 8vw, 96px);
+}
+
+.skills--compact {
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.skills--compact .skill-grid {
+  gap: 10px;
+}
+
+.skills--compact .skill-card {
+  padding: 12px 12px 10px;
+  gap: 10px;
+}
+
+.skills--compact .skill-card__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.skills--compact .skill-card__chips {
+  gap: 6px;
+}
+
+.chips--quiet {
+  opacity: 0.78;
+}
+
+.chips--quiet li {
+  font-size: 0.75rem;
+}
+
+.cs-metric {
+  margin-top: 12px;
+  font-weight: 650;
 }
 
 .skill-grid {

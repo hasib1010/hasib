@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WorkIndex from "@/components/WorkIndex";
 import { getProjects } from "@/lib/content";
+import { outcomeFor } from "@/data/outcomes";
 import { categoryLabel, groupFor, fullPageFor, nameFor, portfolioFrom, stageFor, workFrame } from "@/data/showcase";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata("/case-studies", {
   title: "Case studies",
   description:
-    "Websites, the Elevate IT agency site, and the Android game Gulpy. Each case study says what it is and what Hasib built.",
+    "Business case studies: the client's problem, what was built, and how it helps them take bookings, sell, or cut admin.",
 });
 
 export default async function CaseStudiesPage({
@@ -26,6 +27,7 @@ export default async function CaseStudiesPage({
     id: study.id,
     client: nameFor(study),
     category: categoryLabel(study.category),
+    outcome: outcomeFor(study),
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
     frame: workFrame(study),
@@ -42,10 +44,11 @@ export default async function CaseStudiesPage({
       <main id="main">
         <section className="page-hero">
           <div className="container">
-            <h1>Projects, with a short account of each.</h1>
+            <h1>What I did for other businesses.</h1>
             <p>
-              Websites, mobile work and Gulpy, the Android game. Open one for
-              what it is and what I built.
+              Each case study is a business story: the problem, what was built,
+              and how it helps the client take bookings, sell, or spend less
+              time on admin.
             </p>
           </div>
         </section>
@@ -56,7 +59,7 @@ export default async function CaseStudiesPage({
           </div>
         </section>
 
-        <ContactBlock title="Have a project like these?" />
+        <ContactBlock title="Have a business problem like these?" />
       </main>
       <SiteFooter />
     </>

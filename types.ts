@@ -25,6 +25,15 @@ export interface CaseStudy {
   solution: string;
   results: string[];
   technologies: string[];
+  /** One-line business benefit for cards. Not a tech label. */
+  outcome?: string;
+  /** Qualitative business impact. Never a made-up number. */
+  impact?: string;
+  /**
+   * Optional real client metric. Leave undefined until Hasib has a verified figure.
+   * Do not render a placeholder number on the live site.
+   */
+  metric?: string;
   image: string;
   gallery?: string[];
   /** "game" is Gulpy's stage. "phone" is a device mockup for an app concept. "design" is a Figma case study. */

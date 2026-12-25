@@ -9,7 +9,7 @@ import LinkList from "@/components/LinkList";
 import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { platforms, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { hireCluster, hireClusters, pillarLinks, studiesFor } from "@/lib/hire";
 import { listPublishedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -130,22 +130,10 @@ export default async function HireClusterPage({ params }: { params: Promise<{ sl
             </section>
           </div>
           <aside className="cs-aside" aria-label="How to hire">
-            <p>Hire on a platform, or write directly. A price is written down before the build.</p>
+            <p>Book a call or send the project. A price is written down before the build.</p>
             <a className="btn btn--whatsapp" href={profile.whatsapp.href} target="_blank" rel="noreferrer">
               <PlatformIcon name="whatsapp" />
               Ask on WhatsApp
-            </a>
-            <a className="btn btn--ghost" href={platforms.fiverr.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="fiverr" />
-              Hire on Fiverr
-            </a>
-            <a className="btn btn--ghost" href={platforms.upwork.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="upwork" />
-              Hire on Upwork
-            </a>
-            <a className="btn btn--ghost" href={platforms.toptal.href} target="_blank" rel="noreferrer">
-              <PlatformIcon name="toptal" />
-              Toptal résumé
             </a>
             <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
               Email {profile.shortName}

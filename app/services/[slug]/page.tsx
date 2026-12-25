@@ -10,9 +10,10 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import StageCover from "@/components/StageCover";
-import { platforms, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { getProjects, getServices } from "@/lib/content";
+import { outcomeFor } from "@/data/outcomes";
 import { categoryLabel, groupFor, fullPageFor, nameFor, relatedWorkFor, stageFor } from "@/data/showcase";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/schema";
@@ -52,6 +53,7 @@ export default async function ServicePage({
     id: study.id,
     client: nameFor(study),
     category: categoryLabel(study.category),
+    outcome: outcomeFor(study),
     image: study.layout === "game" ? (study.gallery?.[0] ?? study.image) : study.image,
     group: groupFor(study),
     frame: study.layout === "phone" || study.layout === "game" ? "phone" as const : "browser" as const,
@@ -157,14 +159,8 @@ export default async function ServicePage({
               <PlatformIcon name="whatsapp" />
               Ask on WhatsApp
             </a>
-            <a
-              className="btn btn--ghost"
-              href={platforms.fiverr.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <PlatformIcon name="fiverr" />
-              Order on Fiverr
+            <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
+              Send your project
             </a>
           </aside>
         </div>
@@ -204,7 +200,7 @@ export default async function ServicePage({
                         frame={item.frame}
                       />
                     </div>
-                    <span className="tile__kind">{item.category}</span>
+                    <span className="tile__kind">{item.outcome ?? item.category}</span>
                     <strong>{item.client}</strong>
                   </Link>
                 </li>

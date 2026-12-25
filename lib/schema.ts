@@ -15,20 +15,14 @@ export function homeJsonLd() {
         alternateName: profile.shortName,
         url: absoluteUrl("/"),
         image: absoluteUrl(profile.portrait),
-        jobTitle: "Full-stack web, mobile and game developer",
+        jobTitle: "Developer for business websites, bookings, shops and apps",
         email: `mailto:${profile.email}`,
         address: {
           "@type": "PostalAddress",
           addressCountry: "BD",
           addressLocality: "Bangladesh",
         },
-        sameAs: [
-          platforms.fiverr.href,
-          platforms.upwork.href,
-          platforms.toptal.href,
-          platforms.linkedin.href,
-          agency.href,
-        ],
+        sameAs: [platforms.linkedin.href, agency.href],
       },
       {
         "@type": "ProfessionalService",
@@ -37,7 +31,7 @@ export function homeJsonLd() {
         url: absoluteUrl("/"),
         image: absoluteUrl("/og.png"),
         description:
-          "Full-stack websites, Flutter and React Native apps, mobile games in Godot and Unity, and UI/UX design. Based in Bangladesh.",
+          "Websites, booking flows, online shops and apps that help businesses take orders, cut admin, and run operations faster. Based in Bangladesh.",
         founder: { "@id": personId },
         areaServed: "Worldwide",
         address: {

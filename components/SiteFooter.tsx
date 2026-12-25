@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import PlatformIcon from "@/components/PlatformIcon";
-import { agency, platforms, profile, resume, type PlatformKey } from "@/data/profile";
+import { agency, platforms, profile, resume } from "@/data/profile";
 
 export default function SiteFooter() {
   return (
@@ -13,15 +13,15 @@ export default function SiteFooter() {
               <Logo />
             </Link>
             <p>
-              Full-stack web, mobile app and game developer in {profile.location}.
+              Websites, shops and apps that help businesses take bookings, sell
+              online, and spend less time on admin. Based in {profile.location}.
               Founder of {agency.name}.
             </p>
           </div>
 
           <nav className="footer__col" aria-label="Footer">
             <Link href="/#work">Work</Link>
-            <Link href="/#design">UI/UX design</Link>
-            <Link href="/#services">Services</Link>
+            <Link href="/#help">How I help</Link>
             <Link href="/#about">About</Link>
             <Link href="/case-studies">Case studies</Link>
             <Link href="/hire">Hire Hasib</Link>
@@ -29,26 +29,25 @@ export default function SiteFooter() {
           </nav>
 
           <div className="footer__col">
-            {(Object.keys(platforms) as PlatformKey[]).map((key) => (
-              <a key={key} href={platforms[key].href} target="_blank" rel="noreferrer">
-                <PlatformIcon name={key} />
-                {platforms[key].name}
-              </a>
-            ))}
-          </div>
-
-          <div className="footer__col">
+            <a href={platforms.linkedin.href} target="_blank" rel="noreferrer">
+              <PlatformIcon name="linkedin" />
+              {platforms.linkedin.name}
+            </a>
             <a href={agency.href} target="_blank" rel="noreferrer">
               {agency.name}
             </a>
             <a href={resume.href} download={resume.fileName}>
               Download resume
             </a>
+          </div>
+
+          <div className="footer__col">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href={profile.whatsapp.href} target="_blank" rel="noreferrer">
               <PlatformIcon name="whatsapp" />
               {profile.whatsapp.display}
             </a>
+            <a href="/#contact">Send your project</a>
           </div>
         </div>
         <p className="footer__legal">

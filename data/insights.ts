@@ -34,14 +34,14 @@ export const orderStats = [
   {
     value: `${median(days)}`,
     unit: "days",
-    label: "median delivery time in recent orders",
+    label: "median delivery time in recent projects",
   },
   ...(reviewCount && fiveStarCount
     ? [
         {
           value: `${Math.floor((fiveStarCount / reviewCount) * 100)}`,
           unit: "%",
-          label: `of ${reviewCount} Fiverr reviews are five stars`,
+          label: `of ${reviewCount} client reviews are five stars`,
         },
       ]
     : []),
@@ -53,7 +53,7 @@ export const orderStats = [
   {
     value: `${new Set(fiverrReviews.map((r) => r.country)).size}`,
     unit: "countries",
-    label: "in those recent orders",
+    label: "in those recent reviews",
   },
 ];
 

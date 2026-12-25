@@ -12,6 +12,7 @@ import PlatformIcon from "@/components/PlatformIcon";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { caseStudies } from "@/data/case-studies";
+import { impactFor, metricFor, outcomeFor } from "@/data/outcomes";
 import { profile } from "@/data/profile";
 import { getProjects } from "@/lib/content";
 import { categoryLabel, fullPageFor, liveFor, nameFor, stageFor } from "@/data/showcase";
@@ -53,6 +54,9 @@ export default async function CaseStudyPage({
   if (index === -1) notFound();
   const study = studies[index];
   const next = studies[(index + 1) % studies.length];
+  const outcome = outcomeFor(study);
+  const impact = impactFor(study);
+  const metric = metricFor(study);
 
   return (
     <>
@@ -75,7 +79,7 @@ export default async function CaseStudyPage({
                 <p className="cs-hero__kind">{categoryLabel(study.category)}</p>
                 <h1>{study.title}</h1>
               </div>
-              <p>{study.description}</p>
+              <p>{outcome}</p>
             </div>
             {study.layout === "game" ? (
               <GameStage
@@ -148,9 +152,9 @@ export default async function CaseStudyPage({
                 <dd>{study.role ?? "Full-stack development"}</dd>
               </div>
               <div>
-                <dt>Stack</dt>
+                <dt>Built with</dt>
                 <dd>
-                  <ul className="chips">
+                  <ul className="chips chips--quiet">
                     {study.technologies.map((tech) => (
                       <li key={tech}>{tech}</li>
                     ))}
@@ -193,12 +197,18 @@ export default async function CaseStudyPage({
 
           <div className="cs-main">
             <section>
-              <h2>The challenge</h2>
+              <h2>The business and the problem</h2>
               <p>{study.challenge}</p>
             </section>
             <section>
               <h2>{study.layout === "design" ? "What I designed" : "What I built"}</h2>
               <p>{study.solution}</p>
+            </section>
+            <section>
+              <h2>How this helps the business</h2>
+              <p>{impact}</p>
+              {metric ? <p className="cs-metric">{metric}</p> : null}
+              {/* metric stays hidden until a real client figure is stored. Do not render a placeholder number. */}
             </section>
             {study.gallery?.length && study.layout !== "game" && study.layout !== "design" ? (
               <section>
@@ -219,7 +229,7 @@ export default async function CaseStudyPage({
               </section>
             ) : null}
             <section>
-              <h2>{study.layout === "design" ? "What the file includes" : "What went live"}</h2>
+              <h2>{study.layout === "design" ? "What the file includes" : "What the client can now do"}</h2>
               <ul className="shipped">
                 {study.results.map((result) => (
                   <li key={result}>
@@ -282,7 +292,7 @@ export default async function CaseStudyPage({
         </section>
 
         <ContactBlock
-          title={study.layout === "design" ? "Need a similar design?" : "Need something like this built?"}
+          title={study.layout === "design" ? "Need a similar customer journey designed?" : "Need a similar result for your business?"}
         />
       </main>
       <SiteFooter />
