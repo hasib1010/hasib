@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import LocalTime from "@/components/LocalTime";
 import PlatformIcon from "@/components/PlatformIcon";
-import { profile } from "@/data/profile";
+import { platforms, profile } from "@/data/profile";
 
 export default function ContactBlock({
   title = "Tell me what the business needs.",
@@ -55,6 +55,32 @@ export default function ContactBlock({
             <span>
               <strong>Send your project</strong>
               <small>{profile.email}</small>
+            </span>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a
+            className="contact-option contact-option--fiverr"
+            href={platforms.fiverr.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <PlatformIcon name="fiverr" className="contact-option__icon" />
+            <span>
+              <strong>Hire me on Fiverr</strong>
+              <small>Payment held by Fiverr until you approve</small>
+            </span>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a
+            className="contact-option"
+            href={platforms.upwork.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <PlatformIcon name="upwork" className="contact-option__icon" />
+            <span>
+              <strong>Hire me on Upwork</strong>
+              <small>Hourly or fixed-price contracts</small>
             </span>
             <ArrowUpRight aria-hidden="true" />
           </a>

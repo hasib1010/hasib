@@ -19,6 +19,21 @@ export const profile = {
 };
 
 export const platforms = {
+  fiverr: {
+    name: "Fiverr",
+    href: "https://www.fiverr.com/adnanhasib565",
+    note: "Hire with Fiverr's payment protection",
+  },
+  upwork: {
+    name: "Upwork",
+    href: "https://www.upwork.com/freelancers/~016c22697bb208b08b?mp_source=share",
+    note: "Work history and contracts",
+  },
+  toptal: {
+    name: "Toptal",
+    href: "https://www.toptal.com/developers/resume/md-hasibul-hasan",
+    note: "Developer résumé",
+  },
   linkedin: {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/coder-hasib",

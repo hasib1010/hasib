@@ -10,7 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import BrowserFrame from "@/components/BrowserFrame";
 import StageCover from "@/components/StageCover";
-import { profile } from "@/data/profile";
+import { platforms, profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { getProjects, getServices } from "@/lib/content";
 import { outcomeFor } from "@/data/outcomes";
@@ -161,6 +161,15 @@ export default async function ServicePage({
             </a>
             <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
               Send your project
+            </a>
+            <a
+              className="btn btn--ghost"
+              href={platforms.fiverr.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <PlatformIcon name="fiverr" />
+              Order on Fiverr
             </a>
           </aside>
         </div>
