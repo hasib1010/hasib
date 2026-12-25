@@ -8,6 +8,7 @@ import {
   CalendarCheck,
   ClipboardList,
   Download,
+  Handshake,
   ShoppingBag,
   Smartphone,
   Wrench,
@@ -18,6 +19,7 @@ import DeferredVisuals from "@/components/DeferredVisuals";
 import ClientReviews from "@/components/ClientReviews";
 import HeroWall from "@/components/HeroWall";
 import OrderInsights from "@/components/OrderInsights";
+import PlatformIcon from "@/components/PlatformIcon";
 import ReviewStrip from "@/components/ReviewStrip";
 import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
@@ -255,6 +257,31 @@ export default async function Home() {
                 <a className="btn btn--outline btn--lg" href="#work">
                   See client work
                 </a>
+              </div>
+
+              <div className="verify">
+                <p>Available on</p>
+                <ul>
+                  {(Object.keys(platforms) as Array<keyof typeof platforms>).map((key) => (
+                    <li key={key}>
+                      <a
+                        href={platforms[key].href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`verify__chip verify__chip--${key}`}
+                      >
+                        <PlatformIcon name={key} />
+                        {platforms[key].name}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href="#contact" className="verify__chip verify__chip--direct">
+                      <Handshake aria-hidden="true" />
+                      Direct Collaboration
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
 

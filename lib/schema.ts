@@ -22,7 +22,13 @@ export function homeJsonLd() {
           addressCountry: "BD",
           addressLocality: "Bangladesh",
         },
-        sameAs: [platforms.linkedin.href, agency.href],
+        sameAs: [
+          platforms.fiverr.href,
+          platforms.upwork.href,
+          platforms.toptal.href,
+          platforms.linkedin.href,
+          agency.href,
+        ],
       },
       {
         "@type": "ProfessionalService",

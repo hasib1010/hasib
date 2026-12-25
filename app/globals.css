@@ -820,6 +820,29 @@ svg {
   color: #6cb4ff;
 }
 
+.verify__chip--direct {
+  border-color: rgba(159, 231, 196, 0.45);
+}
+
+.verify__chip--direct svg {
+  color: #9fe7c4;
+}
+
+@media (max-height: 920px) and (min-width: 901px) {
+  .hero {
+    padding-top: calc(72px + 36px);
+    padding-bottom: 28px;
+  }
+
+  .hero__copy {
+    gap: 18px;
+  }
+
+  .verify {
+    padding-top: 0;
+  }
+}
+
 .highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -976,23 +999,28 @@ svg {
 
 @media (max-width: 600px) {
   .hero {
-    padding-top: calc(72px + 28px);
+    padding-top: calc(72px + 12px);
   }
 
   .hero__copy {
-    gap: 16px;
+    gap: 12px;
   }
 
   .hero__title {
-    font-size: 2.45rem;
+    font-size: 2.15rem;
   }
 
   .hero__lede {
-    font-size: 1.05rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .hero__actions {
+    gap: 8px;
   }
 
   .hero .btn--lg {
-    min-height: 48px;
+    min-height: 44px;
     font-size: 1rem;
   }
 
@@ -1017,6 +1045,11 @@ svg {
 
   .hero__actions .btn {
     flex: 1 1 100%;
+  }
+
+  .verify {
+    padding-right: 72px;
+    padding-bottom: 8px;
   }
 }
 
